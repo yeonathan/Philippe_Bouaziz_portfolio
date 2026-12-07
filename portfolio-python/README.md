@@ -21,6 +21,20 @@ La colonne « Medium » propose une lecture liée au thème du projet. Le lien v
 
 Le tableau de bord s’ouvre directement dans un navigateur, y compris hors ligne après extraction du ZIP. Les filtres actualisent les indicateurs, le graphique et le tableau détaillé. Pour régénérer ses données, lancez `python projets/16_eda_dashboard.py`.
 
+#### Notebook Jupyter · Exploration des ventes
+
+- [Notebook avec les résultats enregistrés](notebooks/eda_ventes.ipynb)
+- [CSV d’exemple · 36 ventes mensuelles simulées](notebooks/ventes_exemple.csv)
+- [Voir les trois graphiques](notebooks/graphiques_ventes.png)
+
+Pour réexécuter les cellules après avoir activé l’environnement Python, lancez les commandes suivantes puis ouvrez `eda_ventes.ipynb` et exécutez toutes les cellules.
+
+```bash
+python -m pip install jupyterlab pandas matplotlib
+cd notebooks
+jupyter lab
+```
+
 ### Machine learning
 
 | Projet | Ce que montre le script | Référence | Medium |
