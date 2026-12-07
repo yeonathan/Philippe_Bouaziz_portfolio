@@ -14,6 +14,10 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
     Contact : Une section simple pour trouver les informations de contact de Philippe.
 
+## Projets Python
+
+[Voir les 16 projets Python et les articles Medium associés](portfolio-python/README.md) · [Ouvrir le tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
+
 ## Technologies Utilisées
 
     HTML5 : Structure de la page web.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyse exploratoire · Portfolio Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="donnees.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cadre entete">
+      <span>Portfolio Python</span>
+      <a href="https://medium.com/@yonathanbouazizboaz">Publications Medium ↗</a>
+    </div>
+  </header>
+  <main class="cadre">
+    <h1>Analyse exploratoire</h1>
+    <div class="filtres">
+      <label>Jeu de données<select id="jeu"><option value="iris">Iris</option><option value="ventes">Ventes</option></select></label>
+      <label><span id="libelle-groupe">Espèce</span><select id="groupe"></select></label>
+      <label id="choix-mesure">Mesure<select id="mesure">
+        <option>Longueur du sépale</option><option>Largeur du sépale</option>
+        <option>Longueur du pétale</option><option>Largeur du pétale</option>
+      </select></label>
+    </div>
+    <p><a href="https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64">Lire l’article sur l’analyse exploratoire en Python ↗</a></p>
+    <p id="source"></p>
+    <section id="indicateurs" class="indicateurs" aria-label="Indicateurs" aria-live="polite"></section>
+    <section class="graphique" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique"></h2>
+      <div id="barres"></div>
+    </section>
+    <section class="tableau" aria-labelledby="titre-tableau">
+      <h2 id="titre-tableau">Données détaillées</h2>
+      <table><thead id="colonnes"></thead><tbody id="lignes"></tbody></table>
+    </section>
+  </main>
+</body>
+</html>
