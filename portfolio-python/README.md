@@ -63,6 +63,10 @@ jupyter lab
 | [13 · Bandit à plusieurs bras](projets/13_bandit.py) | Stratégie epsilon-greedy et regret cumulé sur des clics simulés | [Sutton et Barto · Reinforcement Learning](http://incompleteideas.net/book/the-book-2nd.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 | [14 · Navigation FrozenLake](projets/14_q_learning.py) | Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe | [Gymnasium · FrozenLake](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 
+## Exécutions avec les CSV d’exemple
+
+Les 16 scripts lisent les [CSV fournis](donnees/). Le dashboard lit aussi le [CSV des ventes du notebook](notebooks/ventes_exemple.csv). Les [résultats d’exécution](RESULTATS_CSV.md) montrent la sortie de chaque script et indiquent le CSV utilisé. Le [notebook des 16 exécutions](notebooks/executions_csv.ipynb) contient les mêmes sorties et permet de relancer les scripts.
+
 ## Exécution
 
 Depuis le dossier `portfolio-python`, avec Python 3.10 ou plus récent.
@@ -74,7 +78,7 @@ python -m pip install -r requirements.txt
 python projets/03_iris.py
 ```
 
-Les scripts fonctionnent hors ligne une fois les dépendances installées. Iris, la classification de chiffres et l’autoencodeur utilisent les jeux réels intégrés à scikit-learn. Les autres projets utilisent des données fictives ou des environnements simulés.
+Les scripts fonctionnent hors ligne une fois les dépendances installées. Les CSV Iris et Digits proviennent de scikit-learn. La classification et l’autoencodeur réutilisent le CSV Digits. Les autres projets utilisent des données fictives ou des environnements simulés.
 
 ```bash
 python projets/12_analyse_ventes.py

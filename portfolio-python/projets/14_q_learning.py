@@ -1,9 +1,11 @@
 """Apprendre à rejoindre le but sur une grille FrozenLake déterministe."""
 import numpy as np
+from lire_csv import lire_lignes
 
-GRILLE = ("SFFF", "FHFH", "FFFH", "HFFG")
+GRILLE = tuple("".join(ligne.values()) for ligne in lire_lignes("frozenlake.csv"))
 ACTIONS = ((-1, 0), (0, 1), (1, 0), (0, -1))
 TAILLE = len(GRILLE)
+DEPART = "".join(GRILLE).index("S")
 HORIZON = 50
 
 
@@ -19,7 +21,7 @@ def avancer(etat, action):
 def entrainer(rng):
     valeurs = np.zeros((TAILLE**2, len(ACTIONS)))
     for episode in range(2500):
-        etat = 0
+        etat = DEPART
         epsilon = max(0.05, 1 - episode / 1500)
         for _ in range(HORIZON):
             action = rng.integers(len(ACTIONS)) if rng.random() < epsilon else np.argmax(valeurs[etat])
@@ -33,7 +35,7 @@ def entrainer(rng):
 
 
 def jouer(politique):
-    etat = 0
+    etat = DEPART
     for pas in range(1, HORIZON + 1):
         etat, recompense, termine = avancer(etat, politique(etat))
         if termine:

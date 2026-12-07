@@ -2,10 +2,7 @@
 import argparse
 import csv
 from decimal import Decimal, InvalidOperation
-from io import StringIO
-
-EXEMPLE = "id,montant\nA1,12.50\nA1,16\nB2,\nC3,-2\nD4,NaN\n"
-
+from lire_csv import DOSSIER
 
 def verifier(source):
     lignes = csv.DictReader(source)
@@ -29,10 +26,7 @@ def verifier(source):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", nargs="?", help="Chemin vers un CSV UTF-8")
+    parser.add_argument("csv", nargs="?", default=DOSSIER / "qualite.csv", help="Chemin vers un CSV UTF-8")
     args = parser.parse_args()
-    if args.csv:
-        with open(args.csv, encoding="utf-8-sig", newline="") as fichier:
-            verifier(fichier)
-    else:
-        verifier(StringIO(EXEMPLE))
+    with open(args.csv, encoding="utf-8-sig", newline="") as fichier:
+        verifier(fichier)

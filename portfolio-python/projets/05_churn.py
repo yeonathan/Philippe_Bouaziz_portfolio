@@ -1,16 +1,14 @@
 """Estimer le risque de résiliation à partir d'un historique simulé."""
 import numpy as np
+from lire_csv import lire_nombres
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-rng = np.random.default_rng(42)
-anciennete = rng.integers(1, 72, 1200)
-tickets = rng.poisson(2, 1200)
-score = -1.4 - 0.05 * anciennete + 0.65 * tickets
-y = rng.binomial(1, 1 / (1 + np.exp(-score)))
+donnees = lire_nombres("churn.csv")
+anciennete, tickets, y = donnees.T
 x_train, x_test, y_train, y_test = train_test_split(
     np.column_stack([anciennete, tickets]), y, stratify=y, random_state=42
 )

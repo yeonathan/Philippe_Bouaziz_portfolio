@@ -1,5 +1,6 @@
 """Comparer deux politiques de bandit à plusieurs bras sur des clics simulés."""
 import numpy as np
+from lire_csv import lire_lignes
 
 
 def simuler(probabilites, horizon, epsilon, graine):
@@ -23,7 +24,7 @@ def simuler(probabilites, horizon, epsilon, graine):
 
 
 if __name__ == "__main__":
-    taux_clic = np.array([0.04, 0.08, 0.14, 0.20])
+    taux_clic = np.array([float(ligne["probabilite"]) for ligne in lire_lignes("bandit.csv")])
     for nom, epsilon in [("Uniforme", 1.0), ("Epsilon-greedy", 0.1)]:
         regrets = [simuler(taux_clic, 2000, epsilon, graine) for graine in range(20)]
         print(f"{nom} | regret cumulé moyen sur 20 simulations : {np.mean(regrets):.1f}")

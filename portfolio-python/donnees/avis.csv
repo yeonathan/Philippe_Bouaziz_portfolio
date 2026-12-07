@@ -1,0 +1,11 @@
+avis,sentiment
+livraison rapide et produit excellent,positif
+service agréable et efficace,positif
+produit excellent et durable,positif
+service rapide et agréable,positif
+livraison lente et produit cassé,négatif
+service décevant et lent,négatif
+produit cassé et inutilisable,négatif
+livraison lente et service décevant,négatif
+produit excellent et service rapide,
+livraison lente et produit inutilisable,

@@ -2,27 +2,20 @@
 import argparse
 import json
 from pathlib import Path
-from random import Random
+from lire_csv import lire_lignes
 
-from sklearn.datasets import load_iris
+ESPECES = ("setosa", "versicolor", "virginica")
+MESURES = ("longueur_sepale", "largeur_sepale", "longueur_petale", "largeur_petale")
 
 
 def jeux_de_donnees():
-    iris = load_iris()
     fleurs = [
-        {"groupe": str(iris.target_names[espece]), "dimensions": valeurs.tolist()}
-        for valeurs, espece in zip(iris.data, iris.target)
+        {"groupe": ESPECES[int(ligne["espece"])], "dimensions": [float(ligne[mesure]) for mesure in MESURES]}
+        for ligne in lire_lignes("iris.csv")
     ]
-    rng = Random(42)
     ventes = [
-        {
-            "mois": f"2025-{mois:02d}",
-            "produit": produit,
-            "unites": rng.randint(28, 64) + (mois in (11, 12)) * 20,
-            "prix": prix,
-        }
-        for mois in range(1, 13)
-        for produit, prix in [("Café", 8.5), ("Thé", 6.2), ("Chocolat", 5.9)]
+        {"mois": ligne["mois"], "produit": ligne["produit"], "unites": int(ligne["unites"]), "prix": float(ligne["prix_unitaire"])}
+        for ligne in lire_lignes("../notebooks/ventes_exemple.csv")
     ]
     return {"iris": fleurs, "ventes": ventes}
 

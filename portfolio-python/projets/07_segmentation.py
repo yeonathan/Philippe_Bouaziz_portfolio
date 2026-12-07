@@ -1,13 +1,12 @@
 """Segmenter des clients simulés selon fréquence et montant d'achat."""
 import numpy as np
+from lire_csv import lire_nombres
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-rng = np.random.default_rng(42)
-clients = np.vstack([rng.normal(centre, dispersion, (100, 2)) for centre, dispersion in [
-    ([2, 40], [0.5, 8]), ([7, 160], [1, 20]), ([14, 380], [2, 50])
-]])
+donnees = lire_nombres("segmentation.csv")
+clients = donnees
 echelle = StandardScaler().fit(clients)
 x = echelle.transform(clients)
 modele = KMeans(n_clusters=3, n_init=10, random_state=42).fit(x)

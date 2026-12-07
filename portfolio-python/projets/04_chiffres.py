@@ -1,12 +1,13 @@
 """Reconnaître des chiffres manuscrits avec un réseau profond sur le jeu Digits de l'UCI."""
-from sklearn.datasets import load_digits
+from lire_csv import lire_nombres
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-x, y = load_digits(return_X_y=True)
+donnees = lire_nombres("chiffres.csv")
+x, y = donnees[:, :-1], donnees[:, -1].astype(int)
 x_train, x_test, y_train, y_test = train_test_split(x, y, stratify=y, random_state=42)
 modele = make_pipeline(StandardScaler(), MLPClassifier(
     hidden_layer_sizes=(128, 64, 32), max_iter=300, early_stopping=True, random_state=42

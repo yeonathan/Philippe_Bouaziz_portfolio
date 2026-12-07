@@ -1,14 +1,13 @@
 """Évaluer un détecteur sur des transactions simulées et déséquilibrées."""
-import numpy as np
+from lire_csv import lire_nombres
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-rng = np.random.default_rng(42)
-y = rng.binomial(1, 0.02, 8000)
-x = np.column_stack([rng.lognormal(3 + y, 1), rng.poisson(1 + 3 * y)])
+donnees = lire_nombres("fraude.csv")
+x, y = donnees[:, :-1], donnees[:, -1].astype(int)
 x_train, x_test, y_train, y_test = train_test_split(x, y, stratify=y, random_state=42)
 modele = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))
 scores = modele.fit(x_train, y_train).predict_proba(x_test)[:, 1]
