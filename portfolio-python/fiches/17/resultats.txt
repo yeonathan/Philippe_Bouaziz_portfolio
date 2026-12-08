@@ -1,0 +1,5 @@
+F-001 | soldée | solde 0.00 €
+F-002 | à encaisser | solde 50.00 €
+F-003 | à encaisser | solde 890.00 €
+F-004 | trop-perçu | solde -30.00 €
+F-099 | paiement sans facture | 100.00 €

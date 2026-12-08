@@ -1,0 +1,2 @@
+Uniforme | regret cumulé moyen sur 20 simulations : 170.4
+Epsilon-greedy | regret cumulé moyen sur 20 simulations : 42.1

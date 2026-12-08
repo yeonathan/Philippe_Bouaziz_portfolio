@@ -1,0 +1,3 @@
+Signal Perdu : similarité 0.96
+Vacances : similarité 0.34
+Le Jardin : similarité 0.00

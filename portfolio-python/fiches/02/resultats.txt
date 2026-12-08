@@ -1,0 +1,2 @@
+DummyRegressor : erreur absolue moyenne 131,904 €
+RandomForestRegressor : erreur absolue moyenne 15,793 €

@@ -1,0 +1,2 @@
+Politique aléatoire : 1.3% de réussite sur 1 000 épisodes
+Politique apprise sur la grille fixe : réussite=True, étapes=6

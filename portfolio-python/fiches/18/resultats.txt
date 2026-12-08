@@ -1,0 +1,4 @@
+CAFE | stock cible 52 | quantité à commander 24
+THE | stock cible 45 | quantité à commander 0
+CACAO | stock cible 32 | quantité à commander 6
+FILTRE | stock cible 30 | quantité à commander 0

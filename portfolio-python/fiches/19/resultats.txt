@@ -1,0 +1,4 @@
+actif | référence 55% | courante 40%
+inactif | référence 20% | courante 20%
+nouveau | référence 25% | courante 40%
+Distance de variation totale : 15.0% | seuil : 10.0% | alerte de dérive

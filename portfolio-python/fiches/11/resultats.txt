@@ -1,0 +1,2 @@
+Erreur quadratique sans débruitage : 0.0516
+Erreur quadratique après débruitage : 0.0270

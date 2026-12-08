@@ -1,101 +1,434 @@
-# Portfolio Python | 19 projets avec scripts
+# Portfolio Python · 19 projets
 
-Cette sélection couvre l’analyse de données, l’analyse exploratoire (EDA), le machine learning, le deep learning et le reinforcement learning. Les références sont des jeux de données, défis et tutoriels qui documentent les cas d’usage. Les statistiques publiques de consultation par les recruteurs n’ont pas pu être établies. La numérotation sert à retrouver les scripts.
+Le catalogue est organisé par catégorie et les projets sont classés par numéro dans chaque catégorie. Clique sur un projet pour accéder à sa fiche et à ses commandes. La colonne Medium renvoie à un article associé ou au profil de l’auteur.
 
 ## Catalogue
 
-La colonne « Medium » propose une lecture liée au thème du projet. Le lien vers le profil figure pour les projets où aucun article correspondant n’a été identifié.
-
 ### Data analyse
 
-| Projet | Ce que montre le script | Référence | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [12 · Analyse des ventes](projets/12_analyse_ventes.py) | Agrégation du chiffre d’affaires par mois et produit sur un CSV fictif | [Microsoft · AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-| [15 · Qualité des données CSV](projets/15_qualite_donnees.py) | Détection des doublons, identifiants manquants et montants invalides | [Great Expectations · Documentation](https://docs.greatexpectations.io/) | [Erreurs courantes en Python pour la data science](https://medium.com/dev-genius/10-most-commons-errors-in-python-codes-for-data-science-77b0e660afbe) |
+| [12 · Analyse des ventes](#projet-12) | Agrégation du chiffre d’affaires par mois et produit sur un CSV fictif | [Microsoft · AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [15 · Qualité des données CSV](#projet-15) | Détection des doublons, identifiants manquants et montants invalides | [Great Expectations · Documentation](https://docs.greatexpectations.io/) | [Erreurs courantes en Python pour la data science](https://medium.com/dev-genius/10-most-commons-errors-in-python-codes-for-data-science-77b0e660afbe) |
 
 ### EDA · Analyse exploratoire
 
-| Projet | Ce que montre le script | Référence | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [16 · Dashboard EDA](projets/16_eda_dashboard.py) | [Ouvrir le tableau de bord interactif](dashboard/index.html) pour explorer Iris par espèce et mesure ou des ventes simulées par produit et mois | [UCI · Iris](https://archive.ics.uci.edu/dataset/53/iris) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-
-Le tableau de bord s’ouvre directement dans un navigateur, y compris hors ligne après extraction du ZIP. Les filtres actualisent les indicateurs, le graphique et le tableau détaillé. Pour régénérer ses données, lancez `python projets/16_eda_dashboard.py`.
-
-#### Notebook Jupyter · Exploration des ventes
-
-- [Notebook avec les résultats enregistrés](notebooks/eda_ventes.ipynb)
-- [CSV d’exemple · 36 ventes mensuelles simulées](notebooks/ventes_exemple.csv)
-- [Voir les trois graphiques](notebooks/graphiques_ventes.png)
-
-Pour réexécuter les cellules après avoir activé l’environnement Python, lancez les commandes suivantes puis ouvrez `eda_ventes.ipynb` et exécutez toutes les cellules.
-
-```bash
-python -m pip install jupyterlab pandas matplotlib
-cd notebooks
-jupyter lab
-```
+| [16 · Dashboard EDA](#projet-16) | [Ouvrir le tableau de bord interactif](dashboard/index.html) pour explorer Iris par espèce et mesure ou des ventes simulées par produit et mois | [UCI · Iris](https://archive.ics.uci.edu/dataset/53/iris) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
 
 ### Machine learning
 
-| Projet | Ce que montre le script | Référence | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [01 · Survie sur le Titanic](projets/01_titanic.py) | Classification binaire et ROC AUC sur des passagers simulés | [Kaggle · Titanic](https://www.kaggle.com/competitions/titanic) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
-| [02 · Prix de l’immobilier](projets/02_prix_immobilier.py) | Régression et comparaison à une référence médiane sur des prix simulés | [Kaggle · House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
-| [03 · Classification Iris](projets/03_iris.py) | Prétraitement, k plus proches voisins et rapport par espèce sur des mesures réelles | [UCI · Iris](https://archive.ics.uci.edu/dataset/53/iris) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-| [05 · Résiliation client](projets/05_churn.py) | Estimation du risque et mesure de précision moyenne sur des clients simulés | [IBM · Telco Customer Churn](https://community.ibm.com/community/user/businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
-| [06 · Détection de fraude](projets/06_fraude.py) | Traitement du déséquilibre et mesure de précision moyenne sur des transactions simulées | [Kaggle · Credit Card Fraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) | [Détection des valeurs atypiques](https://medium.com/towards-data-science/what-you-always-wanted-to-know-about-outliers-detection-but-never-dared-to-ask-f040d9ca64d9) |
-| [07 · Segmentation client](projets/07_segmentation.py) | K-means, profils des groupes et score de silhouette sur des clients simulés | [UCI · Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-| [08 · Prévision des ventes](projets/08_ventes.py) | Découpage chronologique et comparaison à une prévision saisonnière sur des ventes simulées | [Kaggle · Store Sales](https://www.kaggle.com/competitions/store-sales-time-series-forecasting) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-| [09 · Recommandation de films](projets/09_recommandation.py) | Classement par similarité cosinus sur des genres et notes fictifs | [GroupLens · MovieLens](https://grouplens.org/datasets/movielens/) | [Personnalisation d’un programme sportif avec Spark](https://medium.com/@yonathanbouazizboaz/7e95a0c2298a) |
-| [10 · Analyse de sentiments](projets/10_sentiments.py) | Vectorisation TF-IDF et classification de petits avis fictifs en français | [Stanford · IMDb](https://ai.stanford.edu/~amaas/data/sentiment/) | [MLOps · Déployer et opérer le machine learning](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
+| [01 · Survie sur le Titanic](#projet-01) | Classification binaire et ROC AUC sur des passagers simulés | [Kaggle · Titanic](https://www.kaggle.com/competitions/titanic) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
+| [02 · Prix de l’immobilier](#projet-02) | Régression et comparaison à une référence médiane sur des prix simulés | [Kaggle · House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
+| [03 · Classification Iris](#projet-03) | Prétraitement, k plus proches voisins et rapport par espèce sur des mesures réelles | [UCI · Iris](https://archive.ics.uci.edu/dataset/53/iris) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [05 · Résiliation client](#projet-05) | Estimation du risque et mesure de précision moyenne sur des clients simulés | [IBM · Telco Customer Churn](https://community.ibm.com/community/user/businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113) | [Sélection de variables en Python](https://medium.com/towards-data-science/best-bulletproof-python-feature-selection-methods-every-data-scientist-should-know-7c1027a833c6) |
+| [06 · Détection de fraude](#projet-06) | Traitement du déséquilibre et mesure de précision moyenne sur des transactions simulées | [Kaggle · Credit Card Fraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) | [Détection des valeurs atypiques](https://medium.com/towards-data-science/what-you-always-wanted-to-know-about-outliers-detection-but-never-dared-to-ask-f040d9ca64d9) |
+| [07 · Segmentation client](#projet-07) | K-means, profils des groupes et score de silhouette sur des clients simulés | [UCI · Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [08 · Prévision des ventes](#projet-08) | Découpage chronologique et comparaison à une prévision saisonnière sur des ventes simulées | [Kaggle · Store Sales](https://www.kaggle.com/competitions/store-sales-time-series-forecasting) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [09 · Recommandation de films](#projet-09) | Classement par similarité cosinus sur des genres et notes fictifs | [GroupLens · MovieLens](https://grouplens.org/datasets/movielens/) | [Personnalisation d’un programme sportif avec Spark](https://medium.com/@yonathanbouazizboaz/7e95a0c2298a) |
+| [10 · Analyse de sentiments](#projet-10) | Vectorisation TF-IDF et classification de petits avis fictifs en français | [Stanford · IMDb](https://ai.stanford.edu/~amaas/data/sentiment/) | [MLOps · Déployer et opérer le machine learning](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
 
 ### Deep learning
 
-| Projet | Ce que montre le script | Référence | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [04 · Chiffres manuscrits](projets/04_chiffres.py) | Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits | [scikit-learn · Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | [MLOps · Déployer et opérer le machine learning](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
-| [11 · Débruitage d’images](projets/11_autoencodeur.py) | Autoencodeur à trois couches cachées évalué sur des chiffres réels bruités artificiellement | [scikit-learn · Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
+| [04 · Chiffres manuscrits](#projet-04) | Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits | [scikit-learn · Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | [MLOps · Déployer et opérer le machine learning](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
+| [11 · Débruitage d’images](#projet-11) | Autoencodeur à trois couches cachées évalué sur des chiffres réels bruités artificiellement | [scikit-learn · Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 
 ### Reinforcement learning
 
-| Projet | Ce que montre le script | Référence | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [13 · Bandit à plusieurs bras](projets/13_bandit.py) | Stratégie epsilon-greedy et regret cumulé sur des clics simulés | [Sutton et Barto · Reinforcement Learning](http://incompleteideas.net/book/the-book-2nd.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
-| [14 · Navigation FrozenLake](projets/14_q_learning.py) | Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe | [Gymnasium · FrozenLake](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
+| [13 · Bandit à plusieurs bras](#projet-13) | Stratégie epsilon-greedy et regret cumulé sur des clics simulés | [Sutton et Barto · Reinforcement Learning](http://incompleteideas.net/book/the-book-2nd.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
+| [14 · Navigation FrozenLake](#projet-14) | Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe | [Gymnasium · FrozenLake](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 
 ### Automatisation métier et suivi ML
 
-| Projet | Ce que montre le script | CSV | Medium |
+| Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
-| [17 · Rapprochement de factures](projets/17_rapprochement.py) | Regrouper les paiements fractionnés et signaler les soldes, trop-perçus et paiements sans facture | [Factures](donnees/factures.csv) · [Paiements](donnees/paiements.csv) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
-| [18 · Réapprovisionnement des stocks](projets/18_reapprovisionnement.py) | Proposer une quantité à commander en tenant compte du délai, du stock de sécurité et des colis | [Inventaire](donnees/inventaire.csv) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
-| [19 · Surveillance de dérive des données](projets/19_derive_ml.py) | Comparer la répartition des segments et déclencher une alerte selon un seuil configurable | [Segments par période](donnees/derive_ml.csv) | [MLOps](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
+| [17 · Rapprochement de factures](#projet-17) | Regrouper les paiements fractionnés et signaler les soldes, trop-perçus et paiements sans facture | [Factures](donnees/factures.csv) · [Paiements](donnees/paiements.csv) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
+| [18 · Réapprovisionnement des stocks](#projet-18) | Proposer une quantité à commander en tenant compte du délai, du stock de sécurité et des colis | [Inventaire](donnees/inventaire.csv) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [19 · Surveillance de dérive des données](#projet-19) | Comparer la répartition des segments et déclencher une alerte selon un seuil configurable | [Segments par période](donnees/derive_ml.csv) | [MLOps](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
 
-La quantité proposée suppose une demande quotidienne stable et l’arrivée des commandes en cours à temps. La mesure de dérive compare les entrées du modèle. Pour évaluer l’évolution de ses performances, il faut aussi des résultats observés.
+## Fiches d’exécution
 
-## Exécutions avec les CSV d’exemple
+Commandes à lancer depuis le dossier `portfolio-python`, avec Python 3.10 ou plus récent. Dans JupyterLab, ouvre le notebook indiqué dans la fiche, choisis le noyau **Python 3**, puis lance **Run → Run All Cells**. Chaque notebook appelle le script correspondant et contient une sortie enregistrée. Le dossier `notebooks` doit rester à côté de `projets` et `donnees`.
 
-Les 19 scripts lisent les [CSV fournis](donnees/). Le dashboard lit aussi le [CSV des ventes du notebook](notebooks/ventes_exemple.csv). Les [résultats d’exécution](RESULTATS_CSV.md) montrent la sortie de chaque script et indiquent le CSV utilisé. Le [notebook des 19 exécutions](notebooks/executions_csv.ipynb) contient les mêmes sorties et permet de relancer les scripts.
+Les commandes utilisent l’activation macOS et Linux. Sur Windows PowerShell, l’équivalent est `.venv\Scripts\Activate.ps1`. Pour parcourir toutes les sorties d’un coup, consulte le [rapport global](RESULTATS_CSV.md) ou le [notebook des 19 projets](notebooks/executions_csv.ipynb).
 
-## Exécution
+### Data analyse
 
-Depuis le dossier `portfolio-python`, avec Python 3.10 ou plus récent.
+<a id="projet-12"></a>
+
+#### 12 · Analyse des ventes
+
+Agrégation du chiffre d’affaires par mois et produit sur un CSV fictif.
+
+[Script](projets/12_analyse_ventes.py) · [Notebook exécuté](notebooks/12_analyse_ventes.ipynb) · [Requirements](fiches/12/requirements.txt) · [Résultats](fiches/12/resultats.txt)
+
+CSV utilisés · [transactions.csv](donnees/transactions.csv)
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python projets/03_iris.py
+python -m pip install -r fiches/12/requirements.txt
+python projets/12_analyse_ventes.py
+jupyter lab notebooks/12_analyse_ventes.ipynb
 ```
 
-Les scripts fonctionnent hors ligne une fois les dépendances installées. Les CSV Iris et Digits proviennent de scikit-learn. La classification et l’autoencodeur réutilisent le CSV Digits. Les autres projets utilisent des données fictives ou des environnements simulés.
+<a id="projet-15"></a>
+
+#### 15 · Qualité des données CSV
+
+Détection des doublons, identifiants manquants et montants invalides.
+
+[Script](projets/15_qualite_donnees.py) · [Notebook exécuté](notebooks/15_qualite_donnees.ipynb) · [Requirements](fiches/15/requirements.txt) · [Résultats](fiches/15/resultats.txt)
+
+CSV utilisés · [qualite.csv](donnees/qualite.csv)
 
 ```bash
-python projets/12_analyse_ventes.py
-python projets/04_chiffres.py
-python projets/11_autoencodeur.py
-python projets/13_bandit.py
-python projets/14_q_learning.py
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/15/requirements.txt
+python projets/15_qualite_donnees.py
+jupyter lab notebooks/15_qualite_donnees.ipynb
 ```
 
-Pour contrôler vos données, passez à `15_qualite_donnees.py` le chemin d’un CSV UTF-8 avec les colonnes `id` et `montant`.
+Les anomalies du CSV de démonstration sont intentionnelles. Tu peux aussi passer ton propre fichier avec `python projets/15_qualite_donnees.py chemin.csv`.
+
+### EDA · Analyse exploratoire
+
+<a id="projet-16"></a>
+
+#### 16 · Dashboard EDA
+
+[Ouvrir le tableau de bord interactif](dashboard/index.html) pour explorer Iris par espèce et mesure ou des ventes simulées par produit et mois.
+
+[Script](projets/16_eda_dashboard.py) · [Notebook exécuté](notebooks/16_eda_dashboard.ipynb) · [Requirements](fiches/16/requirements.txt) · [Résultats](fiches/16/resultats.txt)
+
+CSV utilisés · [iris.csv](donnees/iris.csv) · [ventes_exemple.csv](notebooks/ventes_exemple.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/16/requirements.txt
+python projets/16_eda_dashboard.py
+jupyter lab notebooks/16_eda_dashboard.ipynb
+```
+
+Après avoir régénéré les données, ouvre le [dashboard interactif](dashboard/index.html). Pour un aperçu statique, consulte les [trois graphiques](notebooks/graphiques_ventes.png). Le [notebook d’analyse des ventes](notebooks/eda_ventes.ipynb) peut aussi être relancé avec les dépendances de la fiche.
+
+### Machine learning
+
+<a id="projet-01"></a>
+
+#### 01 · Survie sur le Titanic
+
+Classification binaire et ROC AUC sur des passagers simulés.
+
+[Script](projets/01_titanic.py) · [Notebook exécuté](notebooks/01_titanic.ipynb) · [Requirements](fiches/01/requirements.txt) · [Résultats](fiches/01/resultats.txt)
+
+CSV utilisés · [titanic.csv](donnees/titanic.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/01/requirements.txt
+python projets/01_titanic.py
+jupyter lab notebooks/01_titanic.ipynb
+```
+
+<a id="projet-02"></a>
+
+#### 02 · Prix de l’immobilier
+
+Régression et comparaison à une référence médiane sur des prix simulés.
+
+[Script](projets/02_prix_immobilier.py) · [Notebook exécuté](notebooks/02_prix_immobilier.ipynb) · [Requirements](fiches/02/requirements.txt) · [Résultats](fiches/02/resultats.txt)
+
+CSV utilisés · [immobilier.csv](donnees/immobilier.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/02/requirements.txt
+python projets/02_prix_immobilier.py
+jupyter lab notebooks/02_prix_immobilier.ipynb
+```
+
+<a id="projet-03"></a>
+
+#### 03 · Classification Iris
+
+Prétraitement, k plus proches voisins et rapport par espèce sur des mesures réelles.
+
+[Script](projets/03_iris.py) · [Notebook exécuté](notebooks/03_iris.ipynb) · [Requirements](fiches/03/requirements.txt) · [Résultats](fiches/03/resultats.txt)
+
+CSV utilisés · [iris.csv](donnees/iris.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/03/requirements.txt
+python projets/03_iris.py
+jupyter lab notebooks/03_iris.ipynb
+```
+
+Le CSV Iris contient des mesures réelles. Le rapport donne les métriques pour chaque espèce.
+
+<a id="projet-05"></a>
+
+#### 05 · Résiliation client
+
+Estimation du risque et mesure de précision moyenne sur des clients simulés.
+
+[Script](projets/05_churn.py) · [Notebook exécuté](notebooks/05_churn.ipynb) · [Requirements](fiches/05/requirements.txt) · [Résultats](fiches/05/resultats.txt)
+
+CSV utilisés · [churn.csv](donnees/churn.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/05/requirements.txt
+python projets/05_churn.py
+jupyter lab notebooks/05_churn.ipynb
+```
+
+<a id="projet-06"></a>
+
+#### 06 · Détection de fraude
+
+Traitement du déséquilibre et mesure de précision moyenne sur des transactions simulées.
+
+[Script](projets/06_fraude.py) · [Notebook exécuté](notebooks/06_fraude.ipynb) · [Requirements](fiches/06/requirements.txt) · [Résultats](fiches/06/resultats.txt)
+
+CSV utilisés · [fraude.csv](donnees/fraude.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/06/requirements.txt
+python projets/06_fraude.py
+jupyter lab notebooks/06_fraude.ipynb
+```
+
+<a id="projet-07"></a>
+
+#### 07 · Segmentation client
+
+K-means, profils des groupes et score de silhouette sur des clients simulés.
+
+[Script](projets/07_segmentation.py) · [Notebook exécuté](notebooks/07_segmentation.ipynb) · [Requirements](fiches/07/requirements.txt) · [Résultats](fiches/07/resultats.txt)
+
+CSV utilisés · [segmentation.csv](donnees/segmentation.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/07/requirements.txt
+python projets/07_segmentation.py
+jupyter lab notebooks/07_segmentation.ipynb
+```
+
+<a id="projet-08"></a>
+
+#### 08 · Prévision des ventes
+
+Découpage chronologique et comparaison à une prévision saisonnière sur des ventes simulées.
+
+[Script](projets/08_ventes.py) · [Notebook exécuté](notebooks/08_ventes.ipynb) · [Requirements](fiches/08/requirements.txt) · [Résultats](fiches/08/resultats.txt)
+
+CSV utilisés · [ventes_journalieres.csv](donnees/ventes_journalieres.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/08/requirements.txt
+python projets/08_ventes.py
+jupyter lab notebooks/08_ventes.ipynb
+```
+
+Le script réserve la fin de la série à l’évaluation et compare son erreur à une référence hebdomadaire.
+
+<a id="projet-09"></a>
+
+#### 09 · Recommandation de films
+
+Classement par similarité cosinus sur des genres et notes fictifs.
+
+[Script](projets/09_recommandation.py) · [Notebook exécuté](notebooks/09_recommandation.ipynb) · [Requirements](fiches/09/requirements.txt) · [Résultats](fiches/09/resultats.txt)
+
+CSV utilisés · [films.csv](donnees/films.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/09/requirements.txt
+python projets/09_recommandation.py
+jupyter lab notebooks/09_recommandation.ipynb
+```
+
+<a id="projet-10"></a>
+
+#### 10 · Analyse de sentiments
+
+Vectorisation TF-IDF et classification de petits avis fictifs en français.
+
+[Script](projets/10_sentiments.py) · [Notebook exécuté](notebooks/10_sentiments.ipynb) · [Requirements](fiches/10/requirements.txt) · [Résultats](fiches/10/resultats.txt)
+
+CSV utilisés · [avis.csv](donnees/avis.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/10/requirements.txt
+python projets/10_sentiments.py
+jupyter lab notebooks/10_sentiments.ipynb
+```
+
+### Deep learning
+
+<a id="projet-04"></a>
+
+#### 04 · Chiffres manuscrits
+
+Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits.
+
+[Script](projets/04_chiffres.py) · [Notebook exécuté](notebooks/04_chiffres.ipynb) · [Requirements](fiches/04/requirements.txt) · [Résultats](fiches/04/resultats.txt)
+
+CSV utilisés · [chiffres.csv](donnees/chiffres.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/04/requirements.txt
+python projets/04_chiffres.py
+jupyter lab notebooks/04_chiffres.ipynb
+```
+
+Le CSV contient un sous-ensemble réel de Digits. La matrice de confusion présente les classes réelles en ligne et les prédictions en colonne.
+
+<a id="projet-11"></a>
+
+#### 11 · Débruitage d’images
+
+Autoencodeur à trois couches cachées évalué sur des chiffres réels bruités artificiellement.
+
+[Script](projets/11_autoencodeur.py) · [Notebook exécuté](notebooks/11_autoencodeur.ipynb) · [Requirements](fiches/11/requirements.txt) · [Résultats](fiches/11/resultats.txt)
+
+CSV utilisés · [chiffres.csv](donnees/chiffres.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/11/requirements.txt
+python projets/11_autoencodeur.py
+jupyter lab notebooks/11_autoencodeur.ipynb
+```
+
+Les chiffres proviennent de Digits. Le script ajoute du bruit et compare l’erreur avant et après reconstruction.
+
+### Reinforcement learning
+
+<a id="projet-13"></a>
+
+#### 13 · Bandit à plusieurs bras
+
+Stratégie epsilon-greedy et regret cumulé sur des clics simulés.
+
+[Script](projets/13_bandit.py) · [Notebook exécuté](notebooks/13_bandit.ipynb) · [Requirements](fiches/13/requirements.txt) · [Résultats](fiches/13/resultats.txt)
+
+CSV utilisés · [bandit.csv](donnees/bandit.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/13/requirements.txt
+python projets/13_bandit.py
+jupyter lab notebooks/13_bandit.ipynb
+```
+
+Le CSV décrit les probabilités de clic de l’environnement simulé. Le regret est moyenné sur 20 simulations.
+
+<a id="projet-14"></a>
+
+#### 14 · Navigation FrozenLake
+
+Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe.
+
+[Script](projets/14_q_learning.py) · [Notebook exécuté](notebooks/14_q_learning.ipynb) · [Requirements](fiches/14/requirements.txt) · [Résultats](fiches/14/resultats.txt)
+
+CSV utilisés · [frozenlake.csv](donnees/frozenlake.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/14/requirements.txt
+python projets/14_q_learning.py
+jupyter lab notebooks/14_q_learning.ipynb
+```
+
+Le CSV définit la grille. Le script compare la politique apprise à des actions aléatoires sur le même environnement.
+
+### Automatisation métier et suivi ML
+
+<a id="projet-17"></a>
+
+#### 17 · Rapprochement de factures
+
+Regrouper les paiements fractionnés et signaler les soldes, trop-perçus et paiements sans facture.
+
+[Script](projets/17_rapprochement.py) · [Notebook exécuté](notebooks/17_rapprochement.ipynb) · [Requirements](fiches/17/requirements.txt) · [Résultats](fiches/17/resultats.txt)
+
+CSV utilisés · [factures.csv](donnees/factures.csv) · [paiements.csv](donnees/paiements.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/17/requirements.txt
+python projets/17_rapprochement.py
+jupyter lab notebooks/17_rapprochement.ipynb
+```
+
+<a id="projet-18"></a>
+
+#### 18 · Réapprovisionnement des stocks
+
+Proposer une quantité à commander en tenant compte du délai, du stock de sécurité et des colis.
+
+[Script](projets/18_reapprovisionnement.py) · [Notebook exécuté](notebooks/18_reapprovisionnement.ipynb) · [Requirements](fiches/18/requirements.txt) · [Résultats](fiches/18/resultats.txt)
+
+CSV utilisés · [inventaire.csv](donnees/inventaire.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/18/requirements.txt
+python projets/18_reapprovisionnement.py
+jupyter lab notebooks/18_reapprovisionnement.ipynb
+```
+
+Le calcul suppose une demande quotidienne stable et la réception à temps des commandes déjà passées.
+
+<a id="projet-19"></a>
+
+#### 19 · Surveillance de dérive des données
+
+Comparer la répartition des segments et déclencher une alerte selon un seuil configurable.
+
+[Script](projets/19_derive_ml.py) · [Notebook exécuté](notebooks/19_derive_ml.ipynb) · [Requirements](fiches/19/requirements.txt) · [Résultats](fiches/19/resultats.txt)
+
+CSV utilisés · [derive_ml.csv](donnees/derive_ml.csv)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fiches/19/requirements.txt
+python projets/19_derive_ml.py
+jupyter lab notebooks/19_derive_ml.ipynb
+```
+
+Le script surveille les données reçues par un modèle. Le seuil se règle avec `--seuil`. Pour mesurer la performance du modèle, il faudrait aussi connaître les résultats observés.

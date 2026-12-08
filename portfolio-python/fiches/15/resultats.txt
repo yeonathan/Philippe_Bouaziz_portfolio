@@ -1,0 +1,4 @@
+Ligne 3 : identifiant dupliqué
+Ligne 4 : montant invalide
+Ligne 5 : montant invalide
+Ligne 6 : montant invalide
