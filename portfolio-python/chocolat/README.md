@@ -1,6 +1,6 @@
 # Chocolat noir et notes de dégustation
 
-Projet compagnon d’un article Medium sur le lien entre teneur en cacao et note de dégustation. L’analyse couvre 2 530 dégustations de 580 fabricants, avec une validation par fabricant.
+Projet compagnon d’un nouvel épisode de la [série chocolat de Philippe Bouaziz sur Medium](https://medium.com/@yonathanbouazizboaz) sur le lien entre teneur en cacao et note de dégustation. L’analyse couvre 2 530 dégustations de 580 fabricants, avec une validation par fabricant.
 
 - [Article Medium prêt à publier](ARTICLE_MEDIUM.md)
 - [Notebook Jupyter avec les résultats](chocolat.ipynb)

@@ -2,6 +2,8 @@
 
 *J’ai analysé 2 530 notes de dégustation pour voir ce qu’un seul chiffre sur l’emballage permet de prédire.*
 
+Dans ma série sur le chocolat, je poursuis l’exploration des notes de dégustation en partant d’un chiffre que l’on voit avant même d’ouvrir la tablette : le pourcentage de cacao. [Philippe Bouaziz sur Medium](https://medium.com/@yonathanbouazizboaz)
+
 Deux tablettes affichent 70 % de cacao. Dans le jeu de données que j’ai étudié, l’une reçoit 1 sur 5, l’autre 4 sur 5. Les deux appartiennent pourtant au groupe de teneur le plus fréquent. C’est ce contraste qui m’a donné envie de tester jusqu’où le pourcentage de cacao pouvait servir à prédire une note.
 
 ## Ce que j’ai mesuré
