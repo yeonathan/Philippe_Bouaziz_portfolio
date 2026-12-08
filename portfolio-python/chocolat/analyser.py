@@ -22,7 +22,7 @@ SOURCE = ("https://raw.githubusercontent.com/rfordatascience/tidytuesday/"
 EMPREINTE = "356e2639eccb6859407a1202c15e1e444cf5c22e0da128c889824cfcb647127d"
 
 
-def charger():
+def charger_brut():
     fichier = RACINE / ".cache" / "chocolate.csv"
     if fichier.exists():
         contenu = fichier.read_bytes()
@@ -34,11 +34,19 @@ def charger():
     if not fichier.exists():
         fichier.parent.mkdir(exist_ok=True)
         fichier.write_bytes(contenu)
-    donnees = pd.read_csv(BytesIO(contenu))
+    return pd.read_csv(BytesIO(contenu))
+
+
+def preparer(donnees):
+    donnees = donnees.copy()
     donnees["cacao"] = pd.to_numeric(donnees["cocoa_percent"].str.rstrip("%"), errors="coerce")
     valides = donnees["cacao"].between(0, 100) & donnees["rating"].between(1, 5)
     valides &= donnees["company_manufacturer"].notna()
     return donnees.loc[valides].copy(), int((~valides).sum())
+
+
+def charger():
+    return preparer(charger_brut())
 
 
 def analyser(donnees):

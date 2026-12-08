@@ -1,0 +1,11 @@
+,type_source,manquants,valeurs_distinctes,type_eda
+ref,int64,0,630,int64
+company_manufacturer,object,0,580,object
+company_location,object,0,67,object
+review_date,int64,0,16,int64
+country_of_bean_origin,object,0,62,object
+specific_bean_origin_or_bar_name,object,0,1605,object
+cocoa_percent,object,0,46,float64
+ingredients,object,87,21,object
+most_memorable_characteristics,object,0,2487,object
+rating,float64,0,12,float64

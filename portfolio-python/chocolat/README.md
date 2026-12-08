@@ -10,6 +10,18 @@ Projet compagnon d’un nouvel épisode de la [série chocolat de Philippe Bouaz
 
 ![Notes selon la teneur en cacao et comparaison des erreurs de prédiction](resultats/chocolat.png)
 
+## Analyse exploratoire
+
+Le [tableau de bord EDA](resultats/eda_chocolat.png) montre la distribution de la teneur en cacao, les notes des six origines les plus représentées hors assemblages, les moyennes annuelles avec leurs effectifs et les corrélations de Spearman.
+
+![Histogramme des teneurs, boxplots des notes par origine, évolution annuelle et matrice de corrélation](resultats/eda_chocolat.png)
+
+Sur 2 530 dégustations, l’audit relève **87 valeurs manquantes dans la colonne des ingrédients** et **aucun doublon exact**. La teneur médiane est de **70 %** et la note médiane de **3,25 sur 5**. La corrélation de Spearman entre teneur et note vaut **−0,11**. Les moyennes annuelles décrivent les dégustations disponibles chaque année, dont les volumes et la composition varient.
+
+- [Bilan qualité](resultats/eda_bilan.json) · [Types et valeurs manquantes par colonne](resultats/eda_profil_colonnes.csv)
+- [Statistiques par origine](resultats/eda_origines.csv) · [Statistiques par année](resultats/eda_annees.csv)
+- [Corrélations de Spearman](resultats/eda_correlation_spearman.csv) · [Corrélations de Pearson](resultats/eda_correlation_pearson.csv)
+
 ## Reproduire
 
 Depuis ce dossier, avec Python 3.11 ou 3.12.
@@ -18,6 +30,7 @@ Depuis ce dossier, avec Python 3.11 ou 3.12.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python eda.py
 python analyser.py
 jupyter lab chocolat.ipynb
 ```

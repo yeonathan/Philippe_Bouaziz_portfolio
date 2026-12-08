@@ -1,0 +1,14 @@
+{
+  "lignes_source": 2530,
+  "colonnes_source": 10,
+  "lignes_retenues": 2530,
+  "lignes_exclues": 0,
+  "doublons_exacts": 0,
+  "manquants_par_colonne": {
+    "ingredients": 87
+  },
+  "cacao_median_pct": 70.0,
+  "note_mediane": 3.25,
+  "association_cacao_note_spearman": -0.1099,
+  "association_cacao_note_pearson": -0.1467
+}

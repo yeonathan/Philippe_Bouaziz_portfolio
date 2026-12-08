@@ -12,6 +12,12 @@ Pour retrouver mon approche de l’analyse exploratoire en Python, lis aussi [Be
 
 Je suis parti de *Flavors of Cacao*, un jeu de 2 530 dégustations de 580 fabricants, de 2006 à 2021. Chaque ligne indique notamment le fabricant, l’origine déclarée des fèves, la teneur en cacao et la note de dégustation. J’ai converti les pourcentages en nombres et vérifié que les notes, les teneurs et les noms des fabricants étaient exploitables. Toutes les lignes ont passé ces contrôles. [Documentation du dataset](https://github.com/rfordatascience/tidytuesday/tree/a7a7ecdd3a1b87ad75903db4d0081b9199413385/data/2022/2022-01-18)
 
+## Ce que révèle l’analyse exploratoire
+
+L’audit repère 87 valeurs manquantes dans les ingrédients, sans doublon exact. La note médiane est de 3,25 sur 5. Le tableau de bord compare la distribution de la teneur, les notes par origine et les moyennes annuelles. La corrélation de rang de Spearman entre teneur et note est de −0,11, ce qui rejoint le constat d’une association faible.
+
+![Distribution du cacao, notes par origine, moyennes annuelles et corrélations](resultats/eda_chocolat.png)
+
 ## À 70 % de cacao, les notes couvrent trois points
 
 Le groupe des 70 % compte 1 046 dégustations, soit 41 % de l’échantillon. Ses notes vont de 1 à 4 sur 5. Sur l’ensemble du jeu, la corrélation de Pearson entre teneur et note est de **−0,147**. La relation linéaire est faible et légèrement négative dans cet échantillon. Le nuage de points montre une dispersion importante à teneur identique.
