@@ -1,0 +1,16 @@
+{
+  "cout_contact_hypothetique": 10,
+  "cout_non_detection_hypothetique": 100,
+  "test_seuil_optimise": {
+    "seuil": 0.09,
+    "contacts": 904,
+    "resiliations_non_detectees": 22,
+    "cout_scenario": 11240
+  },
+  "test_seuil_050": {
+    "seuil": 0.5,
+    "contacts": 323,
+    "resiliations_non_detectees": 179,
+    "cout_scenario": 21130
+  }
+}

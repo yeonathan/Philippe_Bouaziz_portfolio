@@ -1,0 +1,8 @@
+{
+  "clients_train": 4225,
+  "clients_test": 1409,
+  "roc_auc": 0.8302061536076881,
+  "precision_moyenne": 0.6214976503016143,
+  "prevalence": 0.2654364797728886,
+  "brier": 0.14216914513308487
+}

@@ -1,0 +1,11 @@
+cas,nom,equipe,age,score,score_retenu,decision
+masque,Alice,,,65,65.000000,
+masque,Bob,,,45,,
+masque,Charlie,,,80,80.000000,
+plancher,Alice,,,75,75.000000,
+plancher,Bob,,,55,60.000000,
+plancher,Charlie,,,60,60.000000,
+qualification,Alice,,22.000000,85,,qualified
+qualification,Bob,,17.000000,75,,not qualified
+qualification,Charlie,,25.000000,65,,not qualified
+qualification,David,,19.000000,90,,qualified

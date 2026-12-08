@@ -1,0 +1,5 @@
+axe,groupe,clients,positifs,tpr,fpr,roc_auc
+gender,Female,714,207,0.516908,0.151874,0.816011
+gender,Male,695,167,0.526946,0.096591,0.843279
+SeniorCitizen,0,1170,272,0.514706,0.102450,0.839785
+SeniorCitizen,1,239,102,0.539216,0.262774,0.742236

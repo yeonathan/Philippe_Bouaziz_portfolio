@@ -2,6 +2,8 @@
 
 Le catalogue est organisé par catégorie et les projets sont classés par numéro dans chaque catégorie. Clique sur un projet pour accéder à sa fiche et à ses commandes. La colonne Medium renvoie à un article associé ou au profil de l’auteur.
 
+[Voir les 10 parcours de bout en bout sur les datasets de mes articles Medium](end-to-end/README.md)
+
 ## Catalogue
 
 ### Data analyse

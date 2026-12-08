@@ -1,0 +1,17 @@
+cas,nom,equipe,age,score
+masque,Alice,,,65
+masque,Bob,,,45
+masque,Charlie,,,80
+plancher,Alice,,,75
+plancher,Bob,,,55
+plancher,Charlie,,,60
+qualification,Alice,,22,85
+qualification,Bob,,17,75
+qualification,Charlie,,25,65
+qualification,David,,19,90
+equipe,,A,,10
+equipe,,A,,20
+equipe,,A,,30
+equipe,,B,,40
+equipe,,B,,50
+equipe,,B,,60

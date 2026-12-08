@@ -1,0 +1,8 @@
+{
+  "clients_test": 1409,
+  "seuil": 0.5,
+  "ecart_tpr_max_par_axe": {
+    "SeniorCitizen": 0.02450980392156865,
+    "gender": 0.010037895224044746
+  }
+}

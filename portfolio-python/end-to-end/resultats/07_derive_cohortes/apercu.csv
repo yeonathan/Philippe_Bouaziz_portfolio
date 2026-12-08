@@ -1,0 +1,5 @@
+variable,distance,alerte
+Contract,0.524892,True
+PaymentMethod,0.330095,True
+TechSupport,0.233109,True
+InternetService,0.026110,False

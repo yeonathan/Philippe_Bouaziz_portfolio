@@ -1,0 +1,11 @@
+{
+  "clients_anciennete_jusqua_12_mois": 2186,
+  "clients_anciennete_plus_de_12_mois": 4857,
+  "seuil": 0.15,
+  "alertes": [
+    "Contract",
+    "PaymentMethod",
+    "TechSupport"
+  ],
+  "protocole": "Comparaison de cohortes dans un seul instantané"
+}

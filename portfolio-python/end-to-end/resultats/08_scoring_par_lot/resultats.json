@@ -1,0 +1,7 @@
+{
+  "clients_recus": 1409,
+  "clients_exportes": 100,
+  "quota": 100,
+  "seuil": 0.5,
+  "cible_incluse_dans_export": false
+}

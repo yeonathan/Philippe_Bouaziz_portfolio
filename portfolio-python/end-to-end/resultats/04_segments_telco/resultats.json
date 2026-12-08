@@ -1,0 +1,6 @@
+{
+  "segments": 5,
+  "silhouette_validation": 0.41799591886333937,
+  "silhouette_test": 0.40901250865428407,
+  "clients_test": 1409
+}

@@ -1,0 +1,14 @@
+cas,ligne,value,A,B
+mask,1,10,,
+mask,2,-5,,
+mask,3,20,,
+mask,4,-15,,
+mask,5,0,,
+colonnes,1,,10,5
+colonnes,2,,-1,-7
+colonnes,3,,0,2
+fillna,1,4,,
+fillna,2,-3,,
+fillna,3,0,,
+fillna,4,8,,
+fillna,5,-1,,
