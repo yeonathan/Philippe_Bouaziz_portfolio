@@ -4,6 +4,8 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 [Voir les 10 parcours de bout en bout sur les datasets de mes articles Medium](end-to-end/README.md)
 
+[Article Medium et projet sur le dataset chocolat](chocolat/README.md)
+
 ## Catalogue
 
 ### Data analyse

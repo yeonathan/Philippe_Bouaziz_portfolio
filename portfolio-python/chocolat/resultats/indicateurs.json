@@ -1,0 +1,19 @@
+{
+  "degustations": 2530,
+  "lignes_exclues": 0,
+  "fabricants": 580,
+  "annees": [
+    2006,
+    2021
+  ],
+  "pearson_cacao_note": -0.1466895950803473,
+  "tablettes_a_70_pct": 1046,
+  "notes_a_70_pct": [
+    1.0,
+    4.0
+  ],
+  "mae_validation_par_fabricant": {
+    "mediane": 0.350296442687747,
+    "cacao_seul": 0.3485615715254779
+  }
+}
