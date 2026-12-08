@@ -6,6 +6,8 @@ Dans ma série sur le chocolat, je poursuis l’exploration des notes de dégust
 
 Deux tablettes affichent 70 % de cacao. Dans le jeu de données que j’ai étudié, l’une reçoit 1 sur 5, l’autre 4 sur 5. Les deux appartiennent pourtant au groupe de teneur le plus fréquent. C’est ce contraste qui m’a donné envie de tester jusqu’où le pourcentage de cacao pouvait servir à prédire une note.
 
+Pour retrouver mon approche de l’analyse exploratoire en Python, lis aussi [Better, Faster, Stronger Python Exploratory Data Analysis (EDA)](https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64).
+
 ## Ce que j’ai mesuré
 
 Je suis parti de *Flavors of Cacao*, un jeu de 2 530 dégustations de 580 fabricants, de 2006 à 2021. Chaque ligne indique notamment le fabricant, l’origine déclarée des fèves, la teneur en cacao et la note de dégustation. J’ai converti les pourcentages en nombres et vérifié que les notes, les teneurs et les noms des fabricants étaient exploitables. Toutes les lignes ont passé ces contrôles. [Documentation du dataset](https://github.com/rfordatascience/tidytuesday/tree/a7a7ecdd3a1b87ad75903db4d0081b9199413385/data/2022/2022-01-18)

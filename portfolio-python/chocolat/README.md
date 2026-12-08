@@ -2,7 +2,8 @@
 
 Projet compagnon d’un nouvel épisode de la [série chocolat de Philippe Bouaziz sur Medium](https://medium.com/@yonathanbouazizboaz) sur le lien entre teneur en cacao et note de dégustation. L’analyse couvre 2 530 dégustations de 580 fabricants, avec une validation par fabricant.
 
-- [Article Medium prêt à publier](ARTICLE_MEDIUM.md)
+- [Nouvel article prêt à publier sur Medium](ARTICLE_MEDIUM.md)
+- Article Medium de Philippe Bouaziz · [Better, Faster, Stronger Python Exploratory Data Analysis (EDA)](https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64)
 - [Notebook Jupyter avec les résultats](chocolat.ipynb)
 - [Graphique](resultats/chocolat.png) · [Indicateurs JSON](resultats/indicateurs.json) · [Agrégats CSV](resultats/notes_par_teneur.csv)
 - [Dataset documenté par TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/a7a7ecdd3a1b87ad75903db4d0081b9199413385/data/2022/2022-01-18)
