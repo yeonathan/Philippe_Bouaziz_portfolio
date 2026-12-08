@@ -1,0 +1,5 @@
+sku,stock,en_commande,demande_jour,delai_jours,stock_securite,multiple_colis
+CAFE,34,0,8,5,12,12
+THE,90,0,5,7,10,10
+CACAO,12,15,6,4,8,6
+FILTRE,15,20,4,5,10,5

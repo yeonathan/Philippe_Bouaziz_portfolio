@@ -1,4 +1,4 @@
-# Résultats des 16 exécutions sur CSV
+# Résultats des 19 exécutions sur CSV
 
 ## 01 · Survie sur le Titanic
 
@@ -163,5 +163,39 @@ Données : [iris.csv](donnees/iris.csv) et [ventes_exemple.csv](notebooks/ventes
 
 ```text
 Données du dashboard écrites dans dashboard/donnees.js
+```
+
+## 17 · Rapprochement de factures
+
+Données : [factures.csv](donnees/factures.csv) et [paiements.csv](donnees/paiements.csv)
+
+```text
+F-001 | soldée | solde 0.00 €
+F-002 | à encaisser | solde 50.00 €
+F-003 | à encaisser | solde 890.00 €
+F-004 | trop-perçu | solde -30.00 €
+F-099 | paiement sans facture | 100.00 €
+```
+
+## 18 · Réapprovisionnement des stocks
+
+Données : [inventaire.csv](donnees/inventaire.csv)
+
+```text
+CAFE | stock cible 52 | quantité à commander 24
+THE | stock cible 45 | quantité à commander 0
+CACAO | stock cible 32 | quantité à commander 6
+FILTRE | stock cible 30 | quantité à commander 0
+```
+
+## 19 · Surveillance de dérive des données
+
+Données : [derive_ml.csv](donnees/derive_ml.csv)
+
+```text
+actif | référence 55% | courante 40%
+inactif | référence 20% | courante 20%
+nouveau | référence 25% | courante 40%
+Distance de variation totale : 15.0% | seuil : 10.0% | alerte de dérive
 ```
 

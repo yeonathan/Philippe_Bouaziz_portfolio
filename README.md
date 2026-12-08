@@ -16,7 +16,7 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 ## Projets Python
 
-[Voir les 16 projets Python et les articles Medium associés](portfolio-python/README.md) · [Ouvrir le tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
+[Voir les 19 projets Python et les articles Medium associés](portfolio-python/README.md) · [Ouvrir le tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
 
 ## Technologies Utilisées
 

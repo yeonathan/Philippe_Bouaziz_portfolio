@@ -1,4 +1,4 @@
-# Portfolio Python | 16 projets avec scripts
+# Portfolio Python | 19 projets avec scripts
 
 Cette sélection couvre l’analyse de données, l’analyse exploratoire (EDA), le machine learning, le deep learning et le reinforcement learning. Les références sont des jeux de données, défis et tutoriels qui documentent les cas d’usage. Les statistiques publiques de consultation par les recruteurs n’ont pas pu être établies. La numérotation sert à retrouver les scripts.
 
@@ -63,9 +63,19 @@ jupyter lab
 | [13 · Bandit à plusieurs bras](projets/13_bandit.py) | Stratégie epsilon-greedy et regret cumulé sur des clics simulés | [Sutton et Barto · Reinforcement Learning](http://incompleteideas.net/book/the-book-2nd.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 | [14 · Navigation FrozenLake](projets/14_q_learning.py) | Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe | [Gymnasium · FrozenLake](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 
+### Automatisation métier et suivi ML
+
+| Projet | Ce que montre le script | CSV | Medium |
+|---|---|---|---|
+| [17 · Rapprochement de factures](projets/17_rapprochement.py) | Regrouper les paiements fractionnés et signaler les soldes, trop-perçus et paiements sans facture | [Factures](donnees/factures.csv) · [Paiements](donnees/paiements.csv) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
+| [18 · Réapprovisionnement des stocks](projets/18_reapprovisionnement.py) | Proposer une quantité à commander en tenant compte du délai, du stock de sécurité et des colis | [Inventaire](donnees/inventaire.csv) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
+| [19 · Surveillance de dérive des données](projets/19_derive_ml.py) | Comparer la répartition des segments et déclencher une alerte selon un seuil configurable | [Segments par période](donnees/derive_ml.csv) | [MLOps](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
+
+La quantité proposée suppose une demande quotidienne stable et l’arrivée des commandes en cours à temps. La mesure de dérive compare les entrées du modèle. Pour évaluer l’évolution de ses performances, il faut aussi des résultats observés.
+
 ## Exécutions avec les CSV d’exemple
 
-Les 16 scripts lisent les [CSV fournis](donnees/). Le dashboard lit aussi le [CSV des ventes du notebook](notebooks/ventes_exemple.csv). Les [résultats d’exécution](RESULTATS_CSV.md) montrent la sortie de chaque script et indiquent le CSV utilisé. Le [notebook des 16 exécutions](notebooks/executions_csv.ipynb) contient les mêmes sorties et permet de relancer les scripts.
+Les 19 scripts lisent les [CSV fournis](donnees/). Le dashboard lit aussi le [CSV des ventes du notebook](notebooks/ventes_exemple.csv). Les [résultats d’exécution](RESULTATS_CSV.md) montrent la sortie de chaque script et indiquent le CSV utilisé. Le [notebook des 19 exécutions](notebooks/executions_csv.ipynb) contient les mêmes sorties et permet de relancer les scripts.
 
 ## Exécution
 
