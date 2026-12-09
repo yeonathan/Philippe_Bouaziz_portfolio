@@ -2,6 +2,52 @@
 
 Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, un expert en transformation digitale, Data Scientist et Ingénieur IA. Ce site web présente son profil professionnel, ses expériences, ses projets clients, et son portfolio de projets personnels et créatifs.
 
+## 19 projets Python
+
+[**Ouvrir le catalogue complet**](portfolio-python/README.md#catalogue) · [Tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
+
+<details>
+<summary>Afficher les 19 projets par catégorie</summary>
+
+**Data analyse**
+
+- [12 · Analyse des ventes](portfolio-python/README.md#projet-12)
+- [15 · Qualité des données CSV](portfolio-python/README.md#projet-15)
+
+**EDA · Analyse exploratoire**
+
+- [16 · Dashboard EDA](portfolio-python/README.md#projet-16)
+
+**Machine learning**
+
+- [01 · Survie sur le Titanic](portfolio-python/README.md#projet-01)
+- [02 · Prix de l’immobilier](portfolio-python/README.md#projet-02)
+- [03 · Classification Iris](portfolio-python/README.md#projet-03)
+- [05 · Résiliation client](portfolio-python/README.md#projet-05)
+- [06 · Détection de fraude](portfolio-python/README.md#projet-06)
+- [07 · Segmentation client](portfolio-python/README.md#projet-07)
+- [08 · Prévision des ventes](portfolio-python/README.md#projet-08)
+- [09 · Recommandation de films](portfolio-python/README.md#projet-09)
+- [10 · Analyse de sentiments](portfolio-python/README.md#projet-10)
+
+**Deep learning**
+
+- [04 · Chiffres manuscrits](portfolio-python/README.md#projet-04)
+- [11 · Débruitage d’images](portfolio-python/README.md#projet-11)
+
+**Reinforcement learning**
+
+- [13 · Bandit à plusieurs bras](portfolio-python/README.md#projet-13)
+- [14 · Navigation FrozenLake](portfolio-python/README.md#projet-14)
+
+**Automatisation métier et suivi ML**
+
+- [17 · Rapprochement de factures](portfolio-python/README.md#projet-17)
+- [18 · Réapprovisionnement des stocks](portfolio-python/README.md#projet-18)
+- [19 · Surveillance de dérive des données](portfolio-python/README.md#projet-19)
+
+</details>
+
 ## Fonctionnalités
 
     Profil professionnel : Un résumé de l'expertise de Philippe, ses compétences clés et ses certifications.
@@ -13,10 +59,6 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
     Blogs & Art IA : Présentation des articles publiés et des créations artistiques en IA.
 
     Contact : Une section simple pour trouver les informations de contact de Philippe.
-
-## Projets Python
-
-[Voir les 19 projets Python et les articles Medium associés](portfolio-python/README.md) · [Ouvrir le tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
 
 ## Technologies Utilisées
 
