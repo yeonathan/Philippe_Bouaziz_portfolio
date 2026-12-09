@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: brut
+    schema: brut
+    tables:
+      - name: ventes
+        columns:
+          - name: id
+            data_tests: [not_null, unique]
+models:
+  - name: ventes_mensuelles
+    columns:
+      - name: mois
+        data_tests: [not_null, unique]
+      - name: chiffre_affaires_eur
+        data_tests: [not_null]

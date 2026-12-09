@@ -1,0 +1,38 @@
+{
+  "precision_moyenne": {
+    "reference": 0.30017915996373806,
+    "candidat": 0.4984750487016708
+  },
+  "seuil_gain": 0.01,
+  "promu": true,
+  "journal": [
+    {
+      "action": "initialiser",
+      "active": "reference-61887295811e"
+    },
+    {
+      "action": "score",
+      "active": "reference-61887295811e",
+      "score": 0.371447
+    },
+    {
+      "action": "promouvoir",
+      "active": "candidat-5ce73c72b1af"
+    },
+    {
+      "action": "score",
+      "active": "candidat-5ce73c72b1af",
+      "score": 0.618827
+    },
+    {
+      "action": "rollback après incident simulé",
+      "active": "reference-61887295811e"
+    },
+    {
+      "action": "score",
+      "active": "reference-61887295811e",
+      "score": 0.371447
+    }
+  ],
+  "taille_test": 200
+}

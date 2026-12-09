@@ -1,0 +1,8 @@
+name: portfolio_ventes
+version: '1.0.0'
+config-version: 2
+profile: portfolio_ventes
+model-paths: ["models"]
+models:
+  portfolio_ventes:
+    +materialized: table

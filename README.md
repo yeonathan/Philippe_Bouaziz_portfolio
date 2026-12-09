@@ -72,6 +72,10 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 [**Voir les preuves des tests Python, Docker et Kubernetes**](portfolio-python/devops/PREUVES_CI.md) · [Exécution réussie et journaux](https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/runs/48261188998/job/148155224746)
 
+## Projets avancés
+
+[Data engineering, MLOps, test A/B et assistant Medium](portfolio-python/parcours-avances/README.md). Les fiches incluent les articles associés, les notebooks et les résultats.
+
 ## Fonctionnalités
 
     Profil professionnel : Un résumé de l'expertise de Philippe, ses compétences clés et ses certifications.

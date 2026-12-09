@@ -8,6 +8,8 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 [**DevOps · 5 applications Python de bout en bout**](devops/README.md)
 
+[**Quatre projets avancés avec leurs articles Medium**](parcours-avances/README.md)
+
 ## Catalogue
 
 ### Data analyse

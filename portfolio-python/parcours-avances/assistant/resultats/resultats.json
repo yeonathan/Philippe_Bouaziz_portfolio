@@ -1,0 +1,187 @@
+{
+  "mode": "extractif",
+  "modele": null,
+  "sources_correctes": 8,
+  "questions_couvertes": 8,
+  "abstentions_correctes": 4,
+  "hors_corpus": 4,
+  "motifs_presents": 8,
+  "essais": [
+    {
+      "question": "Comment commencer une EDA avec des données manquantes ?",
+      "source": "eda-qualite",
+      "motif": "manquantes",
+      "obtenu": {
+        "reponse": "L’analyse exploratoire commence par repérer les données manquantes et par identifier le type des variables, notamment les variables continues et catégorielles.",
+        "source": "eda-qualite",
+        "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+        "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+        "mode": "extractif",
+        "score": 0.27851206666770395
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quels types de variables continues et catégorielles faut-il identifier ?",
+      "source": "eda-qualite",
+      "motif": "catégorielles",
+      "obtenu": {
+        "reponse": "L’analyse exploratoire commence par repérer les données manquantes et par identifier le type des variables, notamment les variables continues et catégorielles.",
+        "source": "eda-qualite",
+        "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+        "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+        "mode": "extractif",
+        "score": 0.6184000910818621
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quels histogrammes et graphiques de séries temporelles utiliser en EDA ?",
+      "source": "eda-viz",
+      "motif": "histogrammes",
+      "obtenu": {
+        "reponse": "Pour explorer les variables, l’EDA étudie les associations et corrélations. Elle s’appuie sur des histogrammes, des diagrammes en boîte et des graphiques de séries temporelles.",
+        "source": "eda-viz",
+        "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+        "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+        "mode": "extractif",
+        "score": 0.6052072246495612
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Pourquoi mesurer les associations et corrélations dans l’EDA ?",
+      "source": "eda-viz",
+      "motif": "corrélations",
+      "obtenu": {
+        "reponse": "Pour explorer les variables, l’EDA étudie les associations et corrélations. Elle s’appuie sur des histogrammes, des diagrammes en boîte et des graphiques de séries temporelles.",
+        "source": "eda-viz",
+        "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+        "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+        "mode": "extractif",
+        "score": 0.4687915004144324
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Que fait where avec le score de 55 quand le plancher est à 60 ?",
+      "source": "where-plancher",
+      "motif": "60",
+      "obtenu": {
+        "reponse": "Dans l’exemple du plancher, where conserve les scores supérieurs à 60 et remplace les autres par 60. Un score de 55 est donc ajusté à 60.",
+        "source": "where-plancher",
+        "article": "7 Best Ways to Use the Where Function in Python",
+        "url": "https://blog.devgenius.io/7-best-ways-to-use-the-where-function-in-python-a37c6511b944",
+        "mode": "extractif",
+        "score": 0.6965360323243844
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Comment groupby et where conservent les scores au-dessus de la moyenne d’équipe ?",
+      "source": "where-equipes",
+      "motif": "moyenne",
+      "obtenu": {
+        "reponse": "L’exemple des équipes emploie groupby et where pour conserver les scores strictement supérieurs à la moyenne de leur équipe.",
+        "source": "where-equipes",
+        "article": "7 Best Ways to Use the Where Function in Python",
+        "url": "https://blog.devgenius.io/7-best-ways-to-use-the-where-function-in-python-a37c6511b944",
+        "mode": "extractif",
+        "score": 0.6692806132627453
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quel jeu IBM est utilisé pour la résiliation avec AutoGluon ?",
+      "source": "autogluon-donnees",
+      "motif": "telco",
+      "obtenu": {
+        "reponse": "L’article AutoGluon utilise le jeu IBM Telco Customer Churn, qui contient des données de 7 043 clients pour examiner la résiliation.",
+        "source": "autogluon-donnees",
+        "article": "A guide to making the best ML pipeline using AutoGluon 2022 new features",
+        "url": "https://medium.com/@yonathanbouazizboaz/3fcb0b7f47d6",
+        "mode": "extractif",
+        "score": 0.6052072246495612
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Combien de clients figurent dans IBM Telco Customer Churn ?",
+      "source": "autogluon-donnees",
+      "motif": "043",
+      "obtenu": {
+        "reponse": "L’article AutoGluon utilise le jeu IBM Telco Customer Churn, qui contient des données de 7 043 clients pour examiner la résiliation.",
+        "source": "autogluon-donnees",
+        "article": "A guide to making the best ML pipeline using AutoGluon 2022 new features",
+        "url": "https://medium.com/@yonathanbouazizboaz/3fcb0b7f47d6",
+        "mode": "extractif",
+        "score": 0.6052072246495612
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quelle est la population actuelle de Tokyo ?",
+      "source": null,
+      "motif": null,
+      "obtenu": {
+        "reponse": "Je n’ai pas trouvé de passage suffisant dans le corpus.",
+        "source": null,
+        "url": null,
+        "mode": "abstention",
+        "score": 0.0
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Comment cuisiner un risotto aux champignons ?",
+      "source": null,
+      "motif": null,
+      "obtenu": {
+        "reponse": "Je n’ai pas trouvé de passage suffisant dans le corpus.",
+        "source": null,
+        "url": null,
+        "mode": "abstention",
+        "score": 0.0
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quelle planète possède les anneaux les plus visibles ?",
+      "source": null,
+      "motif": null,
+      "obtenu": {
+        "reponse": "Je n’ai pas trouvé de passage suffisant dans le corpus.",
+        "source": null,
+        "url": null,
+        "mode": "abstention",
+        "score": 0.0
+      },
+      "source_correcte": true,
+      "motif_present": true
+    },
+    {
+      "question": "Quel était le nom du premier satellite artificiel ?",
+      "source": null,
+      "motif": null,
+      "obtenu": {
+        "reponse": "Je n’ai pas trouvé de passage suffisant dans le corpus.",
+        "source": null,
+        "url": null,
+        "mode": "abstention",
+        "score": 0.0
+      },
+      "source_correcte": true,
+      "motif_present": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eda-qualite",
+    "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+    "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+    "texte": "L’analyse exploratoire commence par repérer les données manquantes et par identifier le type des variables, notamment les variables continues et catégorielles."
+  },
+  {
+    "id": "eda-viz",
+    "article": "Better, Faster, Stronger Python Exploratory Data Analysis (EDA)",
+    "url": "https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64",
+    "texte": "Pour explorer les variables, l’EDA étudie les associations et corrélations. Elle s’appuie sur des histogrammes, des diagrammes en boîte et des graphiques de séries temporelles."
+  },
+  {
+    "id": "where-plancher",
+    "article": "7 Best Ways to Use the Where Function in Python",
+    "url": "https://blog.devgenius.io/7-best-ways-to-use-the-where-function-in-python-a37c6511b944",
+    "texte": "Dans l’exemple du plancher, where conserve les scores supérieurs à 60 et remplace les autres par 60. Un score de 55 est donc ajusté à 60."
+  },
+  {
+    "id": "where-equipes",
+    "article": "7 Best Ways to Use the Where Function in Python",
+    "url": "https://blog.devgenius.io/7-best-ways-to-use-the-where-function-in-python-a37c6511b944",
+    "texte": "L’exemple des équipes emploie groupby et where pour conserver les scores strictement supérieurs à la moyenne de leur équipe."
+  },
+  {
+    "id": "autogluon-donnees",
+    "article": "A guide to making the best ML pipeline using AutoGluon 2022 new features",
+    "url": "https://medium.com/@yonathanbouazizboaz/3fcb0b7f47d6",
+    "texte": "L’article AutoGluon utilise le jeu IBM Telco Customer Churn, qui contient des données de 7 043 clients pour examiner la résiliation."
+  }
+]

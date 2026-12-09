@@ -1,0 +1,14 @@
+[
+  {"question":"Comment commencer une EDA avec des données manquantes ?", "source":"eda-qualite", "motif":"manquantes"},
+  {"question":"Quels types de variables continues et catégorielles faut-il identifier ?", "source":"eda-qualite", "motif":"catégorielles"},
+  {"question":"Quels histogrammes et graphiques de séries temporelles utiliser en EDA ?", "source":"eda-viz", "motif":"histogrammes"},
+  {"question":"Pourquoi mesurer les associations et corrélations dans l’EDA ?", "source":"eda-viz", "motif":"corrélations"},
+  {"question":"Que fait where avec le score de 55 quand le plancher est à 60 ?", "source":"where-plancher", "motif":"60"},
+  {"question":"Comment groupby et where conservent les scores au-dessus de la moyenne d’équipe ?", "source":"where-equipes", "motif":"moyenne"},
+  {"question":"Quel jeu IBM est utilisé pour la résiliation avec AutoGluon ?", "source":"autogluon-donnees", "motif":"telco"},
+  {"question":"Combien de clients figurent dans IBM Telco Customer Churn ?", "source":"autogluon-donnees", "motif":"043"},
+  {"question":"Quelle est la population actuelle de Tokyo ?", "source":null, "motif":null},
+  {"question":"Comment cuisiner un risotto aux champignons ?", "source":null, "motif":null},
+  {"question":"Quelle planète possède les anneaux les plus visibles ?", "source":null, "motif":null},
+  {"question":"Quel était le nom du premier satellite artificiel ?", "source":null, "motif":null}
+]

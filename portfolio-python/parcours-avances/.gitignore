@@ -1,0 +1,6 @@
+executions/
+__pycache__/
+.venv/
+dbt/target/
+dbt/logs/
+executions-generatif/

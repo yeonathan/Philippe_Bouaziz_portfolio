@@ -1,0 +1,13 @@
+{
+  "nouvelles_lignes_par_lot": [
+    3,
+    2
+  ],
+  "relance_par_lot": [
+    0,
+    0
+  ],
+  "transactions": 5,
+  "chiffre_affaires_eur": 95.1,
+  "dbt_build": "success"
+}
