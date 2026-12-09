@@ -40,7 +40,8 @@
             <div class="text-xl font-bold mb-4 md:mb-0">Philippe Bouaziz</div>
             <ul class="flex flex-wrap justify-center space-x-4 md:space-x-8">
                 <li><a href="#profile" class="hover:underline transition-all duration-300">Profil</a></li>
-                <li><a href="#clients" class="hover:underline transition-all duration-300">Projets Clients</a></li>
+                <li><a href="#clients" class="hover:underline transition-all duration-300">Expériences</a></li>
+                <li><a href="#recherche" class="hover:underline transition-all duration-300">Recherche</a></li>
                 <li><a href="#portfolio" class="hover:underline transition-all duration-300">Projets Portfolio</a></li>
                 <li><a href="#projets-python" class="hover:underline transition-all duration-300">19 projets Python</a></li>
                 <li><a href="#devops" class="hover:underline transition-all duration-300">DevOps</a></li>
@@ -90,55 +91,108 @@
             </div>
         </section>
 
-        <!-- Section Projets Clients (Approche STAR) -->
-        <section id="clients" class="mb-12">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Projets Clients</h2>
-            <div class="space-y-8">
-                <!-- Projet Capgemini -->
-                <div class="star-section">
-                    <h3 class="text-2xl font-semibold text-primary-blue mb-2">Capgemini</h3>
-                    <p class="text-sm text-gray-500 mb-4">Secteur: Technologies, Banque et Assurance</p>
-                    <p class="mb-2"><strong class="font-bold">Situation :</strong> Contexte d'optimisation du traitement des données et des processus de prise de décision.</p>
-                    <p class="mb-2"><strong class="font-bold">Tâche :</strong> Développer des fonctions Python, des tableaux de bord interactifs, et créer des outils de GenAI de type LLM sur Open Azure.</p>
-                    <p class="mb-2"><strong class="font-bold">Action :</strong> Renforcement des pratiques MLOps grâce à la mise en œuvre de pipelines orchestrés, de tests automatisés et de workflows de déploiement de modèles évolutifs.</p>
-                </div>
+        <!-- Expériences professionnelles -->
+        <section id="clients" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Expériences professionnelles</h2>
+            <div class="space-y-6">
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Mentorat et ateliers data, cloud et IA</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2024 – en cours</p>
+                    <p>J’accompagne des ingénieurs et des étudiants sur des sujets data, cloud et IA. Je conçois et anime notamment des ateliers sur l’IA générative dans Oracle Cloud.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Capgemini Engineering</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">21 août – 22 décembre 2023</p>
+                    <p>J’ai défini des indicateurs de reporting avec les équipes métiers, vérifié les règles de calcul et présenté les résultats dans Power BI.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">BNP Paribas Asset Management</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2023</p>
+                    <p>J’ai repris des flux ETL en Python et Spark. L’optimisation a réduit de 30 % le temps d’exécution des traitements batch critiques concernés.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Mutex</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">11 mai – 15 juin 2022</p>
+                    <p>J’ai consolidé des données contractuelles et financières et automatisé une partie de leur ingestion et de leur transformation avec AWS, Snowflake et PySpark.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">SNCF Réseau / SNCF Campus</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">Mars 2021 – janvier 2022</p>
+                    <p>J’ai contribué à la détection de défauts de rails à partir de signaux physiques, avec Python, Keras et TensorFlow, ainsi qu’au déploiement d’un modèle sur AWS SageMaker. J’ai aussi participé à la conception d’un parcours AWS de plus de 100 heures pour SNCF Campus.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Jedha Bootcamp</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">Février – mars 2021</p>
+                    <p>J’ai conçu des supports et animé des sessions de formation en deep learning.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">IBM Lab · Projet d’analyse vocale</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2020</p>
+                    <p>J’ai évalué des approches d’apprentissage automatique sur des signaux vocaux dans le cadre d’un projet de recherche sur les troubles de la voix.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">MySize Fashiontech</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">Septembre 2019 – février 2020</p>
+                    <p>J’ai cadré un outil de recommandation en magasin à partir des mensurations, évalué Azure ML et défini les flux de données nécessaires au prototype.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Hôpital Hadassah · Postdoctorat</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2015–2018 (3,7 ans)</p>
+                    <p>J’ai analysé des données de recherche cardiovasculaire avec Python, R et SQL, puis présenté les résultats dans des rapports et des tableaux de bord Tableau.</p>
+                </article>
+            </div>
+        </section>
 
-                <!-- Projet BNP Asset Management -->
-                <div class="star-section">
-                    <h3 class="text-2xl font-semibold text-primary-blue mb-2">BNP Asset Management</h3>
-                    <p class="text-sm text-gray-500 mb-4">Secteur: Banque et Finance</p>
-                    <p class="mb-2"><strong class="font-bold">Situation :</strong> Mission de portage pour une transformation digitale.</p>
-                    <p class="mb-2"><strong class="font-bold">Tâche :</strong> Migrer les systèmes ETL vers des solutions Python/Spark et optimiser les pipelines de données.</p>
-                    <p class="mb-2"><strong class="font-bold">Action :</strong> Mise en place d’environnements de collaboration basés sur des technologies cloud (Azure, Kubernetes).</p>
-                    <p class="mb-2"><strong class="font-bold">Résultat :</strong> Réduction de 30% du temps de traitement des données.</p>
+        <!-- Recherche scientifique -->
+        <section id="recherche" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="research-title">
+            <h2 id="research-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Recherche scientifique</h2>
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-primary-blue mb-5">Parcours de recherche</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Postdoctorat en cardiologie</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2015–2018 (3,7 ans) · Hadassah, Université hébraïque de Jérusalem</p>
+                        <p>Mes travaux ont porté sur la réparation du myocarde après infarctus, le potentiel de l’auricule gauche et le rôle de l’ostéopontine dans le comportement des cellules progénitrices cardiaques.</p>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Doctorat en ingénierie scientifique</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">Octobre 2009 – décembre 2014 · ENS, Paris</p>
+                        <ul class="list-disc space-y-1 pl-5">
+                            <li>Conception de micromatrices biomimétiques pour l’ingénierie tissulaire cardiaque.</li>
+                            <li>Modélisation et simulation des géométries pour préparer leur impression 3D.</li>
+                            <li>Analyse d’images et comparaison statistique des paramètres de conception sous R.</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Stage de Master 2 · iGEM Paris</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2008 · CRI, Université Paris Descartes</p>
+                        <p>Contribution au projet d’équipe « The BacteriO’Clock », sur une horloge biologique bactérienne, et présentation en équipe au Jamboree iGEM au MIT, à Cambridge, près de Boston.</p>
+                        <p class="mt-3"><a class="text-primary-blue underline underline-offset-2" href="https://www.lacl.fr/~michel/Documents/PosteriGEM_nov_2008.pdf">Voir le poster de l’équipe</a></p>
+                    </article>
                 </div>
-
-                <!-- Projet SNCF -->
-                <div class="star-section">
-                    <h3 class="text-2xl font-semibold text-primary-blue mb-2">SNCF</h3>
-                    <p class="text-sm text-gray-500 mb-4">Secteur: Automobile et Logistique</p>
-                    <p class="mb-2"><strong class="font-bold">Situation :</strong> Mission de portage nécessitant le développement d'architectures de données et l'implémentation de solutions IA en Python et Spark pour l'optimisation des infrastructures.</p>
-                    <p class="mb-2"><strong class="font-bold">Tâche :</strong> Gérer le projet et coordonner les équipes.</p>
-                    <p class="mb-2"><strong class="font-bold">Action :</strong> Déploiement d’environnements collaboratifs améliorés, facilitant la communication et la gestion des données entre équipes internes.</p>
-                </div>
-
-                <!-- Projet Hôpital Hadassah -->
-                <div class="star-section">
-                    <h3 class="text-2xl font-semibold text-primary-blue mb-2">Hôpital Hadassah</h3>
-                    <p class="text-sm text-gray-500 mb-4">Secteur: Industrie pharmaceutique</p>
-                    <p class="mb-2"><strong class="font-bold">Situation :</strong> Analyse des données patient pour développer des stratégies thérapeutiques innovantes.</p>
-                    <p class="mb-2"><strong class="font-bold">Tâche :</strong> Coordonner les projets data avec les équipes médicales et scientifiques pour implémenter des modèles statistiques.</p>
-                    <p class="mb-2"><strong class="font-bold">Action :</strong> Utilisation d'outils collaboratifs (Tableau) pour simplifier le partage des résultats.</p>
-                </div>
-
-                <!-- Projet ENS (Doctorat) -->
-                <div class="star-section">
-                    <h3 class="text-2xl font-semibold text-primary-blue mb-2">ENS - Doctorat</h3>
-                    <p class="text-sm text-gray-500 mb-4">Secteur: Physique et matériaux médicaux</p>
-                    <p class="mb-2"><strong class="font-bold">Situation :</strong> Contexte de physique et de matériaux médicaux.</p>
-                    <p class="mb-2"><strong class="font-bold">Tâche :</strong> Traiter le signal, analyser des matériaux médicaux et développer des algorithmes optimisés.</p>
-                    <p class="mb-2"><strong class="font-bold">Action :</strong> Développement d’algorithmes pour l’analyse des données biomédicales et le développement de patches cardiaques.</p>
-                </div>
+                <h3 class="text-2xl font-semibold text-primary-blue mt-8 mb-4">Publications et communications</h3>
+                <ul class="space-y-4">
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Article · Cardiovascular Research (2011)</h4>
+                        <p>Hamdi H. et al., dont P. Bouaziz. « Epicardial adipose stem cell sheets results in greater post-infarction survival than intramyocardial injections ». 91(3), 483–491. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/cvr/cvr099">Consulter l’article</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Communication · Israel Heart Society (2018)</h4>
+                        <p>Bouaziz P. et al. « Osteopontin Mediates Adhesion, Migration and Proliferation of Cardiac Progenitor Cells through the Chemokine Receptor CXCR4 ». Communication orale inscrite au programme. <a class="text-primary-blue underline underline-offset-2" href="https://his-files.com/lifkoPDF/IHS%202018%20ENG%20book%20Scientific%20Program.pdf#page=54">Voir le programme</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · American Heart Association Scientific Sessions (2017)</h4>
+                        <p>Bouaziz P., Emanuelov A., Salman S., Leinonen J., Lotan C. et Beeri R. Résumé sur l’ostéopontine. Circulation, vol. 136, suppl. 1, p. A20574 (14 novembre 2017).</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · ESC Congress (2017)</h4>
+                        <p>Emanuelov A., Bouaziz P. et al. « The left atrial appendage: a biological band aid for cardiac tissue regeneration ». European Heart Journal, vol. 38, suppl. 1, P1573. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/eurheartj/ehx502.P1573">Consulter le résumé ESC</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · Israel Heart Society (2016)</h4>
+                        <p>Emanuelov A. et al., dont P. Y. Bouaziz. « Left Atrial Appendage—an Untapped Source for Cardiac Repair after Myocardial Infarction ». <a class="text-primary-blue underline underline-offset-2" href="https://program.eventact.com/Agenda/Lecture/117541?code=2218932">Consulter le résumé du congrès</a>.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
