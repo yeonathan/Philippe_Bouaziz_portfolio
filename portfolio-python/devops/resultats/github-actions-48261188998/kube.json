@@ -1,0 +1,136 @@
+{
+  "mode": "kube",
+  "projets": [
+    {
+      "projet": "qualite",
+      "etat": "ok",
+      "routes_verifiees": 5,
+      "resultats": {
+        "projet": "qualite",
+        "titre": "Qualité des transactions",
+        "indicateurs": {
+          "lignes": 5,
+          "anomalies": 4
+        },
+        "serie": [
+          {
+            "libelle": "Doublons",
+            "valeur": 1
+          },
+          {
+            "libelle": "Montants invalides",
+            "valeur": 3
+          }
+        ],
+        "unite": "anomalies"
+      }
+    },
+    {
+      "projet": "ventes",
+      "etat": "ok",
+      "routes_verifiees": 5,
+      "resultats": {
+        "projet": "ventes",
+        "titre": "Suivi mensuel des ventes",
+        "indicateurs": {
+          "transactions": 4,
+          "total_eur": 78.1
+        },
+        "serie": [
+          {
+            "libelle": "2025-01",
+            "valeur": 37.9
+          },
+          {
+            "libelle": "2025-02",
+            "valeur": 40.2
+          }
+        ],
+        "unite": "€"
+      }
+    },
+    {
+      "projet": "stocks",
+      "etat": "ok",
+      "routes_verifiees": 5,
+      "resultats": {
+        "projet": "stocks",
+        "titre": "Réapprovisionnement des stocks",
+        "indicateurs": {
+          "references": 4,
+          "unites_a_commander": 30
+        },
+        "serie": [
+          {
+            "libelle": "CAFE",
+            "valeur": 24
+          },
+          {
+            "libelle": "THE",
+            "valeur": 0
+          },
+          {
+            "libelle": "CACAO",
+            "valeur": 6
+          },
+          {
+            "libelle": "FILTRE",
+            "valeur": 0
+          }
+        ],
+        "unite": "unités"
+      }
+    },
+    {
+      "projet": "scoring",
+      "etat": "ok",
+      "routes_verifiees": 7,
+      "resultats": {
+        "projet": "scoring",
+        "titre": "Scoring de résiliation",
+        "indicateurs": {
+          "anciennete_mois": 12,
+          "tickets": 4,
+          "score": 0.618827,
+          "version_modele": "churn-synthetique-v1"
+        },
+        "serie": [
+          {
+            "libelle": "Risque simulé",
+            "valeur": 61.88
+          }
+        ],
+        "unite": "%"
+      }
+    },
+    {
+      "projet": "derive",
+      "etat": "ok",
+      "routes_verifiees": 5,
+      "resultats": {
+        "projet": "derive",
+        "titre": "Surveillance de dérive",
+        "indicateurs": {
+          "distance_pct": 15.0,
+          "seuil_pct": 10.0,
+          "alerte": true
+        },
+        "serie": [
+          {
+            "libelle": "actif",
+            "valeur": 15.0
+          },
+          {
+            "libelle": "inactif",
+            "valeur": 0.0
+          },
+          {
+            "libelle": "nouveau",
+            "valeur": 15.0
+          }
+        ],
+        "unite": "points de pourcentage"
+      }
+    }
+  ]
+}

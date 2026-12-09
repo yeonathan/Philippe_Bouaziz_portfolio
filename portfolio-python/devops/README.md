@@ -12,6 +12,8 @@ Une image Docker commune exécute cinq applications configurées séparément. C
 | [04 · Scoring de résiliation](#scoring) | Servir un modèle versionné et contrôler ses entrées | [Port 8304](http://127.0.0.1:8304) |
 | [05 · Surveillance de dérive](#derive) | Exposer un indicateur et exécuter un audit périodique | [Port 8305](http://127.0.0.1:8305) |
 
+[Voir les preuves GitHub Actions, les journaux et les rapports de test](PREUVES_CI.md)
+
 ## Déploiement et automatisation
 
 ```mermaid

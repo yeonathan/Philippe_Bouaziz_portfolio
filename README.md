@@ -66,6 +66,12 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 <img src="portfolio-python/devops/resultats/devops.png" alt="Cinq applications DevOps et leurs vérifications HTTP sous Docker Compose" width="520">
 
+## Preuves GitHub Actions
+
+[![État du workflow Portfolio DevOps sur main](https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/workflows/portfolio-devops.yml/badge.svg?branch=main)](https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/workflows/portfolio-devops.yml)
+
+[**Voir les preuves des tests Python, Docker et Kubernetes**](portfolio-python/devops/PREUVES_CI.md) · [Exécution réussie et journaux](https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/runs/48261188998/job/148155224746)
+
 ## Fonctionnalités
 
     Profil professionnel : Un résumé de l'expertise de Philippe, ses compétences clés et ses certifications.
