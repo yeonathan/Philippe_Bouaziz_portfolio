@@ -11,14 +11,20 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 **Data analyse**
 
+<img src="portfolio-python/fiches/12/graphique.png" alt="Chiffre d’affaires par mois et produit" width="520">
+
 - [12 · Analyse des ventes](portfolio-python/README.md#projet-12)
 - [15 · Qualité des données CSV](portfolio-python/README.md#projet-15)
 
 **EDA · Analyse exploratoire**
 
+<img src="portfolio-python/fiches/16/graphique.png" alt="Nuage de points des pétales Iris" width="520">
+
 - [16 · Dashboard EDA](portfolio-python/README.md#projet-16)
 
 **Machine learning**
+
+<img src="portfolio-python/illustrations/titanic.webp" alt="Illustration d’un paquebot inspiré du Titanic" width="520">
 
 - [01 · Survie sur le Titanic](portfolio-python/README.md#projet-01)
 - [02 · Prix de l’immobilier](portfolio-python/README.md#projet-02)
@@ -32,15 +38,21 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 **Deep learning**
 
+<img src="portfolio-python/fiches/04/graphique.png" alt="Matrice de confusion des chiffres manuscrits" width="520">
+
 - [04 · Chiffres manuscrits](portfolio-python/README.md#projet-04)
 - [11 · Débruitage d’images](portfolio-python/README.md#projet-11)
 
 **Reinforcement learning**
 
+<img src="portfolio-python/fiches/14/graphique.png" alt="Trajet appris dans la grille FrozenLake" width="520">
+
 - [13 · Bandit à plusieurs bras](portfolio-python/README.md#projet-13)
 - [14 · Navigation FrozenLake](portfolio-python/README.md#projet-14)
 
 **Automatisation métier et suivi ML**
+
+<img src="portfolio-python/fiches/17/graphique.png" alt="Solde des factures après rapprochement" width="520">
 
 - [17 · Rapprochement de factures](portfolio-python/README.md#projet-17)
 - [18 · Réapprovisionnement des stocks](portfolio-python/README.md#projet-18)

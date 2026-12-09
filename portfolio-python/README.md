@@ -10,6 +10,8 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 ### Data analyse
 
+![Chiffre d’affaires par mois et produit](fiches/12/graphique.png)
+
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
 | [12 · Analyse des ventes](#projet-12) | Agrégation du chiffre d’affaires par mois et produit sur un CSV fictif | [Microsoft · AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
@@ -17,11 +19,15 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 ### EDA · Analyse exploratoire
 
+![Nuage de points des pétales Iris](fiches/16/graphique.png)
+
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
 | [16 · Dashboard EDA](#projet-16) | [Ouvrir le tableau de bord interactif](dashboard/index.html) pour explorer Iris par espèce et mesure ou des ventes simulées par produit et mois | [UCI · Iris](https://archive.ics.uci.edu/dataset/53/iris) | [Better, Faster, Stronger Python EDA](https://medium.com/towards-data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64) |
 
 ### Machine learning
+
+![Illustration d’un paquebot inspiré du Titanic](illustrations/titanic.webp)
 
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
@@ -37,6 +43,8 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 ### Deep learning
 
+![Matrice de confusion des chiffres manuscrits](fiches/04/graphique.png)
+
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
 | [04 · Chiffres manuscrits](#projet-04) | Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits | [scikit-learn · Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) | [MLOps · Déployer et opérer le machine learning](https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b) |
@@ -44,12 +52,16 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 ### Reinforcement learning
 
+![Trajet appris dans la grille FrozenLake](fiches/14/graphique.png)
+
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
 | [13 · Bandit à plusieurs bras](#projet-13) | Stratégie epsilon-greedy et regret cumulé sur des clics simulés | [Sutton et Barto · Reinforcement Learning](http://incompleteideas.net/book/the-book-2nd.html) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 | [14 · Navigation FrozenLake](#projet-14) | Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe | [Gymnasium · FrozenLake](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) | [Profil Medium](https://medium.com/@yonathanbouazizboaz) |
 
 ### Automatisation métier et suivi ML
+
+![Solde des factures après rapprochement](fiches/17/graphique.png)
 
 | Projet | Objectif | Référence ou CSV | Medium |
 |---|---|---|---|
@@ -71,6 +83,8 @@ Les commandes utilisent l’activation macOS et Linux. Sur Windows PowerShell, l
 
 Agrégation du chiffre d’affaires par mois et produit sur un CSV fictif.
 
+![Résultats · Analyse des ventes](fiches/12/graphique.png)
+
 [Script](projets/12_analyse_ventes.py) · [Notebook exécuté](notebooks/12_analyse_ventes.ipynb) · [Requirements](fiches/12/requirements.txt) · [Résultats](fiches/12/resultats.txt)
 
 CSV utilisés · [transactions.csv](donnees/transactions.csv)
@@ -88,6 +102,8 @@ jupyter lab notebooks/12_analyse_ventes.ipynb
 #### 15 · Qualité des données CSV
 
 Détection des doublons, identifiants manquants et montants invalides.
+
+![Résultats · Qualité des données CSV](fiches/15/graphique.png)
 
 [Script](projets/15_qualite_donnees.py) · [Notebook exécuté](notebooks/15_qualite_donnees.ipynb) · [Requirements](fiches/15/requirements.txt) · [Résultats](fiches/15/resultats.txt)
 
@@ -111,6 +127,8 @@ Les anomalies du CSV de démonstration sont intentionnelles. Tu peux aussi passe
 
 [Ouvrir le tableau de bord interactif](dashboard/index.html) pour explorer Iris par espèce et mesure ou des ventes simulées par produit et mois.
 
+![Résultats · Dashboard EDA](fiches/16/graphique.png)
+
 [Script](projets/16_eda_dashboard.py) · [Notebook exécuté](notebooks/16_eda_dashboard.ipynb) · [Requirements](fiches/16/requirements.txt) · [Résultats](fiches/16/resultats.txt)
 
 CSV utilisés · [iris.csv](donnees/iris.csv) · [ventes_exemple.csv](notebooks/ventes_exemple.csv)
@@ -133,6 +151,10 @@ Après avoir régénéré les données, ouvre le [dashboard interactif](dashboar
 
 Classification binaire et ROC AUC sur des passagers simulés.
 
+![Illustration d’un paquebot inspiré du Titanic](illustrations/titanic.webp)
+
+![Résultats · Survie sur le Titanic](fiches/01/graphique.png)
+
 [Script](projets/01_titanic.py) · [Notebook exécuté](notebooks/01_titanic.ipynb) · [Requirements](fiches/01/requirements.txt) · [Résultats](fiches/01/resultats.txt)
 
 CSV utilisés · [titanic.csv](donnees/titanic.csv)
@@ -151,6 +173,8 @@ jupyter lab notebooks/01_titanic.ipynb
 
 Régression et comparaison à une référence médiane sur des prix simulés.
 
+![Résultats · Prix de l’immobilier](fiches/02/graphique.png)
+
 [Script](projets/02_prix_immobilier.py) · [Notebook exécuté](notebooks/02_prix_immobilier.ipynb) · [Requirements](fiches/02/requirements.txt) · [Résultats](fiches/02/resultats.txt)
 
 CSV utilisés · [immobilier.csv](donnees/immobilier.csv)
@@ -168,6 +192,8 @@ jupyter lab notebooks/02_prix_immobilier.ipynb
 #### 03 · Classification Iris
 
 Prétraitement, k plus proches voisins et rapport par espèce sur des mesures réelles.
+
+![Résultats · Classification Iris](fiches/03/graphique.png)
 
 [Script](projets/03_iris.py) · [Notebook exécuté](notebooks/03_iris.ipynb) · [Requirements](fiches/03/requirements.txt) · [Résultats](fiches/03/resultats.txt)
 
@@ -189,6 +215,8 @@ Le CSV Iris contient des mesures réelles. Le rapport donne les métriques pour 
 
 Estimation du risque et mesure de précision moyenne sur des clients simulés.
 
+![Résultats · Résiliation client](fiches/05/graphique.png)
+
 [Script](projets/05_churn.py) · [Notebook exécuté](notebooks/05_churn.ipynb) · [Requirements](fiches/05/requirements.txt) · [Résultats](fiches/05/resultats.txt)
 
 CSV utilisés · [churn.csv](donnees/churn.csv)
@@ -206,6 +234,8 @@ jupyter lab notebooks/05_churn.ipynb
 #### 06 · Détection de fraude
 
 Traitement du déséquilibre et mesure de précision moyenne sur des transactions simulées.
+
+![Résultats · Détection de fraude](fiches/06/graphique.png)
 
 [Script](projets/06_fraude.py) · [Notebook exécuté](notebooks/06_fraude.ipynb) · [Requirements](fiches/06/requirements.txt) · [Résultats](fiches/06/resultats.txt)
 
@@ -225,6 +255,8 @@ jupyter lab notebooks/06_fraude.ipynb
 
 K-means, profils des groupes et score de silhouette sur des clients simulés.
 
+![Résultats · Segmentation client](fiches/07/graphique.png)
+
 [Script](projets/07_segmentation.py) · [Notebook exécuté](notebooks/07_segmentation.ipynb) · [Requirements](fiches/07/requirements.txt) · [Résultats](fiches/07/resultats.txt)
 
 CSV utilisés · [segmentation.csv](donnees/segmentation.csv)
@@ -242,6 +274,8 @@ jupyter lab notebooks/07_segmentation.ipynb
 #### 08 · Prévision des ventes
 
 Découpage chronologique et comparaison à une prévision saisonnière sur des ventes simulées.
+
+![Résultats · Prévision des ventes](fiches/08/graphique.png)
 
 [Script](projets/08_ventes.py) · [Notebook exécuté](notebooks/08_ventes.ipynb) · [Requirements](fiches/08/requirements.txt) · [Résultats](fiches/08/resultats.txt)
 
@@ -263,6 +297,8 @@ Le script réserve la fin de la série à l’évaluation et compare son erreur 
 
 Classement par similarité cosinus sur des genres et notes fictifs.
 
+![Résultats · Recommandation de films](fiches/09/graphique.png)
+
 [Script](projets/09_recommandation.py) · [Notebook exécuté](notebooks/09_recommandation.ipynb) · [Requirements](fiches/09/requirements.txt) · [Résultats](fiches/09/resultats.txt)
 
 CSV utilisés · [films.csv](donnees/films.csv)
@@ -280,6 +316,8 @@ jupyter lab notebooks/09_recommandation.ipynb
 #### 10 · Analyse de sentiments
 
 Vectorisation TF-IDF et classification de petits avis fictifs en français.
+
+![Résultats · Analyse de sentiments](fiches/10/graphique.png)
 
 [Script](projets/10_sentiments.py) · [Notebook exécuté](notebooks/10_sentiments.ipynb) · [Requirements](fiches/10/requirements.txt) · [Résultats](fiches/10/resultats.txt)
 
@@ -301,6 +339,8 @@ jupyter lab notebooks/10_sentiments.ipynb
 
 Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits.
 
+![Résultats · Chiffres manuscrits](fiches/04/graphique.png)
+
 [Script](projets/04_chiffres.py) · [Notebook exécuté](notebooks/04_chiffres.ipynb) · [Requirements](fiches/04/requirements.txt) · [Résultats](fiches/04/resultats.txt)
 
 CSV utilisés · [chiffres.csv](donnees/chiffres.csv)
@@ -320,6 +360,8 @@ Le CSV contient un sous-ensemble réel de Digits. La matrice de confusion prése
 #### 11 · Débruitage d’images
 
 Autoencodeur à trois couches cachées évalué sur des chiffres réels bruités artificiellement.
+
+![Résultats · Débruitage d’images](fiches/11/graphique.png)
 
 [Script](projets/11_autoencodeur.py) · [Notebook exécuté](notebooks/11_autoencodeur.ipynb) · [Requirements](fiches/11/requirements.txt) · [Résultats](fiches/11/resultats.txt)
 
@@ -343,6 +385,8 @@ Les chiffres proviennent de Digits. Le script ajoute du bruit et compare l’err
 
 Stratégie epsilon-greedy et regret cumulé sur des clics simulés.
 
+![Résultats · Bandit à plusieurs bras](fiches/13/graphique.png)
+
 [Script](projets/13_bandit.py) · [Notebook exécuté](notebooks/13_bandit.ipynb) · [Requirements](fiches/13/requirements.txt) · [Résultats](fiches/13/resultats.txt)
 
 CSV utilisés · [bandit.csv](donnees/bandit.csv)
@@ -362,6 +406,8 @@ Le CSV décrit les probabilités de clic de l’environnement simulé. Le regret
 #### 14 · Navigation FrozenLake
 
 Q-learning tabulaire comparé à une politique aléatoire sur une grille déterministe.
+
+![Résultats · Navigation FrozenLake](fiches/14/graphique.png)
 
 [Script](projets/14_q_learning.py) · [Notebook exécuté](notebooks/14_q_learning.ipynb) · [Requirements](fiches/14/requirements.txt) · [Résultats](fiches/14/resultats.txt)
 
@@ -385,6 +431,8 @@ Le CSV définit la grille. Le script compare la politique apprise à des actions
 
 Regrouper les paiements fractionnés et signaler les soldes, trop-perçus et paiements sans facture.
 
+![Résultats · Rapprochement de factures](fiches/17/graphique.png)
+
 [Script](projets/17_rapprochement.py) · [Notebook exécuté](notebooks/17_rapprochement.ipynb) · [Requirements](fiches/17/requirements.txt) · [Résultats](fiches/17/resultats.txt)
 
 CSV utilisés · [factures.csv](donnees/factures.csv) · [paiements.csv](donnees/paiements.csv)
@@ -402,6 +450,8 @@ jupyter lab notebooks/17_rapprochement.ipynb
 #### 18 · Réapprovisionnement des stocks
 
 Proposer une quantité à commander en tenant compte du délai, du stock de sécurité et des colis.
+
+![Résultats · Réapprovisionnement des stocks](fiches/18/graphique.png)
 
 [Script](projets/18_reapprovisionnement.py) · [Notebook exécuté](notebooks/18_reapprovisionnement.ipynb) · [Requirements](fiches/18/requirements.txt) · [Résultats](fiches/18/resultats.txt)
 
@@ -423,6 +473,8 @@ Le calcul suppose une demande quotidienne stable et la réception à temps des c
 
 Comparer la répartition des segments et déclencher une alerte selon un seuil configurable.
 
+![Résultats · Surveillance de dérive des données](fiches/19/graphique.png)
+
 [Script](projets/19_derive_ml.py) · [Notebook exécuté](notebooks/19_derive_ml.ipynb) · [Requirements](fiches/19/requirements.txt) · [Résultats](fiches/19/resultats.txt)
 
 CSV utilisés · [derive_ml.csv](donnees/derive_ml.csv)
@@ -436,3 +488,14 @@ jupyter lab notebooks/19_derive_ml.ipynb
 ```
 
 Le script surveille les données reçues par un modèle. Le seuil se règle avec `--seuil`. Pour mesurer la performance du modèle, il faudrait aussi connaître les résultats observés.
+
+## Régénérer les graphiques
+
+Depuis `portfolio-python`, installe Matplotlib et Pillow, puis lance le script après avoir généré les résultats et les données du dashboard.
+
+```bash
+python -m pip install -r requirements.txt matplotlib pillow
+python tracer_resultats.py
+```
+
+Pour un seul projet, par exemple le Titanic, utilise `python tracer_resultats.py 1`. L’image du paquebot est une illustration générée.
