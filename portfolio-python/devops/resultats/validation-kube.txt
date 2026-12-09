@@ -1,0 +1,2 @@
+Kubernetes v1.32.2 · kubeconform v0.6.7, mode strict
+12 objets valides, 0 invalide, 0 erreur, 0 ignoré.

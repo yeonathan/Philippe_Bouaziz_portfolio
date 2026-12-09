@@ -1,0 +1,69 @@
+name: Portfolio DevOps
+
+on:
+  push:
+    paths:
+      - 'portfolio-python/devops/**'
+      - 'portfolio-python/donnees/**'
+      - '.github/workflows/portfolio-devops.yml'
+  pull_request:
+    paths:
+      - 'portfolio-python/devops/**'
+      - 'portfolio-python/donnees/**'
+      - '.github/workflows/portfolio-devops.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: portfolio-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.32.2'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Installer Kind
+        run: |
+          go install sigs.k8s.io/kind@v0.27.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Tests natifs
+        run: ./devops/ops/gerer.sh natif --sortie /tmp/natif.json
+      - name: Docker Compose
+        run: ./devops/ops/gerer.sh compose --sortie /tmp/compose.json
+      - name: Déploiement et tests Kubernetes
+        env:
+          KUBE_CONTEXT: kind-portfolio-devops
+        run: |
+          ./devops/ops/gerer.sh cluster-local
+          ./devops/ops/gerer.sh verifier-kube --sortie /tmp/kube.json
+          ./devops/ops/gerer.sh batch > /tmp/derive.log
+          grep -F '"alerte": true' /tmp/derive.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats-devops
+          path: |
+            /tmp/natif.json
+            /tmp/compose.json
+            /tmp/kube.json
+            /tmp/derive.log
+      - name: Nettoyer
+        if: always()
+        run: |
+          ./devops/ops/gerer.sh arreter-compose
+          if command -v kind >/dev/null; then
+            kind delete cluster --name portfolio-devops
+          fi

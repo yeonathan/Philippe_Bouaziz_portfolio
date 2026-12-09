@@ -60,6 +60,12 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 </details>
 
+## DevOps · 5 applications Python
+
+[**Voir les cinq projets et leurs déploiements Docker et Kubernetes**](portfolio-python/devops/README.md)
+
+<img src="portfolio-python/devops/resultats/devops.png" alt="Cinq applications DevOps et leurs vérifications HTTP sous Docker Compose" width="520">
+
 ## Fonctionnalités
 
     Profil professionnel : Un résumé de l'expertise de Philippe, ses compétences clés et ses certifications.

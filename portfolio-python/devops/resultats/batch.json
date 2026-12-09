@@ -1,0 +1,24 @@
+{
+  "projet": "derive",
+  "titre": "Surveillance de dérive",
+  "indicateurs": {
+    "distance_pct": 15.0,
+    "seuil_pct": 10.0,
+    "alerte": true
+  },
+  "serie": [
+    {
+      "libelle": "actif",
+      "valeur": 15.0
+    },
+    {
+      "libelle": "inactif",
+      "valeur": 0.0
+    },
+    {
+      "libelle": "nouveau",
+      "valeur": 15.0
+    }
+  ],
+  "unite": "points de pourcentage"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "churn-synthetique-v1",
+  "variables": [
+    "anciennete_mois",
+    "tickets"
+  ],
+  "coefficients": [
+    -0.04296756069247714,
+    0.733874270065248
+  ],
+  "interception": -1.93531254446281,
+  "precision_moyenne_test": 0.4984750487016708,
+  "train": 600,
+  "test": 200
+}

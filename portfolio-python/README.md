@@ -6,6 +6,8 @@ Le catalogue est organisé par catégorie et les projets sont classés par numé
 
 [Article Medium et projet sur le dataset chocolat](chocolat/README.md)
 
+[**DevOps · 5 applications Python de bout en bout**](devops/README.md)
+
 ## Catalogue
 
 ### Data analyse

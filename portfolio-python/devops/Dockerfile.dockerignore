@@ -1,0 +1,9 @@
+**
+!devops/
+!devops/*.py
+!devops/modele.json
+!donnees/
+!donnees/qualite.csv
+!donnees/transactions.csv
+!donnees/inventaire.csv
+!donnees/derive_ml.csv
