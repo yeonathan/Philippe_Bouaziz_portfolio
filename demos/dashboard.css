@@ -39,3 +39,8 @@ summary { cursor: pointer; font-weight: 700; }
 table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
 th, td { padding: .5rem .25rem; text-align: left; border-bottom: 1px solid #d5dfed; }
 th:last-child, td:last-child { text-align: right; }
+
+/* Distinguer les barres adjacentes en conservant les libellés et les valeurs. */
+.column:nth-child(2n) { background: #0f766e; }
+.rows > .track:nth-child(12n + 2) .bar:not(.zero) { background: #7c3aed; }
+.rows > .track:nth-child(12n + 8) .bar:not(.zero) { background: #0f766e; }
