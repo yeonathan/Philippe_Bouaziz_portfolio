@@ -7,8 +7,8 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 ## Démonstrations interactives
 
 - [Analyse exploratoire](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
-- [InsightCRM](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/insightcrm/)
-- [Job Analyzer](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/job-analyzer/)
+- [Suivi mensuel des ventes](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/ventes/)
+- [Réapprovisionnement des stocks](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/stocks/)
 
 GitHub Pages publie le site automatiquement via son workflow « pages build and deployment » après une modification de la branche `main`.
 

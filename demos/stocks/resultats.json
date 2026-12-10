@@ -1,0 +1,27 @@
+{
+  "projet": "stocks",
+  "titre": "Réapprovisionnement des stocks",
+  "indicateurs": {
+    "references": 4,
+    "unites_a_commander": 30
+  },
+  "serie": [
+    {
+      "libelle": "CAFE",
+      "valeur": 24
+    },
+    {
+      "libelle": "THE",
+      "valeur": 0
+    },
+    {
+      "libelle": "CACAO",
+      "valeur": 6
+    },
+    {
+      "libelle": "FILTRE",
+      "valeur": 0
+    }
+  ],
+  "unite": "unités"
+}

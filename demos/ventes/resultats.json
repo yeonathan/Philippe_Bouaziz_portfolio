@@ -1,0 +1,19 @@
+{
+  "projet": "ventes",
+  "titre": "Suivi mensuel des ventes",
+  "indicateurs": {
+    "transactions": 4,
+    "total_eur": 78.1
+  },
+  "serie": [
+    {
+      "libelle": "2025-01",
+      "valeur": 37.9
+    },
+    {
+      "libelle": "2025-02",
+      "valeur": 40.2
+    }
+  ],
+  "unite": "€"
+}
