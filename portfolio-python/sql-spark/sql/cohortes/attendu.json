@@ -1,0 +1,22 @@
+{
+  "colonnes": [
+    "cohorte",
+    "inscrits",
+    "actifs_m1",
+    "retention_pct"
+  ],
+  "lignes": [
+    [
+      "2025-01",
+      2,
+      1,
+      50
+    ],
+    [
+      "2025-02",
+      2,
+      1,
+      50
+    ]
+  ]
+}

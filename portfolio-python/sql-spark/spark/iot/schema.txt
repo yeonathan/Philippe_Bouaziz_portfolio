@@ -1,0 +1,1 @@
+event_id STRING, capteur STRING, horodatage STRING, temperature DOUBLE, sequence INT

@@ -1,0 +1,39 @@
+{
+  "colonnes": [
+    "ref",
+    "journal_centimes",
+    "banque_centimes",
+    "ecart_centimes",
+    "statut"
+  ],
+  "lignes": [
+    [
+      "T01",
+      12500,
+      12500,
+      0,
+      "rapproche"
+    ],
+    [
+      "T02",
+      7800,
+      7500,
+      -300,
+      "ecart"
+    ],
+    [
+      "T03",
+      -4000,
+      null,
+      4000,
+      "journal_seul"
+    ],
+    [
+      "T04",
+      null,
+      2100,
+      2100,
+      "banque_seule"
+    ]
+  ]
+}

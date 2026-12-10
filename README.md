@@ -12,6 +12,10 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 GitHub Pages publie le site automatiquement via son workflow « pages build and deployment » après une modification de la branche `main`.
 
+## Projets SQL et Spark de bout en bout
+
+[Six parcours documentés](portfolio-python/sql-spark/README.md) avec données d’entrée versionnées, contrôles et exports CSV, JSON et Parquet pour Spark.
+
 ## 19 projets Python
 
 [**Ouvrir le catalogue complet**](portfolio-python/README.md#catalogue) · [Tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)

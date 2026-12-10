@@ -1,0 +1,25 @@
+{
+  "colonnes": [
+    "route",
+    "requetes",
+    "p95_ms",
+    "erreurs_5xx",
+    "taux_5xx_pct"
+  ],
+  "lignes": [
+    [
+      "/commandes",
+      3,
+      600,
+      1,
+      33.33
+    ],
+    [
+      "/stock",
+      2,
+      100,
+      0,
+      0
+    ]
+  ]
+}

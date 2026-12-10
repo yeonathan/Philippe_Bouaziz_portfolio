@@ -1,0 +1,6 @@
+{"route":"/commandes","statut":200,"duree_ms":90}
+{"route":"/commandes","statut":503,"duree_ms":600}
+{"route":"/commandes","statut":200,"duree_ms":110}
+{"route":"/stock","statut":200,"duree_ms":70}
+{"route":"/stock","statut":404,"duree_ms":100}
+{"route":"/stock","statut":200,"duree_ms":-1}

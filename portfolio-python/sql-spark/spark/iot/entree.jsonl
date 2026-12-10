@@ -1,0 +1,6 @@
+{"event_id":"a","capteur":"S1","horodatage":"2025-03-01T10:01:00Z","temperature":19,"sequence":1}
+{"event_id":"a","capteur":"S1","horodatage":"2025-03-01T10:01:00Z","temperature":20,"sequence":2}
+{"event_id":"b","capteur":"S1","horodatage":"2025-03-01T10:15:00Z","temperature":24,"sequence":1}
+{"event_id":"c","capteur":"S1","horodatage":"2025-03-01T10:22:00Z","temperature":180,"sequence":1}
+{"event_id":"d","capteur":"S2","horodatage":"2025-03-01T11:00:00Z","temperature":18,"sequence":1}
+{"event_id":"e","capteur":"S2","horodatage":"invalide","temperature":20,"sequence":1}

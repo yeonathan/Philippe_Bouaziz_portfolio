@@ -1,0 +1,45 @@
+name: Portfolio SQL et Spark
+
+on:
+  push:
+    paths:
+      - 'portfolio-python/sql-spark/**'
+      - '.github/workflows/portfolio-sql-spark.yml'
+  pull_request:
+    paths:
+      - 'portfolio-python/sql-spark/**'
+      - '.github/workflows/portfolio-sql-spark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  projets:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [sql, spark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        if: matrix.moteur == 'spark'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Installer PySpark
+        if: matrix.moteur == 'spark'
+        run: python -m pip install -r portfolio-python/sql-spark/requirements.txt
+      - name: Exécuter et valider les parcours
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+        run: python portfolio-python/sql-spark/executer.py ${{ matrix.moteur }} --sortie "${{ runner.temp }}/portfolio-resultats"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultats-${{ matrix.moteur }}
+          path: ${{ runner.temp }}/portfolio-resultats/
+          if-no-files-found: error

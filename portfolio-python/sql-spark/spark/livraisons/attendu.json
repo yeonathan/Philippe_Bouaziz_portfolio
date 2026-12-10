@@ -1,0 +1,25 @@
+{
+  "colonnes": [
+    "transporteur",
+    "colis",
+    "a_temps",
+    "en_retard",
+    "ouverts"
+  ],
+  "lignes": [
+    [
+      "A",
+      2,
+      1,
+      1,
+      0
+    ],
+    [
+      "B",
+      1,
+      0,
+      0,
+      1
+    ]
+  ]
+}

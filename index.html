@@ -59,7 +59,7 @@
         .feature-grid { display: grid; gap: 1rem; }
         .feature-card, .star-section { background: #fff; border: 1px solid #d6e0ef; border-radius: .85rem; padding: clamp(1rem, 2vw, 1.5rem); }
         .feature-card { display: flex; flex-direction: column; align-items: start; gap: .55rem; }
-        .feature-card h3 { font-weight: 750; font-size: 1.15rem; line-height: 1.25; color: #142945; }
+        .feature-card h3, .feature-card h4 { font-weight: 750; font-size: 1.15rem; line-height: 1.25; color: #142945; }
         .feature-domain { font-size: .83rem; font-weight: 700; color: #244e87; }
         .feature-card a { margin-top: auto; padding-top: .5rem; color: #174eae; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
         .site-footer { background: #142945; color: #e4ecf8; padding: 1.4rem max(1rem, calc((100% - 74rem) / 2)); display: flex; gap: .75rem 1.5rem; justify-content: space-between; flex-wrap: wrap; }
@@ -127,7 +127,7 @@
                     <a href="#preuves-ci">Consulter les preuves de CI</a>
                 </article>
             </div>
-            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="#portfolio">Parcourir le catalogue complet</a></p>
+            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="#projets-sql-spark">Découvrir les projets SQL et Spark</a> <span aria-hidden="true">·</span> <a class="text-primary-blue font-semibold underline underline-offset-4" href="#portfolio">Parcourir le catalogue complet</a></p>
         </section>
 
         <!-- Expériences professionnelles -->
@@ -201,6 +201,52 @@
                     <a class="mt-auto inline-block rounded-lg bg-primary-blue px-4 py-2 font-semibold text-white hover:bg-blue-700" href="demos/stocks/" aria-label="Ouvrir la démo : Réapprovisionnement des stocks">Ouvrir la démo</a>
                 </article>
             </div>
+        </section>
+
+        <section id="projets-sql-spark" class="mb-12" aria-labelledby="sql-spark-title">
+            <h2 id="sql-spark-title" class="section-title">Six projets SQL et Spark</h2>
+            <p>Chaque parcours va des données d’entrée aux contrôles et aux exports JSON et CSV. Les projets Spark produisent aussi des fichiers Parquet.</p>
+            <section class="mt-6" aria-labelledby="sql-projects-title">
+                <h3 id="sql-projects-title" class="text-xl font-bold text-primary-blue mb-3">SQL · SQLite</h3>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h4>Rapprochement bancaire</h4>
+                        <p>Rapprocher des écritures comptables et bancaires, puis isoler les écarts et les écritures orphelines.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#reconciliation">Voir le parcours et les résultats</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Rétention par cohorte</h4>
+                        <p>Mesurer la rétention à un mois par cohorte d’inscription, en comptant chaque client actif une seule fois.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#cohortes">Voir le parcours et les résultats</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Balance âgée des créances</h4>
+                        <p>Appliquer les paiements à date d’arrêté et répartir les soldes ouverts par tranche de retard.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#factures">Voir le parcours et les résultats</a>
+                    </article>
+                </div>
+            </section>
+            <section class="mt-6" aria-labelledby="spark-projects-title">
+                <h3 id="spark-projects-title" class="text-xl font-bold text-primary-blue mb-3">Spark · PySpark</h3>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h4>Télémétrie IoT par heure</h4>
+                        <p>Dédupliquer les événements, écarter les mesures hors plage et agréger les observations par capteur et par heure UTC.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#iot">Voir le parcours et les résultats</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Observabilité d’API</h4>
+                        <p>Transformer des journaux HTTP en indicateurs de volume, de latence p95 et de taux d’erreurs serveur.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#api">Voir le parcours et les résultats</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Respect des délais de livraison</h4>
+                        <p>Reconstruire le premier événement de livraison et mesurer les retards ou expéditions encore ouvertes par transporteur.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#livraisons">Voir le parcours et les résultats</a>
+                    </article>
+                </div>
+            </section>
+            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md">Consulter les commandes et les jeux de données</a></p>
         </section>
 
         <section id="portfolio" class="mb-12">

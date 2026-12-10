@@ -1,0 +1,22 @@
+{
+  "colonnes": [
+    "capteur",
+    "heure_utc",
+    "mesures",
+    "temperature_moyenne"
+  ],
+  "lignes": [
+    [
+      "S1",
+      "2025-03-01 10:00",
+      2,
+      22
+    ],
+    [
+      "S2",
+      "2025-03-01 11:00",
+      1,
+      18
+    ]
+  ]
+}
