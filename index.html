@@ -23,51 +23,11 @@
             }
         }
     </script>
-    <style>
-        @import url('https://rsms.me/inter/inter.css');
-        html { font-family: 'Inter', system-ui, sans-serif; }
-        body { background: #f4f6fb; }
-        #main-content { max-width: 76rem; }
-        [id] { scroll-margin-top: 1.5rem; }
-        a:focus-visible, summary:focus-visible { outline: 3px solid #3477f4; outline-offset: 4px; }
-        .skip-link { position: absolute; z-index: 20; left: 1rem; top: .5rem; padding: .6rem 1rem; background: white; color: #172e4f; transform: translateY(-160%); }
-        .skip-link:focus { transform: none; }
-        .site-header { background: #fff; border-bottom: 1px solid #dae2ef; }
-        .site-nav { max-width: 76rem; margin: auto; padding: .95rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .55rem 1.5rem; flex-wrap: wrap; }
-        .site-name { font-weight: 750; color: #142945; }
-        .site-nav ul, .site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
-        .site-nav ul { font-size: .9rem; font-weight: 600; color: #334865; }
-        .site-nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
-        .hero { display: grid; align-items: center; gap: clamp(1.75rem, 5vw, 4rem); padding: clamp(1.35rem, 5vw, 4rem); margin-bottom: 3rem; border-radius: 1.25rem; background: linear-gradient(120deg, #10243e, #182f52 68%, #183a60); color: #fff; }
-        .hero > * { min-width: 0; }
-        .hero-name { color: #a7c7ff; font-weight: 650; }
-        .hero h1 { font-size: clamp(2.15rem, 5.2vw, 4.5rem); font-weight: 790; line-height: 1.08; letter-spacing: -.045em; margin: .45rem 0 .65rem; }
-        .hero-specialty { color: #c4d9fa; font-size: clamp(1rem, 2.45vw, 1.3rem); font-weight: 650; }
-        .hero-description { max-width: 55ch; margin-top: 1rem; color: #e4ecf8; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
-        .hero-actions a { padding: .65rem 1rem; border-radius: .55rem; font-weight: 700; }
-        .action-primary { background: #dceaff; color: #122b50; }
-        .action-secondary { border: 1px solid #a7bfdf; color: #fff; }
-        .hero-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
-        .hero-evidence { display: grid; align-content: center; border: 1px solid #5b769a; border-radius: .85rem; padding: .3rem 1rem; background: #122945; }
-        .hero-evidence a { display: grid; gap: .15rem; padding: .7rem 0; }
-        .hero-evidence a + a { border-top: 1px solid #5b769a; }
-        .hero-evidence a:hover span { text-decoration: underline; text-underline-offset: .2em; }
-        .hero-evidence strong { font-size: 1.4rem; line-height: 1.15; color: #d6e5ff; }
-        .hero-evidence span { font-size: .87rem; color: #e4ecf8; }
-        .section-title { margin-bottom: 1rem; color: #142945; font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 750; line-height: 1.15; letter-spacing: -.025em; }
-        .feature-grid { display: grid; gap: 1rem; }
-        .feature-card, .star-section { background: #fff; border: 1px solid #d6e0ef; border-radius: .85rem; padding: clamp(1rem, 2vw, 1.5rem); }
-        .feature-card { display: flex; flex-direction: column; align-items: start; gap: .55rem; }
-        .feature-card h3, .feature-card h4 { font-weight: 750; font-size: 1.15rem; line-height: 1.25; color: #142945; }
-        .feature-domain { font-size: .83rem; font-weight: 700; color: #244e87; }
-        .feature-card a { margin-top: auto; padding-top: .5rem; color: #174eae; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
-        .site-footer { background: #142945; color: #e4ecf8; padding: 1.4rem max(1rem, calc((100% - 74rem) / 2)); display: flex; gap: .75rem 1.5rem; justify-content: space-between; flex-wrap: wrap; }
-        @media (min-width: 44rem) { .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-        @media (min-width: 55rem) { .hero { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); } }
-    </style>
+    <link rel="stylesheet" href="portfolio.css">
     <!-- Icônes via Font Awesome pour les technologies et les liens sociaux -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="alternate" hreflang="fr" href="./">
+    <link rel="alternate" hreflang="en" href="index-en.html">
 </head>
 <body class="text-dark-gray leading-relaxed">
 
@@ -81,6 +41,10 @@
                 <li><a href="#demos">Démos</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="language-switch" role="group" aria-label="Langue">
+                <a href="./" lang="fr" hreflang="fr" aria-current="page">Français</a>
+                <a href="index-en.html" lang="en" hreflang="en">English</a>
+            </div>
         </nav>
     </header>
 
