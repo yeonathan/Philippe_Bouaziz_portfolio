@@ -4,6 +4,14 @@
 
 Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, un expert en transformation digitale, Data Scientist et Ingénieur IA. Ce site web présente son profil professionnel, ses expériences, ses projets clients, et son portfolio de projets personnels et créatifs.
 
+## Démonstrations interactives
+
+- [Analyse exploratoire](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
+- [InsightCRM](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/insightcrm/)
+- [Job Analyzer](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/job-analyzer/)
+
+GitHub Pages publie le site automatiquement via son workflow « pages build and deployment » après une modification de la branche `main`.
+
 ## 19 projets Python
 
 [**Ouvrir le catalogue complet**](portfolio-python/README.md#catalogue) · [Tableau de bord EDA](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
