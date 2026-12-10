@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Philippe Bouaziz - Portfolio</title>
+    <title>Philippe Bouaziz | Ingénieur Data &amp; IA</title>
+    <meta name="description" content="Portfolio de Philippe Bouaziz, ingénieur Data &amp; IA. Pipelines Python, SQL et Spark, qualité des données, cloud et MLOps. Expériences, projets documentés et démonstrations.">
     <!-- Chargement de Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,83 +25,114 @@
     </script>
     <style>
         @import url('https://rsms.me/inter/inter.css');
-        html { font-family: 'Inter', sans-serif; }
-        .star-section {
-            @apply bg-white p-6 rounded-lg shadow-lg mb-6;
-        }
+        html { font-family: 'Inter', system-ui, sans-serif; }
+        body { background: #f4f6fb; }
+        #main-content { max-width: 76rem; }
+        [id] { scroll-margin-top: 1.5rem; }
+        a:focus-visible, summary:focus-visible { outline: 3px solid #3477f4; outline-offset: 4px; }
+        .skip-link { position: absolute; z-index: 20; left: 1rem; top: .5rem; padding: .6rem 1rem; background: white; color: #172e4f; transform: translateY(-160%); }
+        .skip-link:focus { transform: none; }
+        .site-header { background: #fff; border-bottom: 1px solid #dae2ef; }
+        .site-nav { max-width: 76rem; margin: auto; padding: .95rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .55rem 1.5rem; flex-wrap: wrap; }
+        .site-name { font-weight: 750; color: #142945; }
+        .site-nav ul, .site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+        .site-nav ul { font-size: .9rem; font-weight: 600; color: #334865; }
+        .site-nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
+        .hero { display: grid; align-items: center; gap: clamp(1.75rem, 5vw, 4rem); padding: clamp(1.35rem, 5vw, 4rem); margin-bottom: 3rem; border-radius: 1.25rem; background: linear-gradient(120deg, #10243e, #182f52 68%, #183a60); color: #fff; }
+        .hero > * { min-width: 0; }
+        .hero-name { color: #a7c7ff; font-weight: 650; }
+        .hero h1 { font-size: clamp(2.15rem, 5.2vw, 4.5rem); font-weight: 790; line-height: 1.08; letter-spacing: -.045em; margin: .45rem 0 .65rem; }
+        .hero-specialty { color: #c4d9fa; font-size: clamp(1rem, 2.45vw, 1.3rem); font-weight: 650; }
+        .hero-description { max-width: 55ch; margin-top: 1rem; color: #e4ecf8; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+        .hero-actions a { padding: .65rem 1rem; border-radius: .55rem; font-weight: 700; }
+        .action-primary { background: #dceaff; color: #122b50; }
+        .action-secondary { border: 1px solid #a7bfdf; color: #fff; }
+        .hero-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .hero-evidence { display: grid; align-content: center; border: 1px solid #5b769a; border-radius: .85rem; padding: .3rem 1rem; background: #122945; }
+        .hero-evidence a { display: grid; gap: .15rem; padding: .7rem 0; }
+        .hero-evidence a + a { border-top: 1px solid #5b769a; }
+        .hero-evidence a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+        .hero-evidence strong { font-size: 1.4rem; line-height: 1.15; color: #d6e5ff; }
+        .hero-evidence span { font-size: .87rem; color: #e4ecf8; }
+        .section-title { margin-bottom: 1rem; color: #142945; font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 750; line-height: 1.15; letter-spacing: -.025em; }
+        .feature-grid { display: grid; gap: 1rem; }
+        .feature-card, .star-section { background: #fff; border: 1px solid #d6e0ef; border-radius: .85rem; padding: clamp(1rem, 2vw, 1.5rem); }
+        .feature-card { display: flex; flex-direction: column; align-items: start; gap: .55rem; }
+        .feature-card h3 { font-weight: 750; font-size: 1.15rem; line-height: 1.25; color: #142945; }
+        .feature-domain { font-size: .83rem; font-weight: 700; color: #244e87; }
+        .feature-card a { margin-top: auto; padding-top: .5rem; color: #174eae; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+        .site-footer { background: #142945; color: #e4ecf8; padding: 1.4rem max(1rem, calc((100% - 74rem) / 2)); display: flex; gap: .75rem 1.5rem; justify-content: space-between; flex-wrap: wrap; }
+        @media (min-width: 44rem) { .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 55rem) { .hero { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); } }
     </style>
     <!-- Icônes via Font Awesome pour les technologies et les liens sociaux -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
 </head>
-<body class="bg-gray-100 text-dark-gray leading-normal tracking-wider">
+<body class="text-dark-gray leading-relaxed">
 
-    <!-- En-tête et navigation -->
-    <header class="bg-primary-blue text-white shadow-xl py-6 sticky top-0 z-50">
-        <nav class="container mx-auto flex flex-col md:flex-row justify-between items-center px-4">
-            <div class="text-xl font-bold mb-4 md:mb-0">Philippe Bouaziz</div>
-            <ul class="flex flex-wrap justify-center space-x-4 md:space-x-8">
-                <li><a href="#profile" class="hover:underline transition-all duration-300">Profil</a></li>
-                <li><a href="#clients" class="hover:underline transition-all duration-300">Expériences</a></li>
-                <li><a href="#recherche" class="hover:underline transition-all duration-300">Recherche</a></li>
-                <li><a href="#demos" class="hover:underline transition-all duration-300">Démos</a></li>
-                <li><a href="#portfolio" class="hover:underline transition-all duration-300">Projets Portfolio</a></li>
-                <li><a href="#projets-python" class="hover:underline transition-all duration-300">19 projets Python</a></li>
-                <li><a href="#devops" class="hover:underline transition-all duration-300">DevOps</a></li>
-                <li><a href="#preuves-ci" class="hover:underline transition-all duration-300">Preuves GitHub Actions</a></li>
-                <li><a href="#parcours-avances" class="hover:underline transition-all duration-300">Projets avancés</a></li>
-                <li><a href="#mes-plugins" class="hover:underline transition-all duration-300">Plugins GenAI sur ChatGPT</a></li>
-                <li><a href="#ecole-digitale" class="hover:underline transition-all duration-300">École digitale</a></li>
-                <li><a href="recommandations.html" class="hover:underline transition-all duration-300">Recommandations</a></li>
-                <li><a href="#contact" class="hover:underline transition-all duration-300">Contact</a></li>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="site-name" href="#profile">Philippe Bouaziz</a>
+            <ul>
+                <li><a href="#clients">Expériences</a></li>
+                <li><a href="#selection">Projets</a></li>
+                <li><a href="#demos">Démos</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- Contenu principal -->
-    <main class="container mx-auto px-4 py-8 md:py-16">
+    <main id="main-content" class="container mx-auto px-4 pt-6 pb-12 md:pt-10">
 
-        <!-- Section Profil et Compétences -->
-        <section id="profile" class="mb-12">
-            <div class="bg-white p-8 rounded-xl shadow-2xl">
-                <h1 class="text-4xl md:text-5xl font-extrabold text-center text-primary-blue mb-4">Data Scientist & Ingénieur IA</h1>
-                <p class="text-lg md:text-xl text-center mb-8 max-w-3xl mx-auto">
-                    Expert en transformation digitale avec plus de 10 ans d’expérience. Spécialisé dans l’optimisation des processus et l’intégration de solutions digitales, notamment avec Python, Spark et SQL sur les clouds Azure, AWS et Oracle. J'applique des méthodes Scrum-Agile pour la gestion de projets complexes, avec une expertise en MLOps, data engineering et industrialisation de modèles.
-                </p>
-
-                <!-- Compétences clés -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
-                    <div>
-                        <h2 class="text-2xl font-semibold text-primary-blue mb-4 flex items-center"><i class="fas fa-microchip mr-3"></i>Compétences Clés</h2>
-                        <p class="space-y-2">
-                            <span class="block"><strong>Modélisation prédictive & Data</strong> : Python, Spark, SQL, développement de modèles prédictifs, LLM, Langchains, OpenAzure.</span>
-                            <span class="block"><strong>Cloud</strong> : AWS, Azure, IBM, Oracle.</span>
-                            <span class="block"><strong>Gestion de projet</strong> : Méthodes Agile, Scrum, coordination multi-équipes, Coaching d'équipes Data, gestion de conflits.</span>
-                            <span class="block"><strong>Transformation digitale</strong> : Migration d’ETL, docker, CI-CD, git, Mlflow, intégration d’outils collaboratifs, développement d’architectures digitales.</span>
-                            <span class="block"><strong>Outils collaboratifs & Workspace</strong> : Microsoft 365, Slack, Azure Workspace, Trello, Jira, confluence.</span>
-                            <span class="block"><strong>BI & Analytics</strong> : Data visualization (Power BI, Tableau), architecture design avec PowerDesigner.</span>
-                        </p>
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-semibold text-primary-blue mb-4 flex items-center"><i class="fas fa-award mr-3"></i>Certifications</h2>
-                        <p class="space-y-2">
-                            <span class="block">Oracle Infrastructure Foundation Associate</span>
-                            <span class="block">Databricks Data Lakehouse 2025</span>
-                            <span class="block">Oracle GenAI Professional 2025</span>
-                            <span class="block">IBM Cloud 101 | Data & MLOps</span>
-                            <span class="block">OCI AI Associate 2025</span>
-                            <span class="block">OCI Agents for Fusion Application 2025</span>
-                        </p>
-                        <h2 class="text-2xl font-semibold text-primary-blue mt-8 mb-4 flex items-center"><i class="fas fa-graduation-cap mr-3" aria-hidden="true"></i>Formation en cours</h2>
-                        <p><strong>Formation en comptabilité suisse (AFP)</strong></p>
-                        <p class="text-sm text-gray-600 mt-1">2024 – en cours</p>
-                    </div>
+        <section id="profile" class="hero" aria-labelledby="profile-title">
+            <div class="hero-copy">
+                <p class="hero-name">Philippe Bouaziz</p>
+                <h1 id="profile-title">Ingénieur Data &amp; IA</h1>
+                <p class="hero-specialty">Data Engineering, Cloud et MLOps</p>
+                <p class="hero-description">Je conçois et fiabilise des pipelines Python, SQL et Spark, de l’ingestion aux contrôles de qualité. Docteur en ingénierie scientifique, j’ai travaillé sur des données de la banque, de l’assurance, du transport et de la recherche clinique.</p>
+                <div class="hero-actions">
+                    <a class="action-primary" href="#selection">Voir les projets</a>
+                    <a class="action-secondary" href="#contact">Me contacter</a>
                 </div>
             </div>
+            <aside class="hero-evidence" aria-label="Expériences et projets à découvrir">
+                <a href="#mission-bnp"><strong>−30 %</strong><span>Temps d’exécution des traitements batch critiques optimisés chez BNP Paribas Asset Management</span></a>
+                <a href="#mission-sncf"><strong>Plus de 100 h</strong><span>Parcours AWS conçu en équipe pour SNCF Campus</span></a>
+                <a href="#preuves-ci"><strong>5 applications</strong><span>Tests documentés sous Python, Docker Compose et Kubernetes</span></a>
+            </aside>
+        </section>
+
+        <section id="selection" class="mb-12" aria-labelledby="selection-title">
+            <h2 id="selection-title" class="section-title">Projets sélectionnés</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <p class="feature-domain">Data Engineering</p>
+                    <h3>Pipeline de ventes</h3>
+                    <p>Ingestion transactionnelle dans DuckDB, transformations dbt et cinq tests de qualité. Le rejeu du lot ne crée aucun doublon.</p>
+                    <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#pipeline">Voir le pipeline et ses résultats</a>
+                </article>
+                <article class="feature-card">
+                    <p class="feature-domain">MLOps</p>
+                    <h3>Promotion et retour arrière d’un modèle</h3>
+                    <p>Deux modèles évalués sur 200 clients fictifs. Un registre local permet de promouvoir le candidat selon un seuil de performance, puis de rétablir la version précédente après un incident simulé.</p>
+                    <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#mlops">Voir le projet MLOps</a>
+                </article>
+                <article class="feature-card">
+                    <p class="feature-domain">Déploiement et CI</p>
+                    <h3>Cinq applications Python</h3>
+                    <p>Déploiement sous Docker Compose et Kubernetes. Les rapports GitHub Actions détaillent les vérifications HTTP et les résultats des tests.</p>
+                    <a href="#preuves-ci">Consulter les preuves de CI</a>
+                </article>
+            </div>
+            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="#portfolio">Parcourir le catalogue complet</a></p>
         </section>
 
         <!-- Expériences professionnelles -->
-        <section id="clients" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="experience-title">
-            <h2 id="experience-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Expériences professionnelles</h2>
+        <section id="clients" class="mb-12" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="section-title">Expériences professionnelles</h2>
             <div class="space-y-6">
                 <article class="star-section">
                     <h3 class="text-2xl font-semibold text-primary-blue mb-1">Mentorat et ateliers data, cloud et IA</h3>
@@ -110,19 +142,19 @@
                 <article class="star-section">
                     <h3 class="text-2xl font-semibold text-primary-blue mb-1">Capgemini Engineering</h3>
                     <p class="text-sm font-semibold text-gray-600 mb-3">21 août – 22 décembre 2023</p>
-                    <p>J’ai défini des indicateurs de reporting avec les équipes métiers, vérifié les règles de calcul et présenté les résultats dans Power BI.</p>
+                    <p>J’ai développé des pipelines Python et Snowflake, puis défini et validé des indicateurs avec les équipes métiers pour leur restitution dans Power BI.</p>
                 </article>
-                <article class="star-section">
+                <article id="mission-bnp" class="star-section">
                     <h3 class="text-2xl font-semibold text-primary-blue mb-1">BNP Paribas Asset Management</h3>
                     <p class="text-sm font-semibold text-gray-600 mb-3">2023</p>
-                    <p>J’ai repris des flux ETL en Python et Spark. L’optimisation a réduit de 30 % le temps d’exécution des traitements batch critiques concernés.</p>
+                    <p>J’ai repris des flux ETL en Python et Spark. L’optimisation a réduit de 30 % le temps d’exécution des traitements batch critiques concernés. J’ai ajouté des contrôles, des alertes et une documentation de suivi.</p>
                 </article>
                 <article class="star-section">
                     <h3 class="text-2xl font-semibold text-primary-blue mb-1">Mutex</h3>
                     <p class="text-sm font-semibold text-gray-600 mb-3">11 mai – 15 juin 2022</p>
                     <p>J’ai consolidé des données contractuelles et financières et automatisé une partie de leur ingestion et de leur transformation avec AWS, Snowflake et PySpark.</p>
                 </article>
-                <article class="star-section">
+                <article id="mission-sncf" class="star-section">
                     <h3 class="text-2xl font-semibold text-primary-blue mb-1">SNCF Réseau / SNCF Campus</h3>
                     <p class="text-sm font-semibold text-gray-600 mb-3">Mars 2021 – janvier 2022</p>
                     <p>J’ai contribué à la détection de défauts de rails à partir de signaux physiques, avec Python, Keras et TensorFlow, ainsi qu’au déploiement d’un modèle sur AWS SageMaker. J’ai aussi participé à la conception d’un parcours AWS de plus de 100 heures pour SNCF Campus.</p>
@@ -150,62 +182,8 @@
             </div>
         </section>
 
-        <!-- Recherche scientifique -->
-        <section id="recherche" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="research-title">
-            <h2 id="research-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Recherche scientifique</h2>
-            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
-                <h3 class="text-2xl font-semibold text-primary-blue mb-5">Parcours de recherche</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <article class="rounded-lg border border-gray-200 p-4">
-                        <h4 class="text-lg font-semibold text-primary-blue">Postdoctorat en cardiologie</h4>
-                        <p class="text-sm font-semibold text-gray-600 my-2">2015–2018 (3,7 ans) · Hadassah, Université hébraïque de Jérusalem</p>
-                        <p>Mes travaux ont porté sur la réparation du myocarde après infarctus, le potentiel de l’auricule gauche et le rôle de l’ostéopontine dans le comportement des cellules progénitrices cardiaques.</p>
-                    </article>
-                    <article class="rounded-lg border border-gray-200 p-4">
-                        <h4 class="text-lg font-semibold text-primary-blue">Doctorat en ingénierie scientifique</h4>
-                        <p class="text-sm font-semibold text-gray-600 my-2">Octobre 2009 – décembre 2014 · ENS, Paris</p>
-                        <ul class="list-disc space-y-1 pl-5">
-                            <li>Conception de micromatrices biomimétiques pour l’ingénierie tissulaire cardiaque.</li>
-                            <li>Modélisation et simulation des géométries pour préparer leur impression 3D.</li>
-                            <li>Analyse d’images et comparaison statistique des paramètres de conception sous R.</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-lg border border-gray-200 p-4">
-                        <h4 class="text-lg font-semibold text-primary-blue">Stage de Master 2 · iGEM Paris</h4>
-                        <p class="text-sm font-semibold text-gray-600 my-2">2008 · CRI, Université Paris Descartes</p>
-                        <p>Contribution au projet d’équipe « The BacteriO’Clock », sur une horloge biologique bactérienne, et présentation en équipe au Jamboree iGEM au MIT, à Cambridge, près de Boston.</p>
-                        <p class="mt-3"><a class="text-primary-blue underline underline-offset-2" href="https://www.lacl.fr/~michel/Documents/PosteriGEM_nov_2008.pdf">Voir le poster de l’équipe</a></p>
-                    </article>
-                </div>
-                <h3 class="text-2xl font-semibold text-primary-blue mt-8 mb-4">Publications et communications</h3>
-                <ul class="space-y-4">
-                    <li class="border-l-2 border-gray-200 pl-4">
-                        <h4 class="font-semibold">Article · Cardiovascular Research (2011)</h4>
-                        <p>Hamdi H. et al., dont P. Bouaziz. « Epicardial adipose stem cell sheets results in greater post-infarction survival than intramyocardial injections ». 91(3), 483–491. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/cvr/cvr099">Consulter l’article</a>.</p>
-                    </li>
-                    <li class="border-l-2 border-gray-200 pl-4">
-                        <h4 class="font-semibold">Communication · Israel Heart Society (2018)</h4>
-                        <p>Bouaziz P. et al. « Osteopontin Mediates Adhesion, Migration and Proliferation of Cardiac Progenitor Cells through the Chemokine Receptor CXCR4 ». Communication orale inscrite au programme. <a class="text-primary-blue underline underline-offset-2" href="https://his-files.com/lifkoPDF/IHS%202018%20ENG%20book%20Scientific%20Program.pdf#page=54">Voir le programme</a>.</p>
-                    </li>
-                    <li class="border-l-2 border-gray-200 pl-4">
-                        <h4 class="font-semibold">Résumé · American Heart Association Scientific Sessions (2017)</h4>
-                        <p>Bouaziz P., Emanuelov A., Salman S., Leinonen J., Lotan C. et Beeri R. Résumé sur l’ostéopontine. Circulation, vol. 136, suppl. 1, p. A20574 (14 novembre 2017).</p>
-                    </li>
-                    <li class="border-l-2 border-gray-200 pl-4">
-                        <h4 class="font-semibold">Résumé · ESC Congress (2017)</h4>
-                        <p>Emanuelov A., Bouaziz P. et al. « The left atrial appendage: a biological band aid for cardiac tissue regeneration ». European Heart Journal, vol. 38, suppl. 1, P1573. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/eurheartj/ehx502.P1573">Consulter le résumé ESC</a>.</p>
-                    </li>
-                    <li class="border-l-2 border-gray-200 pl-4">
-                        <h4 class="font-semibold">Résumé · Israel Heart Society (2016)</h4>
-                        <p>Emanuelov A. et al., dont P. Y. Bouaziz. « Left Atrial Appendage—an Untapped Source for Cardiac Repair after Myocardial Infarction ». <a class="text-primary-blue underline underline-offset-2" href="https://program.eventact.com/Agenda/Lecture/117541?code=2218932">Consulter le résumé du congrès</a>.</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Section Projets Portfolio & Fun -->
-        <section id="demos" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="demos-title">
-            <h2 id="demos-title" class="text-3xl font-bold text-primary-blue mb-6">Démonstrations interactives</h2>
+        <section id="demos" class="mb-12" aria-labelledby="demos-title">
+            <h2 id="demos-title" class="section-title">Démonstrations</h2>
             <div class="grid gap-6 md:grid-cols-3">
                 <article class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start">
                     <h3 class="text-xl font-bold mb-2">Analyse exploratoire</h3>
@@ -230,7 +208,7 @@
             <article id="projets-python" class="bg-white rounded-lg shadow-md p-6 mb-8">
                 <h3 class="text-2xl font-bold text-primary-blue mb-2">19 projets Python</h3>
                 <p class="mb-3">19 projets avec scripts, répartis entre analyse de données, EDA, machine learning, deep learning et reinforcement learning. Le catalogue inclut des lectures Medium.</p>
-                <details open class="mb-4">
+                <details class="mb-4">
                     <summary class="font-semibold cursor-pointer mb-4">Catalogue par catégorie</summary>
                     <section class="mb-6">
                         <h4 class="text-xl font-semibold text-primary-blue mb-3">Data analyse</h4>
@@ -502,7 +480,7 @@
                         Technos: HTML / CSS / JS, manipulation du DOM, Regex / NLP de base.
                     </p>
                 </div>
-                <section id="publications-art" class="col-span-full scroll-mt-48 md:scroll-mt-28" aria-labelledby="publications-art-title">
+                <section id="publications-art" class="col-span-full" aria-labelledby="publications-art-title">
                     <h3 id="publications-art-title" class="text-2xl font-bold text-primary-blue mb-4">Publications et art numérique</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <article class="bg-white p-6 rounded-lg shadow-lg">
@@ -540,7 +518,72 @@
             </div>
         </section>
 
-        <section id="mes-plugins" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="plugins-title">
+        <section id="competences" class="mb-12" aria-labelledby="skills-title">
+            <h2 id="skills-title" class="section-title">Compétences et certifications</h2>
+            <div class="feature-grid">
+                <article class="feature-card"><h3>Data Engineering</h3><p>Python, SQL, PySpark, Databricks et Snowflake. Pipelines ETL, contrôles de qualité et suivi des traitements.</p></article>
+                <article class="feature-card"><h3>Cloud et industrialisation</h3><p>AWS, Azure, Oracle Cloud, Docker et CI/CD. Certifications AWS Certified Cloud Practitioner (2026) et OCI Foundations Associate (2025).</p></article>
+                <article class="feature-card"><h3>IA appliquée et analytique</h3><p>Azure ML, SageMaker, Power BI et Tableau. Certification Oracle Generative AI Professional (2025) et accréditation Databricks Fundamentals (2025).</p></article>
+            </div>
+            <p class="mt-4">Français langue maternelle, anglais courant, allemand en cours d’apprentissage.</p>
+            <p class="mt-1">Doctorat en ingénierie scientifique. Formation suisse en comptabilité (AFP) en cours.</p>
+        </section>
+
+        <!-- Recherche scientifique -->
+        <section id="recherche" class="mb-12" aria-labelledby="research-title">
+            <h2 id="research-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Recherche scientifique</h2>
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-primary-blue mb-5">Parcours de recherche</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Postdoctorat en cardiologie</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2015–2018 (3,7 ans) · Hadassah, Université hébraïque de Jérusalem</p>
+                        <p>Mes travaux ont porté sur la réparation du myocarde après infarctus, le potentiel de l’auricule gauche et le rôle de l’ostéopontine dans le comportement des cellules progénitrices cardiaques.</p>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Doctorat en ingénierie scientifique</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">Octobre 2009 – décembre 2014 · ENS, Paris</p>
+                        <ul class="list-disc space-y-1 pl-5">
+                            <li>Conception de micromatrices biomimétiques pour l’ingénierie tissulaire cardiaque.</li>
+                            <li>Modélisation et simulation des géométries pour préparer leur impression 3D.</li>
+                            <li>Analyse d’images et comparaison statistique des paramètres de conception sous R.</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Stage de Master 2 · iGEM Paris</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2008 · CRI, Université Paris Descartes</p>
+                        <p>Contribution au projet d’équipe « The BacteriO’Clock », sur une horloge biologique bactérienne, et présentation en équipe au Jamboree iGEM au MIT, à Cambridge, près de Boston.</p>
+                        <p class="mt-3"><a class="text-primary-blue underline underline-offset-2" href="https://www.lacl.fr/~michel/Documents/PosteriGEM_nov_2008.pdf">Voir le poster de l’équipe</a></p>
+                    </article>
+                </div>
+                <h3 class="text-2xl font-semibold text-primary-blue mt-8 mb-4">Publications et communications</h3>
+                <ul class="space-y-4">
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Article · Cardiovascular Research (2011)</h4>
+                        <p>Hamdi H. et al., dont P. Bouaziz. « Epicardial adipose stem cell sheets results in greater post-infarction survival than intramyocardial injections ». 91(3), 483–491. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/cvr/cvr099">Consulter l’article</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Communication · Israel Heart Society (2018)</h4>
+                        <p>Bouaziz P. et al. « Osteopontin Mediates Adhesion, Migration and Proliferation of Cardiac Progenitor Cells through the Chemokine Receptor CXCR4 ». Communication orale inscrite au programme. <a class="text-primary-blue underline underline-offset-2" href="https://his-files.com/lifkoPDF/IHS%202018%20ENG%20book%20Scientific%20Program.pdf#page=54">Voir le programme</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · American Heart Association Scientific Sessions (2017)</h4>
+                        <p>Bouaziz P., Emanuelov A., Salman S., Leinonen J., Lotan C. et Beeri R. Résumé sur l’ostéopontine. Circulation, vol. 136, suppl. 1, p. A20574 (14 novembre 2017).</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · ESC Congress (2017)</h4>
+                        <p>Emanuelov A., Bouaziz P. et al. « The left atrial appendage: a biological band aid for cardiac tissue regeneration ». European Heart Journal, vol. 38, suppl. 1, P1573. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/eurheartj/ehx502.P1573">Consulter le résumé ESC</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Résumé · Israel Heart Society (2016)</h4>
+                        <p>Emanuelov A. et al., dont P. Y. Bouaziz. « Left Atrial Appendage—an Untapped Source for Cardiac Repair after Myocardial Infarction ». <a class="text-primary-blue underline underline-offset-2" href="https://program.eventact.com/Agenda/Lecture/117541?code=2218932">Consulter le résumé du congrès</a>.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section Catalogue des projets -->
+        <section id="mes-plugins" class="mb-12" aria-labelledby="plugins-title">
             <h2 id="plugins-title" class="text-3xl font-bold text-primary-blue mb-4">Plugins GenAI sur ChatGPT</h2>
             <article class="bg-white p-6 rounded-lg border border-blue-200 shadow-lg">
                 <h3 class="text-xl font-bold text-primary-blue mb-2">Bull Market Insight AI</h3>
@@ -579,7 +622,7 @@
             </ul>
         </section>
 
-        <section id="ecole-digitale" class="mb-12 scroll-mt-48 md:scroll-mt-28" aria-labelledby="ecole-digitale-title">
+        <section id="ecole-digitale" class="mb-12" aria-labelledby="ecole-digitale-title">
             <h2 id="ecole-digitale-title" class="text-3xl md:text-4xl font-bold text-primary-blue mb-3">École digitale</h2>
             <p class="max-w-3xl mb-5">Quatre ateliers pour apprendre l’IA en réalisant un projet : un site web, un processus de référencement, une exposition virtuelle ou une vidéo courte. Je m’appuie sur mes formations en data et IA et sur mes propres expositions numériques, dont <a class="text-primary-blue font-semibold hover:underline" href="https://artspaces.kunstmatrix.com/en/exhibition/16065689/ilhlurminahsion">IlluminaSion</a>.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -617,14 +660,15 @@
         <!-- Section Contact -->
         <section id="contact" class="mb-12">
             <div class="bg-primary-blue text-white p-8 rounded-xl shadow-2xl text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contactez-moi</h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contact professionnel</h2>
                 <p class="text-lg md:text-xl mb-6 max-w-2xl mx-auto">
-                    N'hésitez pas à me contacter pour toute opportunité de collaboration, projet ou simplement pour échanger.
+                    Échangeons sur vos projets de data engineering, de cloud ou de mise en production de modèles.
                 </p>
                 <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
                     <a href="mailto:philippe_bouaziz@hotmail.com" class="text-white hover:underline"><i class="fas fa-envelope mr-2"></i>philippe_bouaziz@hotmail.com</a>
                     <a href="tel:+41766250220" class="text-white hover:underline"><i class="fas fa-phone mr-2"></i>+41(0)766250220</a>
-                    <a href="https://linkedin.com/in/philippe-bouaziz-data" target="_blank" class="text-white hover:underline"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
+                    <a href="https://github.com/yeonathan" class="text-white hover:underline">GitHub</a>
+                    <a href="https://linkedin.com/in/philippe-bouaziz-data" target="_blank" rel="noopener noreferrer" class="text-white hover:underline"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
                 </div>
             </div>
         </section>
@@ -632,8 +676,14 @@
     </main>
 
     <!-- Pied de page -->
-    <footer class="bg-gray-800 text-white text-center py-4">
-        <p>&copy; 2025 Philippe Bouaziz. Tous droits réservés.</p>
+    <footer class="site-footer">
+        <p>Philippe Bouaziz</p>
+        <nav aria-label="Liens complémentaires">
+            <a href="#recherche">Recherche</a>
+            <a href="recommandations.html">Recommandations</a>
+            <a href="#mes-plugins">Plugins IA</a>
+            <a href="#ecole-digitale">École digitale</a>
+        </nav>
     </footer>
 
 </body>
