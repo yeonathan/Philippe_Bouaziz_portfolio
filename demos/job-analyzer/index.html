@@ -39,7 +39,7 @@ function extractKeywords() {
     "est", "ce", "qui", "que", "nous", "vous", "ils", "elles", "il", "elle", "ne", "pas", "plus", "comme"
   ];
 
-  const words = text.split(/[^a-zA-Zéèêàçù0-9\+]/).filter(word =>
+  const words = text.normalize("NFC").split(/[^\p{L}\p{N}+]+/u).filter(word =>
     word.length > 2 && !stopWords.includes(word)
   );
 
