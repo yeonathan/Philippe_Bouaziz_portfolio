@@ -1,11 +1,46 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réapprovisionnement des stocks</title><style>
-body{font:1rem system-ui;margin:0;color:#17382f;background:#eff4f0}
-main{max-width:48rem;margin:auto;padding:2rem 1rem}
-ul{padding:1rem;list-style:none;background:white;border-radius:.75rem}
-li{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;margin:.65rem 0;align-items:center}
-meter{width:100%;height:1.4rem;accent-color:#147761}
-a{color:#0b5e49}
-</style><main><h1>Réapprovisionnement des stocks</h1><ul><li><span>CAFE</span><meter min="0" max="24" value="24"></meter><strong>24 unités</strong></li><li><span>THE</span><meter min="0" max="24" value="0"></meter><strong>0 unités</strong></li><li><span>CACAO</span><meter min="0" max="24" value="6"></meter><strong>6 unités</strong></li><li><span>FILTRE</span><meter min="0" max="24" value="0"></meter><strong>0 unités</strong></li></ul>
-<p><a href="resultats.json">Résultats JSON</a> · <a href="../../#demos">Retour aux démos</a></p></main></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réapprovisionnement des stocks</title>
+  <link rel="stylesheet" href="../dashboard.css">
+</head>
+<body>
+  <main>
+    <a href="../../#demos">← Retour aux démos</a>
+    <header>
+      <h1>Réapprovisionnement des stocks</h1>
+      <p>Inventaire de démonstration · quantités recommandées par référence</p>
+    </header>
+    <dl class="metrics" aria-label="Indicateurs clés">
+      <div><dt>Unités à commander</dt><dd>30</dd></div>
+      <div><dt>Références suivies</dt><dd>4</dd></div>
+      <div><dt>Références à réapprovisionner</dt><dd>2</dd></div>
+    </dl>
+    <figure class="panel">
+      <figcaption>Quantités à commander par référence (unités)</figcaption>
+      <div class="rows" aria-hidden="true">
+        <span>CAFE</span><div class="track"><span class="bar" style="--size:96%"></span></div><strong>24</strong>
+        <span>THE</span><div class="track"><span class="bar zero" style="--size:0%"></span></div><strong>0</strong>
+        <span>CACAO</span><div class="track"><span class="bar" style="--size:24%"></span></div><strong>6</strong>
+        <span>FILTRE</span><div class="track"><span class="bar zero" style="--size:0%"></span></div><strong>0</strong>
+        <div class="x-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+      </div>
+    </figure>
+    <details>
+      <summary>Voir les données du graphique</summary>
+      <table>
+        <thead><tr><th scope="col">Référence</th><th scope="col">Unités à commander</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CAFE</th><td>24</td></tr>
+          <tr><th scope="row">THE</th><td>0</td></tr>
+          <tr><th scope="row">CACAO</th><td>6</td></tr>
+          <tr><th scope="row">FILTRE</th><td>0</td></tr>
+        </tbody>
+      </table>
+      <a href="resultats.json">Ouvrir les résultats JSON</a>
+    </details>
+  </main>
+</body>
+</html>

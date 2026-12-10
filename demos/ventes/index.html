@@ -1,11 +1,45 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi mensuel des ventes</title><style>
-body{font:1rem system-ui;margin:0;color:#17382f;background:#eff4f0}
-main{max-width:48rem;margin:auto;padding:2rem 1rem}
-ul{padding:1rem;list-style:none;background:white;border-radius:.75rem}
-li{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;margin:.65rem 0;align-items:center}
-meter{width:100%;height:1.4rem;accent-color:#147761}
-a{color:#0b5e49}
-</style><main><h1>Suivi mensuel des ventes</h1><ul><li><span>2025-01</span><meter min="0" max="40.2" value="37.9"></meter><strong>37.9 €</strong></li><li><span>2025-02</span><meter min="0" max="40.2" value="40.2"></meter><strong>40.2 €</strong></li></ul>
-<p><a href="resultats.json">Résultats JSON</a> · <a href="../../#demos">Retour aux démos</a></p></main></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suivi mensuel des ventes</title>
+  <link rel="stylesheet" href="../dashboard.css">
+</head>
+<body>
+  <main>
+    <a href="../../#demos">← Retour aux démos</a>
+    <header>
+      <h1>Suivi mensuel des ventes</h1>
+      <p>Transactions de démonstration · janvier et février 2025</p>
+    </header>
+    <dl class="metrics" aria-label="Indicateurs clés">
+      <div><dt>Chiffre d’affaires total</dt><dd>78,10 €</dd></div>
+      <div><dt>Transactions</dt><dd>4</dd></div>
+      <div><dt>Mois analysés</dt><dd>2</dd></div>
+    </dl>
+    <figure class="panel">
+      <figcaption>Chiffre d’affaires par mois (€)</figcaption>
+      <div class="columns" style="--count:2" aria-hidden="true">
+        <div class="y-axis"><span>50 €</span><span>40 €</span><span>30 €</span><span>20 €</span><span>10 €</span><span>0 €</span></div>
+        <div class="plot">
+          <div class="gridlines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="column-bars"><div class="column" style="--size:75.8%"><strong>37,90 €</strong></div><div class="column" style="--size:80.4%"><strong>40,20 €</strong></div></div>
+        </div>
+        <div class="column-labels"><span>janv. 2025</span><span>févr. 2025</span></div>
+      </div>
+    </figure>
+    <details>
+      <summary>Voir les données du graphique</summary>
+      <table>
+        <thead><tr><th scope="col">Mois</th><th scope="col">Chiffre d’affaires</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">janv. 2025</th><td>37,90 €</td></tr>
+          <tr><th scope="row">févr. 2025</th><td>40,20 €</td></tr>
+        </tbody>
+      </table>
+      <a href="resultats.json">Ouvrir les résultats JSON</a>
+    </details>
+  </main>
+</body>
+</html>
