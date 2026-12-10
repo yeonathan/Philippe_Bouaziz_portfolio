@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philippe Bouaziz | Data &amp; AI Engineer</title>
+    <meta name="description" content="Portfolio of Philippe Bouaziz, Data and AI Engineer. Python, SQL and Spark pipelines, data quality, cloud and MLOps. Experience, documented projects and demos.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#2563eb',
+                        'secondary-gray': '#e5e7eb',
+                        'dark-gray': '#374151',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="portfolio.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="alternate" hreflang="fr" href="./">
+    <link rel="alternate" hreflang="en" href="index-en.html">
+</head>
+<body class="text-dark-gray leading-relaxed">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-name" href="#profile">Philippe Bouaziz</a>
+            <ul>
+                <li><a href="#clients">Experience</a></li>
+                <li><a href="#selection">Projects</a></li>
+                <li><a href="#demos">Demos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="language-switch" role="group" aria-label="Language">
+                <a href="./" lang="fr" hreflang="fr">Français</a>
+                <a href="index-en.html" lang="en" hreflang="en" aria-current="page">English</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main id="main-content" class="container mx-auto px-4 pt-6 pb-12 md:pt-10">
+
+        <section id="profile" class="hero" aria-labelledby="profile-title">
+            <div class="hero-copy">
+                <p class="hero-name">Philippe Bouaziz</p>
+                <h1 id="profile-title">Data &amp; AI Engineer</h1>
+                <p class="hero-specialty">Data Engineering, Cloud and MLOps</p>
+                <p class="hero-description">I build reliable Python, SQL and Spark pipelines, from ingestion to data quality checks. I hold a PhD in scientific engineering and have worked with data across banking, insurance, transport and clinical research.</p>
+                <div class="hero-actions">
+                    <a class="action-primary" href="#selection">View projects</a>
+                    <a class="action-secondary" href="#contact">Get in touch</a>
+                </div>
+            </div>
+            <aside class="hero-evidence" aria-label="Experience and project highlights">
+                <a href="#mission-bnp"><strong>−30 %</strong><span>Reduction in runtime for the critical batch jobs optimized at BNP Paribas Asset Management</span></a>
+                <a href="#mission-sncf"><strong>Over 100 hours</strong><span>AWS training program co-designed for SNCF Campus</span></a>
+                <a href="#preuves-ci"><strong>5 applications</strong><span>Documented tests in Python, Docker Compose and Kubernetes</span></a>
+            </aside>
+        </section>
+
+        <section id="selection" class="mb-12" aria-labelledby="selection-title">
+            <h2 id="selection-title" class="section-title">Selected projects</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <p class="feature-domain">Data Engineering</p>
+                    <h3>Sales data pipeline</h3>
+                    <p>Transactional ingestion in DuckDB, dbt transformations and five data quality tests. Rerunning a batch creates no duplicates.</p>
+                    <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#pipeline">View the pipeline and results</a>
+                </article>
+                <article class="feature-card">
+                    <p class="feature-domain">MLOps</p>
+                    <h3>Model promotion and rollback</h3>
+                    <p>Two models were evaluated on 200 synthetic customers. A local registry promotes the candidate based on a performance threshold and restores the previous version after a simulated incident.</p>
+                    <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#mlops">View the MLOps project</a>
+                </article>
+                <article class="feature-card">
+                    <p class="feature-domain">Deployment and CI</p>
+                    <h3>Five Python applications</h3>
+                    <p>Deployed with Docker Compose and Kubernetes. GitHub Actions reports detail the HTTP checks and test results.</p>
+                    <a href="#preuves-ci">View CI results</a>
+                </article>
+            </div>
+            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="#projets-sql-spark">Explore SQL and Spark projects</a> <span aria-hidden="true">·</span> <a class="text-primary-blue font-semibold underline underline-offset-4" href="#portfolio">Browse the full catalog</a></p>
+        </section>
+
+        
+        <section id="clients" class="mb-12" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="section-title">Professional experience</h2>
+            <div class="space-y-6">
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Data, cloud and AI mentoring and workshops</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2024 – present</p>
+                    <p>I mentor engineers and students in data, cloud and AI. I also design and run generative AI workshops on Oracle Cloud.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Capgemini Engineering</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">August 21 – December 22, 2023</p>
+                    <p>I built Python and Snowflake pipelines and worked with business teams to define and validate metrics for Power BI reporting.</p>
+                </article>
+                <article id="mission-bnp" class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">BNP Paribas Asset Management</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2023</p>
+                    <p>I reworked ETL pipelines in Python and Spark, cutting runtime by 30% for the affected critical batch jobs. I added checks, alerts and monitoring documentation.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Mutex</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">May 11 – June 15, 2022</p>
+                    <p>I consolidated contract and financial data and automated parts of its ingestion and transformation with AWS, Snowflake and PySpark.</p>
+                </article>
+                <article id="mission-sncf" class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">SNCF Réseau / SNCF Campus</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">March 2021 – January 2022</p>
+                    <p>I helped detect rail defects from physical signals using Python, Keras and TensorFlow and deploy a model to AWS SageMaker. I also helped design an AWS training program of over 100 hours for SNCF Campus.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Jedha Bootcamp</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">February – March 2021</p>
+                    <p>I developed training materials and taught deep learning sessions.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">IBM Lab · Voice analysis project</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2020</p>
+                    <p>I evaluated machine learning approaches for voice signals in a research project on voice disorders.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">MySize Fashiontech</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">September 2019 – February 2020</p>
+                    <p>I scoped an in-store recommendation tool based on body measurements, evaluated Azure ML and defined the data flows for the prototype.</p>
+                </article>
+                <article class="star-section">
+                    <h3 class="text-2xl font-semibold text-primary-blue mb-1">Hadassah Hospital · Postdoctoral research</h3>
+                    <p class="text-sm font-semibold text-gray-600 mb-3">2015–2018 (3.7 years)</p>
+                    <p>I analyzed cardiovascular research data with Python, R and SQL and presented the findings in reports and Tableau dashboards.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="demos" class="mb-12" aria-labelledby="demos-title">
+            <h2 id="demos-title" class="section-title">Demos</h2>
+            <div class="grid gap-6 md:grid-cols-3">
+                <article class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start">
+                    <h3 class="text-xl font-bold mb-2">Exploratory data analysis</h3>
+                    <p class="mb-4">Filter Iris or sales data and compare the results.</p>
+                    <a class="mt-auto inline-block rounded-lg bg-primary-blue px-4 py-2 font-semibold text-white hover:bg-blue-700" href="portfolio-python/dashboard/" aria-label="Open the exploratory data analysis demo">Open demo</a>
+                </article>
+                <article class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start">
+                    <h3 class="text-xl font-bold mb-2">Monthly sales tracking</h3>
+                    <p class="mb-4">View monthly revenue from sample transactions.</p>
+                    <a class="mt-auto inline-block rounded-lg bg-primary-blue px-4 py-2 font-semibold text-white hover:bg-blue-700" href="demos/ventes/" aria-label="Open the monthly sales tracking demo">Open demo</a>
+                </article>
+                <article class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start">
+                    <h3 class="text-xl font-bold mb-2">Stock replenishment</h3>
+                    <p class="mb-4">See how many units to order for each SKU in the sample inventory.</p>
+                    <a class="mt-auto inline-block rounded-lg bg-primary-blue px-4 py-2 font-semibold text-white hover:bg-blue-700" href="demos/stocks/" aria-label="Open the stock replenishment demo">Open demo</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="projets-sql-spark" class="mb-12" aria-labelledby="sql-spark-title">
+            <h2 id="sql-spark-title" class="section-title">Six SQL and Spark projects</h2>
+            <p>Each project covers input data, validation and JSON and CSV exports. The Spark projects also produce Parquet files.</p>
+            <section class="mt-6" aria-labelledby="sql-projects-title">
+                <h3 id="sql-projects-title" class="text-xl font-bold text-primary-blue mb-3">SQL · SQLite</h3>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h4>Bank reconciliation</h4>
+                        <p>Match ledger entries with bank transactions and identify discrepancies and unmatched entries.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#reconciliation">View the project and results</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Cohort retention</h4>
+                        <p>Measure one-month retention by signup cohort, counting each active customer once.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#cohortes">View the project and results</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>Accounts receivable aging</h4>
+                        <p>Apply payments through the reporting date and group outstanding balances by how far overdue they are.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#factures">View the project and results</a>
+                    </article>
+                </div>
+            </section>
+            <section class="mt-6" aria-labelledby="spark-projects-title">
+                <h3 id="spark-projects-title" class="text-xl font-bold text-primary-blue mb-3">Spark · PySpark</h3>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h4>Hourly IoT telemetry</h4>
+                        <p>Deduplicate events, discard out-of-range readings and aggregate observations by sensor and UTC hour.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#iot">View the project and results</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>API observability</h4>
+                        <p>Turn HTTP logs into request volume, p95 latency and server error rate metrics.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#api">View the project and results</a>
+                    </article>
+                    <article class="feature-card">
+                        <h4>On-time delivery</h4>
+                        <p>Reconstruct the first delivery event and track late or open shipments by carrier.</p>
+                        <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md#livraisons">View the project and results</a>
+                    </article>
+                </div>
+            </section>
+            <p class="mt-4"><a class="text-primary-blue font-semibold underline underline-offset-4" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/sql-spark/README.md">View commands and datasets</a></p>
+        </section>
+
+        <section id="portfolio" class="mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Portfolio and side projects</h2>
+            <article id="projets-python" class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-2xl font-bold text-primary-blue mb-2">19 Python projects</h3>
+                <p class="mb-3">19 projects with scripts across data analysis, EDA, machine learning, deep learning and reinforcement learning. The catalog includes further reading on Medium.</p>
+                <details class="mb-4">
+                    <summary class="font-semibold cursor-pointer mb-4">Browse by category</summary>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">Data analysis</h4>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-12">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/12/graphique.png" alt="Results chart · Sales analysis" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">12 · Sales analysis</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-15">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/15/graphique.png" alt="Results chart · CSV data quality" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">15 · CSV data quality</span>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">EDA · Exploratory data analysis</h4>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-16">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/16/graphique.png" alt="Results chart · EDA dashboard" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">16 · EDA dashboard</span>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">Machine learning</h4>
+                        <img class="w-full max-w-sm rounded-lg mb-4" src="portfolio-python/illustrations/titanic.webp" alt="Illustration of an ocean liner inspired by the Titanic" loading="lazy">
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-01">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/01/graphique.png" alt="Results chart · Titanic survival" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">01 · Titanic survival</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-02">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/02/graphique.png" alt="Results chart · House prices" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">02 · House prices</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-03">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/03/graphique.png" alt="Results chart · Iris classification" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">03 · Iris classification</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-05">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/05/graphique.png" alt="Results chart · Customer churn" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">05 · Customer churn</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-06">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/06/graphique.png" alt="Results chart · Fraud detection" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">06 · Fraud detection</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-07">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/07/graphique.png" alt="Results chart · Customer segmentation" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">07 · Customer segmentation</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-08">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/08/graphique.png" alt="Results chart · Sales forecasting" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">08 · Sales forecasting</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-09">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/09/graphique.png" alt="Results chart · Movie recommendations" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">09 · Movie recommendations</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-10">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/10/graphique.png" alt="Results chart · Sentiment analysis" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">10 · Sentiment analysis</span>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">Deep learning</h4>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-04">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/04/graphique.png" alt="Results chart · Handwritten digits" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">04 · Handwritten digits</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-11">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/11/graphique.png" alt="Results chart · Image denoising" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">11 · Image denoising</span>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">Reinforcement learning</h4>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-13">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/13/graphique.png" alt="Results chart · Multi-armed bandit" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">13 · Multi-armed bandit</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-14">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/14/graphique.png" alt="Results chart · FrozenLake navigation" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">14 · FrozenLake navigation</span>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="mb-6">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-3">Business automation and ML monitoring</h4>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-17">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/17/graphique.png" alt="Results chart · Invoice reconciliation" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">17 · Invoice reconciliation</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-18">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/18/graphique.png" alt="Results chart · Stock replenishment" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">18 · Stock replenishment</span>
+                            </a>
+                            <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/README.md#projet-19">
+                                <img class="w-full bg-gray-100" src="portfolio-python/fiches/19/graphique.png" alt="Results chart · Data drift monitoring" width="792" height="401" loading="lazy">
+                                <span class="block px-3 py-2 font-semibold text-primary-blue">19 · Data drift monitoring</span>
+                            </a>
+                        </div>
+                    </section>
+                </details>
+                <p class="flex flex-wrap gap-4">
+                    <a class="underline text-primary-blue" href="portfolio-python/dashboard/">Explore the EDA dashboard</a>
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python">View scripts and articles</a>
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/end-to-end">Browse 10 projects linked to my Medium articles</a>
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/notebooks/eda_ventes.ipynb">View the executed Jupyter notebook</a>
+                    <a class="underline text-primary-blue" href="portfolio-python/notebooks/ventes_exemple.csv" download>Download the sample CSV</a>
+                    <a class="underline text-primary-blue" href="portfolio-python/notebooks/graphiques_ventes.png">View the three charts</a>
+                </p>
+            </article>
+            <article id="devops" class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-2xl font-bold text-primary-blue mb-3">DevOps · 5 Python applications</h3>
+                <img class="w-full max-w-xl rounded-lg mb-4" src="portfolio-python/devops/resultats/devops.png" alt="Five DevOps applications and their HTTP checks in Docker Compose" loading="lazy">
+                <p class="mb-4"><a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops">Scripts, Docker, Kubernetes and CI automation</a></p>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops#qualite">
+                        <img class="w-full" src="portfolio-python/devops/resultats/qualite.png" alt="CSV validation project results" loading="lazy">
+                        <span class="block px-3 py-2 font-semibold text-primary-blue">CSV validation</span>
+                    </a>
+                    <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops#ventes">
+                        <img class="w-full" src="portfolio-python/devops/resultats/ventes.png" alt="Sales tracking project results" loading="lazy">
+                        <span class="block px-3 py-2 font-semibold text-primary-blue">Sales tracking</span>
+                    </a>
+                    <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops#stocks">
+                        <img class="w-full" src="portfolio-python/devops/resultats/stocks.png" alt="Replenishment project results" loading="lazy">
+                        <span class="block px-3 py-2 font-semibold text-primary-blue">Replenishment</span>
+                    </a>
+                    <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops#scoring">
+                        <img class="w-full" src="portfolio-python/devops/resultats/scoring.png" alt="Churn scoring project results" loading="lazy">
+                        <span class="block px-3 py-2 font-semibold text-primary-blue">Churn scoring</span>
+                    </a>
+                    <a class="block overflow-hidden rounded-lg border border-gray-200 hover:shadow-md" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/portfolio-python/devops#derive">
+                        <img class="w-full" src="portfolio-python/devops/resultats/derive.png" alt="Drift monitoring project results" loading="lazy">
+                        <span class="block px-3 py-2 font-semibold text-primary-blue">Drift monitoring</span>
+                    </a>
+                </div>
+            </article>
+            <article id="preuves-ci" class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-2xl font-bold text-primary-blue mb-3">GitHub Actions results</h3>
+                <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/workflows/portfolio-devops.yml" class="inline-block mb-3"><img src="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/workflows/portfolio-devops.yml/badge.svg?branch=main" alt="Portfolio DevOps workflow status on main" loading="lazy"></a>
+                <p class="mb-4">The December 9, 2026 run succeeded in <strong>2 min 12 sec</strong> on commit <code>41d468e</code>.</p>
+                <div class="grid gap-3 sm:grid-cols-2 mb-4">
+                    <a class="block rounded-lg border border-gray-200 p-3 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/devops/resultats/github-actions-48261188998/natif.json">
+                        <span class="block font-semibold text-primary-blue">Python</span>
+                        <span class="block">5 applications · 27 successful requests</span>
+                    </a>
+                    <a class="block rounded-lg border border-gray-200 p-3 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/devops/resultats/github-actions-48261188998/compose.json">
+                        <span class="block font-semibold text-primary-blue">Docker Compose</span>
+                        <span class="block">5 containers · 27 successful requests</span>
+                    </a>
+                    <a class="block rounded-lg border border-gray-200 p-3 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/devops/resultats/github-actions-48261188998/kube.json">
+                        <span class="block font-semibold text-primary-blue">Kubernetes</span>
+                        <span class="block">5 services · 27 successful requests</span>
+                    </a>
+                    <a class="block rounded-lg border border-gray-200 p-3 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/devops/resultats/github-actions-48261188998/derive.log">
+                        <span class="block font-semibold text-primary-blue">Drift audit</span>
+                        <span class="block">Job completed · alert triggered</span>
+                    </a>
+                </div>
+                <p class="flex flex-wrap gap-4">
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/runs/48261188998/job/148155224746">GitHub Actions steps and logs</a>
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/actions/runs/48261188998">Workflow run and official artifact</a>
+                    <a class="underline text-primary-blue" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/devops/PREUVES_CI.md">Full report</a>
+                </p>
+            </article>
+            <article id="parcours-avances" class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-2xl font-bold text-primary-blue mb-4">Advanced projects</h3>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="overflow-hidden rounded-lg border border-gray-200">
+                        <a class="block" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#pipeline"><img src="portfolio-python/parcours-avances/pipeline/resultats/graphique.png" alt="Data engineering project results chart" class="w-full" loading="lazy"></a>
+                        <div class="p-3">
+                            <h4 class="font-semibold text-primary-blue"><a class="underline" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#pipeline">Data engineering</a></h4>
+                            <p>Sales pipeline and rerun validation</p>
+                            <a class="underline text-primary-blue" href="https://medium.com/datadriveninvestor/spark-etl-guide-for-data-experts-1a71c50ca716">Medium article</a>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-lg border border-gray-200">
+                        <a class="block" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#mlops"><img src="portfolio-python/parcours-avances/mlops/resultats/graphique.png" alt="MLOps project results chart" class="w-full" loading="lazy"></a>
+                        <div class="p-3">
+                            <h4 class="font-semibold text-primary-blue"><a class="underline" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#mlops">MLOps</a></h4>
+                            <p>Candidate promotion and verified rollback</p>
+                            <a class="underline text-primary-blue" href="https://medium.datadriveninvestor.com/mlops-bridging-the-gap-between-machine-learning-and-operations-af0bb06569b">Medium article</a>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-lg border border-gray-200">
+                        <a class="block" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#ab"><img src="portfolio-python/parcours-avances/ab/resultats/graphique.png" alt="A/B testing project results chart" class="w-full" loading="lazy"></a>
+                        <div class="p-3">
+                            <h4 class="font-semibold text-primary-blue"><a class="underline" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#ab">A/B testing</a></h4>
+                            <p>Conversion impact and business decision</p>
+                            <a class="underline text-primary-blue" href="https://medium.com/data-science/better-faster-stronger-python-exploratory-data-analysis-eda-e2a733890a64">Medium article</a>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-lg border border-gray-200">
+                        <a class="block" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#assistant"><img src="portfolio-python/parcours-avances/assistant/resultats/graphique.png" alt="Generative AI project results chart" class="w-full" loading="lazy"></a>
+                        <div class="p-3">
+                            <h4 class="font-semibold text-primary-blue"><a class="underline" href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#assistant">Generative AI</a></h4>
+                            <p>Comparison of an extractive assistant and a local model</p>
+                            <a class="underline text-primary-blue" href="https://medium.datadriveninvestor.com/jumpstart-your-ai-journey-with-llms-2912f49b55b4">Medium article</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <div class="space-y-8">
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between mb-2 space-x-4">
+                        <h3 class="text-xl font-bold text-primary-blue">InsightCRM</h3>
+                        <div class="flex space-x-4">
+                            <a href="demos/insightcrm/" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fas fa-play-circle fa-2x mr-1"></i>
+                            </a>
+                            <a href="https://github.com/yeonathan/Portfolio_InsightCRM_2025" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fab fa-github fa-2x"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-4">
+                        A CSV-based sales analysis application for sales teams. It calculates revenue by product and generates interactive charts for quick reporting.
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        Built with HTML, CSS and JavaScript, with CSV processing and interactive charts.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between mb-2 space-x-4">
+                        <h3 class="text-xl font-bold text-primary-blue">Beauty_AI</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://yeonathan.github.io/portfolio_Beauty_AI_2025/" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fas fa-play-circle fa-2x mr-1"></i>
+                            </a>
+                            <a href="https://github.com/yeonathan/portfolio_Beauty_AI_2025" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fab fa-github fa-2x"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-4">
+                        A lightweight, serverless web application that analyzes skin tone from a photo to suggest a coordinated makeup palette. The project combines visual feature extraction, simple skin-type classification and localized cosmetic recommendations.
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        Built with HTML, CSS and JavaScript, with visual feature extraction.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between mb-2 space-x-4">
+                        <h3 class="text-xl font-bold text-primary-blue">Job_analyzer</h3>
+                        <div class="flex space-x-4">
+                            <a href="demos/job-analyzer/" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fas fa-play-circle fa-2x mr-1"></i>
+                            </a>
+                            <a href="https://github.com/yeonathan/portfolio_Job_analyzer_2025" target="_blank" class="text-blue-500 hover:text-blue-700 transition-colors duration-300 flex items-center">
+                                <i class="fab fa-github fa-2x mr-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-4">
+                        An application that extracts job titles, skills and statistics from job postings pasted from sites such as LinkedIn or Indeed.
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        Built with HTML, CSS and JavaScript, with DOM manipulation, regular expressions and basic NLP.
+                    </p>
+                </div>
+                <section id="publications-art" class="col-span-full" aria-labelledby="publications-art-title">
+                    <h3 id="publications-art-title" class="text-2xl font-bold text-primary-blue mb-4">Writing and digital art</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <article class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="text-xl font-bold text-primary-blue mb-2">Writing · Data science and AI</h4>
+                            <p class="mb-4">I write about data science and AI, with practical examples on Spark and language models. My Quora Space, <em>Data Science Must Needed Skills</em>, has more than 90,000 followers and over one million views.</p>
+                            <div class="flex flex-wrap gap-3 mb-5">
+                                <a class="font-semibold text-primary-blue hover:underline" href="https://medium.com/datasciencemustneededskills">Read on Medium</a>
+                                <a class="font-semibold text-primary-blue hover:underline" href="https://datasciencemustneededskills.quora.com/">Visit the Quora Space</a>
+                            </div>
+                            <p class="font-semibold mb-2">Two featured articles</p>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li><a class="text-primary-blue hover:underline" href="https://blog.devgenius.io/12-best-spark-coding-questions-you-should-know-for-your-next-data-job-interview-512d6cbd0d02">12 Spark questions for a data interview</a></li>
+                                <li><a class="text-primary-blue hover:underline" href="https://medium.datadriveninvestor.com/jumpstart-your-ai-journey-with-llms-2912f49b55b4">How to use LLMs in business</a></li>
+                            </ul>
+                        </article>
+                        <article class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="text-xl font-bold text-primary-blue mb-2">Digital art · PeleXα</h4>
+                            <p class="mb-4">I create digital exhibitions under the name PeleXα. <em>IlluminaSion</em> explores biblical stories through light and music. <em>Rewire 231</em> imagines a virtual fashion show.</p>
+                            <figure class="mb-4">
+                                <img class="w-full h-auto rounded-lg" src="https://artspaces.kunstmatrix.com/system/files/exhibitions/70795/01.png" width="1274" height="723" alt="Artwork from the IlluminaSion exhibition" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                                <figcaption class="mt-1 text-sm text-gray-600">IlluminaSion · PeleXα</figcaption>
+                            </figure>
+                            <div class="flex flex-wrap gap-3 mb-3">
+                                <a class="font-semibold text-primary-blue hover:underline" href="https://artspaces.kunstmatrix.com/en/exhibition/16065689/ilhlurminahsion">Visit IlluminaSion</a>
+                                <a class="font-semibold text-primary-blue hover:underline" href="https://artspaces.kunstmatrix.com/fr/exhibition/12377587/rewire-231-pelex">Explore Rewire 231</a>
+                            </div>
+                            <div class="flex flex-wrap gap-3 text-sm">
+                                <a class="text-primary-blue hover:underline" href="https://generativeai.pub/rewire-231-the-first-ai-runway-414b91b449eb">Read about the making of Rewire 231</a>
+                                <a class="text-primary-blue hover:underline" href="https://www.youtube.com/@yeonathanbouaziz5592/shorts">Watch short videos</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <section id="competences" class="mb-12" aria-labelledby="skills-title">
+            <h2 id="skills-title" class="section-title">Skills and certifications</h2>
+            <div class="feature-grid">
+                <article class="feature-card"><h3>Data Engineering</h3><p>Python, SQL, PySpark, Databricks and Snowflake. ETL pipelines, data quality checks and job monitoring.</p></article>
+                <article class="feature-card"><h3>Cloud and production engineering</h3><p>AWS, Azure, Oracle Cloud, Docker and CI/CD. AWS Certified Cloud Practitioner (2026) and OCI Foundations Associate (2025).</p></article>
+                <article class="feature-card"><h3>Applied AI and analytics</h3><p>Azure ML, SageMaker, Power BI and Tableau. Oracle Generative AI Professional certification (2025) and Databricks Fundamentals accreditation (2025).</p></article>
+            </div>
+            <p class="mt-4">Native French, fluent English and currently learning German.</p>
+            <p class="mt-1">PhD in scientific engineering. Currently pursuing Swiss vocational training in accounting (AFP).</p>
+        </section>
+
+        
+        <section id="recherche" class="mb-12" aria-labelledby="research-title">
+            <h2 id="research-title" class="text-3xl md:text-4xl font-bold text-center text-primary-blue mb-8">Scientific research</h2>
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-primary-blue mb-5">Research experience</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Postdoctoral research in cardiology</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2015–2018 (3.7 years) · Hadassah, Hebrew University of Jerusalem</p>
+                        <p>My research focused on myocardial repair after infarction, the potential of the left atrial appendage and the role of osteopontin in cardiac progenitor cell behavior.</p>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">PhD in scientific engineering</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">October 2009 – December 2014 · ENS, Paris</p>
+                        <ul class="list-disc space-y-1 pl-5">
+                            <li>Designed biomimetic microarrays for cardiac tissue engineering.</li>
+                            <li>Modeled and simulated geometries in preparation for 3D printing.</li>
+                            <li>Analyzed images and statistically compared design parameters in R.</li>
+                        </ul>
+                    </article>
+                    <article class="rounded-lg border border-gray-200 p-4">
+                        <h4 class="text-lg font-semibold text-primary-blue">Master’s research internship · iGEM Paris</h4>
+                        <p class="text-sm font-semibold text-gray-600 my-2">2008 · CRI, Paris Descartes University</p>
+                        <p>Contributed to the team project “The BacteriO’Clock,” on a bacterial biological clock, and presented it with the team at the iGEM Jamboree at MIT in Cambridge, Massachusetts.</p>
+                        <p class="mt-3"><a class="text-primary-blue underline underline-offset-2" href="https://www.lacl.fr/~michel/Documents/PosteriGEM_nov_2008.pdf">View the team poster</a></p>
+                    </article>
+                </div>
+                <h3 class="text-2xl font-semibold text-primary-blue mt-8 mb-4">Publications and presentations</h3>
+                <ul class="space-y-4">
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Article · Cardiovascular Research (2011)</h4>
+                        <p>Hamdi H. et al., including P. Bouaziz. “Epicardial adipose stem cell sheets results in greater post-infarction survival than intramyocardial injections.” 91(3), 483–491. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/cvr/cvr099">Read the article</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Presentation · Israel Heart Society (2018)</h4>
+                        <p>Bouaziz P. et al. “Osteopontin Mediates Adhesion, Migration and Proliferation of Cardiac Progenitor Cells through the Chemokine Receptor CXCR4.” Oral presentation listed in the program. <a class="text-primary-blue underline underline-offset-2" href="https://his-files.com/lifkoPDF/IHS%202018%20ENG%20book%20Scientific%20Program.pdf#page=54">View the program</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Abstract · American Heart Association Scientific Sessions (2017)</h4>
+                        <p>Bouaziz P., Emanuelov A., Salman S., Leinonen J., Lotan C. and Beeri R. Abstract on osteopontin. Circulation, vol. 136, suppl. 1, p. A20574 (November 14, 2017).</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Abstract · ESC Congress (2017)</h4>
+                        <p>Emanuelov A., Bouaziz P. et al. “The left atrial appendage: a biological band aid for cardiac tissue regeneration.” European Heart Journal, vol. 38, suppl. 1, P1573. <a class="text-primary-blue underline underline-offset-2" href="https://doi.org/10.1093/eurheartj/ehx502.P1573">Read the ESC abstract</a>.</p>
+                    </li>
+                    <li class="border-l-2 border-gray-200 pl-4">
+                        <h4 class="font-semibold">Abstract · Israel Heart Society (2016)</h4>
+                        <p>Emanuelov A. et al., including P. Y. Bouaziz. “Left Atrial Appendage—an Untapped Source for Cardiac Repair after Myocardial Infarction.” <a class="text-primary-blue underline underline-offset-2" href="https://program.eventact.com/Agenda/Lecture/117541?code=2218932">Read the conference abstract</a>.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        
+        <section id="mes-plugins" class="mb-12" aria-labelledby="plugins-title">
+            <h2 id="plugins-title" class="text-3xl font-bold text-primary-blue mb-4">Generative AI tools on ChatGPT</h2>
+            <article class="bg-white p-6 rounded-lg border border-blue-200 shadow-lg">
+                <h3 class="text-xl font-bold text-primary-blue mb-2">Bull Market Insight AI</h3>
+                <p class="font-semibold">Tested by more than 1,000 users</p>
+                <p class="text-sm mt-2">An assistant for exploring financial markets and learning investment terminology.<br><span class="text-gray-600">Try asking “What’s the difference between volatility and risk of loss?”</span></p>
+            </article>
+            <ul id="plugins-catalogue" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-dd384o061-data-codeskill-mentor" class="font-semibold text-primary-blue hover:underline">Data CodeSkill Mentor</a>
+                    <p class="text-sm mt-2">A mentor for understanding, debugging and improving data science code.<br><span class="text-gray-600">Try asking “Why does my SQL join multiply the rows?”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-zC96o8Tue-gcp-certify-buddy" class="font-semibold text-primary-blue hover:underline">GCP Certify Buddy</a>
+                    <p class="text-sm mt-2">A study companion for Google Cloud certifications.<br><span class="text-gray-600">Try asking “Help me review use cases for BigQuery and Cloud Storage.”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-TQGVCIwLF-azure-certify-buddy" class="font-semibold text-primary-blue hover:underline">Azure Certify Buddy</a>
+                    <p class="text-sm mt-2">An Azure exam prep assistant with refreshers and practice questions.<br><span class="text-gray-600">Try asking “Quiz me on Azure storage services.”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-lzm0RzPa9-amazoniens-exam-prep" class="font-semibold text-primary-blue hover:underline">Amazoniens Exam Prep</a>
+                    <p class="text-sm mt-2">A question-and-answer study guide for AWS.<br><span class="text-gray-600">Try asking “Ask me five questions about the AWS shared responsibility model.”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-nWckZta4Q-makeup-matcher" class="font-semibold text-primary-blue hover:underline">Makeup Matcher</a>
+                    <p class="text-sm mt-2">An assistant for building makeup palettes and finding ideas tailored to your tastes.<br><span class="text-gray-600">Try asking “Suggest a subtle palette in warm tones.”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-GgT6dyf4M-lunar-fit" class="font-semibold text-primary-blue hover:underline">Lunar Fit</a>
+                    <p class="text-sm mt-2">A fitness and meal-planning assistant inspired by the lunar calendar.<br><span class="text-gray-600">Try asking “Suggest three short workouts and some meal ideas for the week.”</span></p>
+                </li>
+                <li class="bg-white p-5 rounded-lg shadow">
+                    <a href="https://chatgpt.com/g/g-RH5rClN7i-wellness-mentor" class="font-semibold text-primary-blue hover:underline">Wellness MENtor</a>
+                    <p class="text-sm mt-2">A companion for planning workouts and building a fitness routine.<br><span class="text-gray-600">Try asking “How can I ease back into exercise after a break?”</span></p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="ecole-digitale" class="mb-12" aria-labelledby="ecole-digitale-title">
+            <h2 id="ecole-digitale-title" class="text-3xl md:text-4xl font-bold text-primary-blue mb-3">Digital workshops</h2>
+            <p class="max-w-3xl mb-5">Four hands-on workshops introduce AI through building a website, developing an SEO workflow, creating a virtual exhibition or producing a short video. They draw on my data and AI training work and my digital exhibitions, including <a class="text-primary-blue font-semibold hover:underline" href="https://artspaces.kunstmatrix.com/en/exhibition/16065689/ilhlurminahsion">IlluminaSion</a>.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="text-sm font-semibold text-primary-blue mb-2">Workshop 01</p>
+                    <h3 class="text-xl font-bold mb-2">Build a website with AI</h3>
+                    <p class="mb-3">Start with an idea, plan the site structure and use AI to write and integrate the content. Then check navigation and the mobile layout.</p>
+                    <p class="text-sm"><strong>Outcome</strong> A web page ready to publish.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="text-sm font-semibold text-primary-blue mb-2">Workshop 02</p>
+                    <h3 class="text-xl font-bold mb-2">Automate your SEO with AI</h3>
+                    <p class="mb-3">Find topics people search for, draft page titles and descriptions, and set up reusable tracking. Include a review step before publication.</p>
+                    <p class="text-sm"><strong>Outcome</strong> A tracking spreadsheet and reusable workflow for future pages.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="text-sm font-semibold text-primary-blue mb-2">Workshop 03</p>
+                    <h3 class="text-xl font-bold mb-2">From prompt to your first virtual gallery</h3>
+                    <p class="mb-3">Describe an idea in a few words, create a cohesive series of images, select the works, write labels and organize the visitor’s route.</p>
+                    <p class="text-sm"><strong>Outcome</strong> A first virtual exhibition to share.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-lg">
+                    <p class="text-sm font-semibold text-primary-blue mb-2">Workshop 04</p>
+                    <h3 class="text-xl font-bold mb-2">Make short videos with AI</h3>
+                    <p class="mb-3">Write a short script, plan your shots and assemble images, voice or music, and subtitles. Check usage rights before publishing.</p>
+                    <p class="text-sm"><strong>Outcome</strong> A short vertical video.</p>
+                </article>
+            </div>
+            <div class="mt-6">
+                <p class="mb-3">Do you represent a secondary school, college or university? Let’s discuss a workshop for your learners.</p>
+                <a href="mailto:philippe_bouaziz@hotmail.com?subject=Atelier%20%C3%89cole%20digitale" class="inline-block bg-primary-blue text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700">Get in touch about a workshop</a>
+            </div>
+        </section>
+
+        
+        <section id="contact" class="mb-12">
+            <div class="bg-primary-blue text-white p-8 rounded-xl shadow-2xl text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Professional inquiries</h2>
+                <p class="text-lg md:text-xl mb-6 max-w-2xl mx-auto">
+                    Let’s talk about your data engineering, cloud or model deployment projects.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                    <a href="mailto:philippe_bouaziz@hotmail.com" class="text-white hover:underline"><i class="fas fa-envelope mr-2"></i>philippe_bouaziz@hotmail.com</a>
+                    <a href="tel:+41766250220" class="text-white hover:underline"><i class="fas fa-phone mr-2"></i>+41(0)766250220</a>
+                    <a href="https://github.com/yeonathan" class="text-white hover:underline">GitHub</a>
+                    <a href="https://linkedin.com/in/philippe-bouaziz-data" target="_blank" rel="noopener noreferrer" class="text-white hover:underline"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <footer class="site-footer">
+        <p>Philippe Bouaziz</p>
+        <nav aria-label="Additional links">
+            <a href="#recherche">Research</a>
+            <a href="recommandations.html">Recommendations</a>
+            <a href="#mes-plugins">AI tools</a>
+            <a href="#ecole-digitale">Digital workshops</a>
+        </nav>
+    </footer>
+
+</body>
+</html>
