@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice field extraction | Philippe Bouaziz</title>
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="../../index-en.html#demos">Back to demos</a>
+      <a href="./" lang="fr">Français</a>
+    </nav>
+    <header>
+      <h1>Invoice field extraction</h1>
+      <p>Extract fields from a sample invoice, check the total, and export the results.</p>
+      <p>The demo reads already transcribed text and applies rules in your browser. Enter all amounts in the same currency. <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/projets-deep-learning/deep-learning-projects/invoice-extraction">View the PyTorch project</a></p>
+    </header>
+    <noscript><p>Enable JavaScript to analyze the invoice.</p></noscript>
+    <div class="cards">
+      <form id="invoice-form" class="panel" aria-labelledby="invoice-title">
+        <h2 id="invoice-title">Sample invoice</h2>
+        <label for="invoice">Invoice text</label>
+        <textarea id="invoice" spellcheck="false" maxlength="10000">Supplier: Atelier du Lac
+Invoice date: 2026-01-15
+Subtotal: 100.00 CHF
+Tax: 8.10 CHF
+Total due: 118.10 CHF</textarea>
+        <div class="actions">
+          <button type="submit">Analyze invoice</button>
+          <button type="button" id="reset" class="secondary">Reset example</button>
+        </div>
+      </form>
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Extracted fields</h2>
+        <table aria-labelledby="results-title">
+          <thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Check</th></tr></thead>
+          <tbody id="extracted-fields"></tbody>
+        </table>
+        <p id="validation" role="status"></p>
+        <button type="button" id="download" class="secondary" disabled>Download CSV</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

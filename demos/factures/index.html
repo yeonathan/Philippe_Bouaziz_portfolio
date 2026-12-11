@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extraction de factures | Philippe Bouaziz</title>
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="../../#demos">Retour aux démos</a>
+      <a href="index-en.html" lang="en">English</a>
+    </nav>
+    <header>
+      <h1>Extraction de factures</h1>
+      <p>Extrayez les champs d’une facture d’exemple, vérifiez le total et exportez les résultats.</p>
+      <p>La démo lit un texte déjà transcrit et applique des règles dans le navigateur. Tous les montants doivent être dans la même devise. <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/projets-deep-learning/deep-learning-projects/invoice-extraction">Voir le projet PyTorch</a></p>
+    </header>
+    <noscript><p>Activez JavaScript pour analyser la facture.</p></noscript>
+    <div class="cards">
+      <form id="invoice-form" class="panel" aria-labelledby="invoice-title">
+        <h2 id="invoice-title">Facture fictive</h2>
+        <label for="invoice">Texte de la facture</label>
+        <textarea id="invoice" spellcheck="false" maxlength="10000">Fournisseur : Atelier du Lac
+Date de facture : 2026-01-15
+Total HT : 100,00 CHF
+TVA : 8,10 CHF
+Total TTC : 118,10 CHF</textarea>
+        <div class="actions">
+          <button type="submit">Analyser la facture</button>
+          <button type="button" id="reset" class="secondary">Rétablir l’exemple</button>
+        </div>
+      </form>
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Champs extraits</h2>
+        <table aria-labelledby="results-title">
+          <thead><tr><th scope="col">Champ</th><th scope="col">Valeur</th><th scope="col">Contrôle</th></tr></thead>
+          <tbody id="extracted-fields"></tbody>
+        </table>
+        <p id="validation" role="status"></p>
+        <button type="button" id="download" class="secondary" disabled>Télécharger le CSV</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root {
+  color: #142945;
+  background: #f4f6fb;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 72rem; padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 3rem; margin: auto; }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: center; }
+nav { justify-content: space-between; }
+a { color: #174eae; text-underline-offset: .2em; }
+h1 { margin: 1.4rem 0 .4rem; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; }
+h2 { margin: 0 0 .75rem; font-size: 1.3rem; }
+header p { max-width: 68ch; margin: .55rem 0; }
+.cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.panel { min-width: 0; padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid #d6e0ef; border-radius: 1rem; background: white; }
+@media (min-width: 52rem) { .cards { grid-template-columns: 1fr 1.15fr; } }
+label { display: block; margin-bottom: .35rem; }
+textarea { width: 100%; min-height: 13.5rem; padding: .85rem; border: 1px solid #a8b8ce; border-radius: .55rem; font: 1rem/1.65 ui-monospace, monospace; color: inherit; resize: vertical; }
+.actions { margin-top: .75rem; gap: .65rem; }
+button { min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid #174eae; border-radius: .55rem; background: #174eae; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+button.secondary { background: white; color: #174eae; }
+button:disabled { border-color: #c4cfdf; background: #e4eaf2; color: #465873; cursor: default; }
+:focus-visible { outline: 3px solid #3477f4; outline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: .5rem .3rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d6e0ef; overflow-wrap: anywhere; }
+thead th { font-size: .9rem; }
+thead th:nth-child(2) { width: 42%; }
+.valid { color: #166534; }
+.review { color: #8a3b10; }
+#validation { min-height: 3rem; }
