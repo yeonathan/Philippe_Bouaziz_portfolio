@@ -341,6 +341,8 @@ jupyter lab notebooks/10_sentiments.ipynb
 
 #### 04 · Chiffres manuscrits
 
+[Essayer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/chiffres/)
+
 Réseau à trois couches cachées et matrice de confusion sur le jeu réel Digits.
 
 ![Résultats · Chiffres manuscrits](fiches/04/graphique.png)
@@ -354,6 +356,8 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r fiches/04/requirements.txt
 python projets/04_chiffres.py
+# Réentraîner et exporter le modèle utilisé par la démo GitHub Pages
+python projets/exporter_demo_chiffres.py
 jupyter lab notebooks/04_chiffres.ipynb
 ```
 

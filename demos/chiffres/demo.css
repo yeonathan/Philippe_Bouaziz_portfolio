@@ -1,0 +1,22 @@
+.demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+}
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+button, select { font: inherit; padding: .45rem .75rem; }
+button:focus-visible, select:focus-visible { outline: 3px solid #184dbd; outline-offset: 2px; }
+#pixels {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  width: min(100%, 23rem);
+  margin: 1rem 0;
+  padding: 2px;
+  background: #aebdd2;
+}
+#pixels button { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; cursor: pointer; }
+#pixels button:focus-visible { outline-offset: -3px; }
+#classify { background: #184dbd; color: white; border: 0; border-radius: .4rem; }
+#classify:disabled { opacity: .55; }
+#status { margin-top: .5rem; }

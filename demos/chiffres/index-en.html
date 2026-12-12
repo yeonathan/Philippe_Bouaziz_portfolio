@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handwritten digit recognition</title>
+  <link rel="stylesheet" href="../dashboard.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <a href="../../index-en.html#deep-learning">← Back to Deep Learning projects</a>
+    <header>
+      <h1>Handwritten digit recognition</h1>
+      <p>Try the network trained on Digits. Pick a sample or click the squares to create a digit.</p>
+    </header>
+    <section class="panel demo" aria-label="Handwritten digit recognition">
+      <div>
+        <div class="controls">
+          <label for="example">Sample</label>
+          <select id="example" disabled><option value="">Blank grid</option></select>
+          <button type="button" id="clear" disabled>Clear</button>
+        </div>
+        <div id="pixels" role="group" aria-label="8 by 8 pixel grid"></div>
+        <button type="button" id="classify" disabled>Recognize digit</button>
+      </div>
+      <div>
+        <h2>Prediction</h2>
+        <p id="status" role="status">Loading the model…</p>
+        <ol id="results"></ol>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to use the demo.</noscript>
+  </main>
+</body>
+</html>

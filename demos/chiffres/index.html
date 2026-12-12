@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconnaissance de chiffres manuscrits</title>
+  <link rel="stylesheet" href="../dashboard.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <a href="../../#deep-learning">← Retour aux projets Deep Learning</a>
+    <header>
+      <h1>Reconnaissance de chiffres manuscrits</h1>
+      <p>Essayez le réseau entraîné sur Digits. Choisissez un exemple ou cliquez sur les cases pour créer un chiffre.</p>
+    </header>
+    <section class="panel demo" aria-label="Reconnaissance de chiffres manuscrits">
+      <div>
+        <div class="controls">
+          <label for="example">Exemple</label>
+          <select id="example" disabled><option value="">Grille vide</option></select>
+          <button type="button" id="clear" disabled>Effacer</button>
+        </div>
+        <div id="pixels" role="group" aria-label="Grille de 8 par 8 pixels"></div>
+        <button type="button" id="classify" disabled>Reconnaître le chiffre</button>
+      </div>
+      <div>
+        <h2>Prédiction</h2>
+        <p id="status" role="status">Chargement du modèle…</p>
+        <ol id="results"></ol>
+      </div>
+    </section>
+    <noscript>Activez JavaScript pour utiliser la démo.</noscript>
+  </main>
+</body>
+</html>
