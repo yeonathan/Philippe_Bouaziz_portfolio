@@ -1,0 +1,9 @@
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+form.panel { margin-bottom: 1rem; }
+label { display: block; font-weight: 650; }
+input, button { font: inherit; padding: .45rem .75rem; margin: .3rem .3rem .3rem 0; }
+input { display: block; max-width: 100%; }
+button { border: 1px solid #184dbd; border-radius: .35rem; background: #184dbd; color: white; cursor: pointer; }
+button[type="reset"] { background: white; color: #184dbd; }
+.table-scroll, pre { overflow-x: auto; }
+th, td { padding: .5rem .65rem; }

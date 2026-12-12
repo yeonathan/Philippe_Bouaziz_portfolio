@@ -26,7 +26,7 @@ Rapprocher des écritures comptables et bancaires, puis isoler les écarts et le
 
 T02 présente un écart de −300 centimes. T03 et T04 sont présents dans une seule source. Les références sont uniques dans chaque source.
 
-[Données d’entrée](sql/reconciliation/entree.sql) · [Transformation](sql/reconciliation/analyse.sql) · [Résultat attendu](sql/reconciliation/attendu.json)
+[Essayer la démo SQLite](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/sql/?project=reconciliation) · [Données d’entrée](sql/reconciliation/entree.sql) · [Transformation](sql/reconciliation/analyse.sql) · [Résultat attendu](sql/reconciliation/attendu.json)
 
 <a name="cohortes"></a>
 
@@ -36,7 +36,7 @@ Mesurer la rétention à un mois par cohorte d’inscription, en comptant chaque
 
 Les cohortes de janvier et février ont chacune une rétention M+1 de 50 %. Deux événements pour le même client dans le mois ne comptent qu’une fois.
 
-[Données d’entrée](sql/cohortes/entree.sql) · [Transformation](sql/cohortes/analyse.sql) · [Résultat attendu](sql/cohortes/attendu.json)
+[Essayer la démo SQLite](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/sql/?project=cohortes) · [Données d’entrée](sql/cohortes/entree.sql) · [Transformation](sql/cohortes/analyse.sql) · [Résultat attendu](sql/cohortes/attendu.json)
 
 <a name="factures"></a>
 
@@ -46,7 +46,7 @@ Appliquer les paiements à date d’arrêté et répartir les soldes ouverts par
 
 L’arrêté du 31 mars 2025 conserve 330 € de créances ouvertes. Il écarte les créances intégralement réglées et ignore les paiements postérieurs.
 
-[Données d’entrée](sql/factures/entree.sql) · [Transformation](sql/factures/analyse.sql) · [Résultat attendu](sql/factures/attendu.json)
+[Essayer la démo SQLite](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/sql/?project=factures) · [Données d’entrée](sql/factures/entree.sql) · [Transformation](sql/factures/analyse.sql) · [Résultat attendu](sql/factures/attendu.json)
 
 <a name="iot"></a>
 
