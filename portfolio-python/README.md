@@ -367,6 +367,8 @@ Le CSV contient un sous-ensemble réel de Digits. La matrice de confusion prése
 
 #### 11 · Débruitage d’images
 
+[Essayer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/deep-learning/?project=denoise)
+
 Autoencodeur à trois couches cachées évalué sur des chiffres réels bruités artificiellement.
 
 ![Résultats · Débruitage d’images](fiches/11/graphique.png)

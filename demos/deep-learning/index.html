@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo Deep Learning | Philippe Bouaziz</title>
+  <link rel="stylesheet" href="../dashboard.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a id="back" href="../../#deep-learning">← Retour aux projets Deep Learning</a> <a id="language" hidden></a></nav>
+    <header>
+      <h1>Démo Deep Learning</h1>
+      <p id="description"></p>
+    </header>
+    <noscript><p>Activez JavaScript pour essayer la démo. Enable JavaScript to try the demo.</p></noscript>
+    <div class="demo-layout">
+      <form id="form" class="panel" hidden>
+        <div id="fields"></div>
+        <button type="submit" id="run"></button>
+      </form>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Résultat</h2>
+        <p id="status" role="status">Chargement du modèle…</p>
+        <div id="output"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
