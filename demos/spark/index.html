@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démos Spark | Philippe Bouaziz</title>
+  <link rel="stylesheet" href="../dashboard.css">
+  <link rel="stylesheet" href="../sql/demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a id="back" href="../../#projets-sql-spark">← Projets Spark</a> <a id="language" hidden></a></nav>
+    <header><h1>Démos Spark</h1><p id="description"></p></header>
+    <noscript><p>Activez JavaScript pour exécuter la démo. Enable JavaScript to run the demo.</p></noscript>
+    <form id="scenario" class="panel" hidden>
+      <label for="parameter" id="parameter-label"></label>
+      <input id="parameter" required>
+      <button id="run" type="submit"></button>
+      <button id="reset" type="reset"></button>
+    </form>
+    <section class="panel" aria-labelledby="results-title">
+      <h2 id="results-title">Résultats</h2>
+      <p id="status" role="status">Chargement des données…</p>
+      <div class="table-scroll"><table id="results" hidden></table></div>
+    </section>
+    <details id="source" hidden><summary id="source-label"></summary><pre><code id="query"></code></pre></details>
+  </main>
+</body>
+</html>

@@ -56,7 +56,7 @@ Dédupliquer les événements, écarter les mesures hors plage et agréger les o
 
 S1 conserve deux mesures valides après déduplication et contrôle de plage, pour 22 °C en moyenne. Une date mal formée est écartée. La séquence la plus haute est supposée unique par événement.
 
-[Données d’entrée](spark/iot/entree.jsonl) · [Transformation](spark/iot/analyse.sql) · [Résultat attendu](spark/iot/attendu.json) · [Schéma d’entrée](spark/iot/schema.txt)
+[Essayer la démo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/spark/?project=iot) · [Données d’entrée](spark/iot/entree.jsonl) · [Transformation](spark/iot/analyse.sql) · [Résultat attendu](spark/iot/attendu.json) · [Schéma d’entrée](spark/iot/schema.txt)
 
 <a name="api"></a>
 
@@ -66,7 +66,7 @@ Transformer des journaux HTTP en indicateurs de volume, de latence p95 et de tau
 
 La route /commandes présente un p95 de 600 ms et 33,33 % de réponses 5xx. Une durée négative est exclue. Les réponses 4xx restent dans le volume mais ne comptent pas comme 5xx.
 
-[Données d’entrée](spark/api/entree.jsonl) · [Transformation](spark/api/analyse.sql) · [Résultat attendu](spark/api/attendu.json) · [Schéma d’entrée](spark/api/schema.txt)
+[Essayer la démo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/spark/?project=api) · [Données d’entrée](spark/api/entree.jsonl) · [Transformation](spark/api/analyse.sql) · [Résultat attendu](spark/api/attendu.json) · [Schéma d’entrée](spark/api/schema.txt)
 
 <a name="livraisons"></a>
 
@@ -76,4 +76,4 @@ Reconstruire le premier événement de livraison et mesurer les retards ou expé
 
 A compte un colis à temps et un en retard. Le premier scan de livraison fait foi et les événements sans livraison alimentent le compteur des colis ouverts.
 
-[Données d’entrée](spark/livraisons/entree.jsonl) · [Transformation](spark/livraisons/analyse.sql) · [Résultat attendu](spark/livraisons/attendu.json) · [Schéma d’entrée](spark/livraisons/schema.txt)
+[Essayer la démo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/spark/?project=livraisons) · [Données d’entrée](spark/livraisons/entree.jsonl) · [Transformation](spark/livraisons/analyse.sql) · [Résultat attendu](spark/livraisons/attendu.json) · [Schéma d’entrée](spark/livraisons/schema.txt)
