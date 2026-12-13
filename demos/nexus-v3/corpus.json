@@ -1,0 +1,44 @@
+[
+  {
+    "id": "D1",
+    "name": "Plan de lancement / Launch plan",
+    "type": "Projet",
+    "text": "Projet Atlas — plan initial du 2 décembre 2026. Le lancement est fixé au 18 janvier 2027. Le budget approuvé est de 120 000 CHF. La validation de conformité est obligatoire avant la mise en production. La responsable du lancement est Camille Martin.",
+    "english": "Atlas project — initial plan dated 2 December 2026. Launch is scheduled for 18 January 2027. The approved budget is CHF 120,000. Compliance approval is mandatory before production. Launch lead: Camille Martin."
+  },
+  {
+    "id": "D2",
+    "name": "Registre des risques / Risk register",
+    "type": "Risques",
+    "text": "Projet Atlas — revue du 8 décembre 2026. Risque R1 : retard du fournisseur principal, gravité élevée, probabilité élevée. Mesure : qualifier un fournisseur de secours avant le 5 janvier 2027. Risque R2 : incident de sécurité, gravité élevée, probabilité moyenne. Mesure : effectuer un audit de sécurité avant le 12 janvier. Risque R3 : dépassement du budget, gravité moyenne, probabilité moyenne. Mesure : revue hebdomadaire des dépenses.",
+    "english": "Atlas project — review dated 8 December 2026. Risk R1: primary supplier delay, high severity, high likelihood. Mitigation: qualify a backup supplier before 5 January 2027. Risk R2: security incident, high severity, medium likelihood. Mitigation: security audit before 12 January. Risk R3: budget overrun, medium severity and likelihood. Mitigation: weekly expense review."
+  },
+  {
+    "id": "D3",
+    "name": "Rapport financier / Financial report",
+    "type": "Finance",
+    "text": "Projet Atlas — rapport financier du 10 décembre 2026. Le budget approuvé est de 120 000 CHF. Les dépenses engagées sont de 96 000 CHF. Les dépenses supplémentaires prévues sont de 30 000 CHF. Le coût total prévisionnel est donc de 126 000 CHF. La réserve disponible sur le budget approuvé est de 24 000 CHF.",
+    "english": "Atlas project — financial report dated 10 December 2026. Approved budget: CHF 120,000. Committed expenditure: CHF 96,000. Additional forecast expenditure: CHF 30,000. Forecast total cost: CHF 126,000. Remaining approved budget: CHF 24,000."
+  },
+  {
+    "id": "D4",
+    "name": "Compte rendu fournisseur / Supplier update",
+    "type": "Opérations",
+    "text": "Projet Atlas — compte rendu du 11 décembre 2026. Le fournisseur principal annonce un retard de 14 jours. La nouvelle date de livraison est le 25 janvier 2027. Le chef de projet propose un lancement reporté au 1er février 2027, sous réserve de validation par le comité. Cette proposition ne remplace pas encore le calendrier approuvé.",
+    "english": "Atlas project — supplier update dated 11 December 2026. The primary supplier reports a 14-day delay. The new delivery date is 25 January 2027. The project manager proposes postponing launch to 1 February 2027, subject to committee approval. This proposal does not yet replace the approved schedule."
+  },
+  {
+    "id": "D5",
+    "name": "Politique sécurité / Security policy",
+    "type": "Conformité",
+    "text": "Projet Atlas — politique de sécurité du 9 décembre 2026. Aucun lancement sans audit de sécurité et validation écrite de la conformité. Les incidents critiques doivent être résolus avant la production. Le responsable sécurité doit remettre le rapport d'audit avant le 12 janvier 2027. Les données clients ne doivent pas être transférées à un prestataire sans autorisation.",
+    "english": "Atlas project — security policy dated 9 December 2026. No launch without a security audit and written compliance approval. Critical incidents must be resolved before production. The security lead must submit the audit report by 12 January 2027. Customer data must not be transferred to a provider without authorization."
+  },
+  {
+    "id": "D6",
+    "name": "Indicateurs support / Support metrics",
+    "type": "Support",
+    "text": "Projet Atlas — tableau de bord support du 12 décembre 2026. Le délai moyen de réponse est de 4 heures, contre un objectif de 2 heures. La satisfaction client est de 89 %, contre un objectif de 95 %. Le responsable support recommande un renfort de deux personnes pendant la semaine de lancement.",
+    "english": "Atlas project — support dashboard dated 12 December 2026. Average response time: 4 hours, versus a target of 2 hours. Customer satisfaction: 89%, versus a target of 95%. The support lead recommends two additional staff during launch week."
+  }
+]
