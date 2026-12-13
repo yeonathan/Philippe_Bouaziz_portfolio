@@ -1,6 +1,44 @@
 # NEXUS V3 — Enterprise AI Copilot
 
-Application de démonstration d'intelligence documentaire, avec six textes fictifs bilingues consultables. Cas Atlas : budget, risques, fournisseur, sécurité, lancement et support.
+![NEXUS V3 — visuel de présentation](cover.svg)
+
+**[Lancer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3) · [Projets IA avancée 2026](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)**
+
+## Présentation
+
+NEXUS V3 est une plateforme de démonstration d'intelligence documentaire et d'aide à la décision en entreprise. Elle permet de transformer des textes en une base de connaissances consultable, de retrouver des informations avec leurs sources, de comparer des documents et de produire un rapport de risques. Le cas Atlas est entièrement fictif.
+
+## Six exemples de textes intégrés
+
+| Document | Contenu |
+|---|---|
+| D1 — Plan de lancement | Budget, calendrier et responsabilités |
+| D2 — Registre des risques | Risques fournisseurs, sécurité et dépassements budgétaires |
+| D3 — Rapport financier | Dépenses engagées et prévisions financières |
+| D4 — Compte rendu fournisseur | Retard de livraison et report proposé du lancement |
+| D5 — Politique de sécurité | Audit, conformité et protection des données |
+| D6 — Indicateurs support client | Satisfaction, délais de réponse et objectifs |
+
+## Exemples de résultats
+
+| Indicateur | Résultat |
+|---|---|
+| Dépassement budgétaire | +6 000 CHF : 126 000 CHF contre 120 000 CHF approuvés |
+| Report proposé | 14 jours, validation du comité en attente |
+| Satisfaction client | 89 % contre un objectif de 95 % |
+| Délai de réponse | 4 h contre un objectif de 2 h |
+
+## Fonctionnalités
+
+- Six textes fictifs bilingues, questions prédéfinies et citations cliquables.
+- Comparaison documentaire, tableau des risques et rapport Markdown.
+- Import de textes, mémoire locale et animation 3D CSS.
+- Backend Python FastAPI, historique SQLite et LLM génératif optionnels.
+- Recherche sémantique par embeddings et conversion PDF, Word et Excel via Python, en option.
+
+## Compétences démontrées
+
+AI Engineering, NLP, recherche documentaire, architecture RAG optionnelle, développement backend Python, visualisation de données et UI/UX.
 
 ## Démo publique
 - Questions proposées et recherche extractive sur les textes avec citations cliquables.

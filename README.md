@@ -4,6 +4,16 @@
 
 Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, un expert en transformation digitale, Data Scientist et Ingénieur IA. Ce site web présente son profil professionnel, ses expériences, ses projets clients, et son portfolio de projets personnels et créatifs.
 
+## Projets IA avancée 2026
+
+### NEXUS V3 — Enterprise AI Copilot
+
+<img src="demos/nexus-v3/cover.svg" alt="NEXUS V3 — visuel de présentation" width="520">
+
+Analyse documentaire, citations, comparaison de textes et rapport de risques sur six documents d'entreprise fictifs.
+
+[**Ouvrir la démo interactive**](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3) · [Code et README](demos/nexus-v3/) · [Section portfolio](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)
+
 ## Démonstrations interactives
 
 - [Analyse exploratoire](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/dashboard/)
