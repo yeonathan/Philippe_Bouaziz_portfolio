@@ -7,3 +7,5 @@ Le calcul estime la position du soleil pour l’heure civile de Paris. Des rayon
 Une hauteur OSM explicite est utilisée quand elle est disponible. Sinon, la hauteur est estimée d’après le nombre d’étages ou le type de bâtiment. Le jeu de données couvre un seul quartier. Le modèle ignore les arbres, la météo et les fermetures temporaires.
 
 Pour régénérer les données depuis la racine du dépôt, téléchargez la [zone OSM utilisée](https://api.openstreetmap.org/api/0.6/map?bbox=2.3587,48.8685,2.3695,48.8755), puis lancez `python demos/soleil/export_osm.py /chemin/vers/extrait.osm`. Le script accepte l’XML OSM et le JSON Overpass avec géométries.
+
+Le mode [Paris au frais](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/soleil/?mode=frais) réutilise la carte et minimise la distance plus trois fois la distance au soleil. Le tableau indique la proportion du trajet à l’ombre des bâtiments.

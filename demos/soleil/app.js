@@ -1,7 +1,10 @@
 import { measure, nearest, prepare, route, solar } from "./engine.js";
 import { draw } from "./map.js";
 
-const english = new URLSearchParams(location.search).get("lang") === "en";
+const params = new URLSearchParams(location.search);
+const english = params.get("lang") === "en";
+const shade = params.get("mode") === "frais";
+const settings = new URLSearchParams(params);
 const t = (fr, en) => english ? en : fr;
 const $ = (id) => document.getElementById(id);
 const label = (id, fr, en) => { $(id).textContent = t(fr, en); };
@@ -26,16 +29,34 @@ const labels = [
     "Clear-sky estimates at the selected time. Missing heights are estimated. Trees and temporary closures are outside the model."],
 ];
 for (const words of labels) label(...words);
+if (shade) {
+  document.documentElement.classList.add("shade-mode");
+  label("intro", "Repérez les rues à l’ombre des bâtiments et comparez deux balades autour du canal Saint-Martin.",
+    "Find streets shaded by buildings and compare two walks around Canal Saint-Martin.");
+  label("sun-legend", "Priorité à l’ombre", "Prefer shade");
+  label("sun-column", "À l’ombre", "In shade");
+  label("method", "L’ombre des bâtiments est estimée à l’heure choisie. Le modèle ne mesure pas la température et ne tient pas compte des arbres.",
+    "Building shade is estimated at the selected time. The model does not measure temperature or account for trees.");
+}
 document.documentElement.lang = t("fr", "en");
 $("back").href = t("../../#demos", "../../index-en.html#demos");
 label("back", "← Démos", "← Demos");
 label("language", "English", "Français");
-$("language").href = t("?lang=en", "?lang=fr");
+settings.set("lang", t("en", "fr"));
+$("language").href = "?" + settings.toString();
+const alternate = document.createElement("a");
+const alternateParams = new URLSearchParams(params);
+if (shade) alternateParams.delete("mode");
+else alternateParams.set("mode", "frais");
+alternate.href = "?" + alternateParams.toString();
+alternate.textContent = shade ? t("Paris au soleil", "Sunny walks in Paris") : t("Paris au frais", "Shaded walks in Paris");
+$("language").before(alternate);
 $("language").lang = t("en", "fr");
 $("map").setAttribute("aria-label", t("Carte de Canal Saint-Martin avec ombres des bâtiments et deux itinéraires",
   "Canal Saint-Martin map with building shadows and two routes"));
-document.querySelector("h1").textContent = t("Paris au soleil", "Sunny walks in Paris");
-document.title = t("Paris au soleil", "Sunny walks in Paris") + " | Philippe Bouaziz";
+const title = shade ? t("Paris au frais", "Shaded walks in Paris") : t("Paris au soleil", "Sunny walks in Paris");
+document.querySelector("h1").textContent = title;
+document.title = title + " | Philippe Bouaziz";
 
 const spots = [
   [t("Quai de Valmy · nord", "Quai de Valmy · north"), 48.8749, 2.3628],
@@ -65,8 +86,13 @@ function results(short, sunny) {
   $("results").hidden = false;
   const gain = Math.round(sunny.sunny - short.sunny);
   const extra = Math.round(sunny.length - short.length);
+  const gainText = format.format(gain);
+  const extraText = format.format(extra);
   $("comparison").textContent = gain || extra
-    ? t(`Sur le trajet soleil, environ ${format.format(gain)} m de plus au soleil pour ${format.format(extra)} m de marche en plus.`,
+    ? shade
+      ? t(`Environ ${gainText} m de plus à l’ombre pour ${extraText} m de marche en plus.`,
+          `About ${gainText} m more in shade for ${extraText} m more walking.`)
+      : t(`Sur le trajet soleil, environ ${format.format(gain)} m de plus au soleil pour ${format.format(extra)} m de marche en plus.`,
         `The sunlight route adds about ${format.format(gain)} m in the sun and ${format.format(extra)} m of walking.`)
     : t("Les deux options donnent la même distance et la même exposition.", "Both options give the same distance and sun exposure.");
 }
@@ -80,8 +106,8 @@ async function start() {
       const id = nearest(data, lat, lon);
       for (const select of [$("origin"), $("destination")]) select.add(new Option(name, id));
     }
-    $("origin").selectedIndex = 1;
-    $("destination").selectedIndex = 2;
+    $("origin").selectedIndex = shade ? 0 : 1;
+    $("destination").selectedIndex = shade ? 3 : 2;
     $("date").value = "2026-06-21";
     $("date").min = "2020-01-01";
     $("date").max = "2050-12-31";
@@ -105,13 +131,14 @@ async function start() {
       }
       const key = date + "/" + minutes;
       if (cachedKey !== key) {
-        fractions = measure(data, sun);
+        const sunlight = measure(data, sun);
+        fractions = shade ? sunlight.map((fraction) => 1 - fraction) : sunlight;
         cachedKey = key;
       }
       const short = route(data, from, to, fractions, 0);
-      const sunny = route(data, from, to, fractions, 3);
-      draw($("map"), data, sun, short, sunny);
-      if (!short || !sunny) {
+      const preferred = route(data, from, to, fractions, 3);
+      draw($("map"), data, sun, short, preferred, shade ? "#127a80" : "#e49a13");
+      if (!short || !preferred) {
         $("results").hidden = true;
         label("status", "Aucun trajet dans le secteur entre ces points.", "No route in this area connects these points.");
         return;
@@ -119,7 +146,7 @@ async function start() {
       $("status").textContent = sun.elevation <= 0
         ? t("Le soleil est sous l’horizon.", "The sun is below the horizon.")
         : "";
-      results(short, sunny);
+      results(short, preferred);
     }
 
     $("controls").addEventListener("submit", (event) => {

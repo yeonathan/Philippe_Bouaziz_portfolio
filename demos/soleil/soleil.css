@@ -30,3 +30,5 @@ td { font-variant-numeric: tabular-nums; }
 #comparison, footer { font-size: .9rem; }
 footer { margin-top: 1rem; color: #43554e; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.shade-mode #sun-legend::before { background: #127a80; }

@@ -1,4 +1,4 @@
-export function draw(canvas, data, sun, short, sunny) {
+export function draw(canvas, data, sun, short, preferred, color) {
   const ctx = canvas.getContext("2d");
   const scale = canvas.width / 860;
   ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
@@ -76,8 +76,8 @@ export function draw(canvas, data, sun, short, sunny) {
     ctx.setLineDash([]);
   }
 
-  if (sunny && short) {
-    highlight(sunny, "#e49a13", 8);
+  if (preferred && short) {
+    highlight(preferred, color, 8);
     path(short.nodes.map((index) => data.nodes[index]));
     ctx.setLineDash([8, 9]);
     ctx.lineWidth = 4;
