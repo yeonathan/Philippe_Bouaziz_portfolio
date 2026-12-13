@@ -1,4 +1,4 @@
-"""NEXUS V2: retrieval, source grounding and opt-in generation."""
+"""NEHUS SILVER V3: retrieval, source grounding and opt-in generation."""
 import json
 import os
 import re

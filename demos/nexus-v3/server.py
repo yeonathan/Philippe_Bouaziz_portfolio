@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from engine import answer, remember
 
-app = FastAPI(title="NEXUS V3")
+app = FastAPI(title="NEHUS SILVER V3")
 class Document(BaseModel):
     id: str = Field(min_length=1, max_length=60, pattern=r"^[A-Za-z0-9_-]+$")
     name: str = Field(min_length=1, max_length=200)

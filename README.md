@@ -6,13 +6,13 @@ Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, u
 
 ## Projets IA avancée 2026
 
-### NEXUS V3 — Enterprise AI Copilot
+### NEHUS SILVER V3 — Enterprise AI Copilot
 
-<img src="demos/nexus-v3/cover.svg" alt="NEXUS V3 — visuel de présentation" width="520">
+[![NEHUS SILVER V3 — visuel de présentation](demos/nexus-v3/cover.svg)](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3.1)
 
 Analyse documentaire, citations, comparaison de textes et rapport de risques sur six documents d'entreprise fictifs.
 
-[**Ouvrir la démo interactive**](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3) · [Code et README](demos/nexus-v3/) · [Section portfolio](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)
+[**Ouvrir la démo interactive**](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3.1) · [Code et README](demos/nexus-v3/) · [Section portfolio](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)
 
 ## Démonstrations interactives
 

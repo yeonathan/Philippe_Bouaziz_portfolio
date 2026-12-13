@@ -1,12 +1,16 @@
-# NEXUS V3 — Enterprise AI Copilot
+# NEHUS SILVER V3 — Enterprise AI Copilot
 
-![NEXUS V3 — visuel de présentation](cover.svg)
+![NEHUS SILVER V3 — visuel de présentation](cover.svg)
 
-**[Lancer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3) · [Projets IA avancée 2026](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)**
+**[Lancer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3.1) · [Projets IA avancée 2026](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)**
+
+*Reveal the unseen. — Révéler l’invisible.*
 
 ## Présentation
 
-NEXUS V3 est une plateforme de démonstration d'intelligence documentaire et d'aide à la décision en entreprise. Elle permet de transformer des textes en une base de connaissances consultable, de retrouver des informations avec leurs sources, de comparer des documents et de produire un rapport de risques. Le cas Atlas est entièrement fictif.
+NEHUS SILVER V3 est une plateforme de démonstration d'intelligence documentaire et d'aide à la décision en entreprise. Elle permet de transformer des textes en une base de connaissances consultable, de retrouver des informations avec leurs sources, de comparer des documents et de produire un rapport de risques. Le cas Atlas est entièrement fictif.
+
+Le nom NEHUS SILVER s'inspire du serpent d'airain de Moïse (Nombres 21:8–9), avec une réinterprétation argentée. Le projet conserve les mêmes fonctions de démonstration que NEXUS V3 ; le changement concerne l'identité visuelle et le nom. Les anciens chemins et variables de configuration sont conservés pour assurer la compatibilité.
 
 ## Six exemples de textes intégrés
 
