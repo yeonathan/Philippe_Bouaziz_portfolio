@@ -8,7 +8,7 @@ const seed=[
 ];
 const stop=new Set("les des une un le la de du en et pour par sur est sont dans quel quels quelle quelles que qui au aux how what which the is are for of to and in a an with do does tell me".split(" "));
 function tokens(s){return (s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[a-z0-9]+/g)||[]).filter(x=>x.length>1&&!stop.has(x));}
-function passages(docs){return docs.flatMap(d=>d.text.split(/\n\s*\n/).flatMap(p=>{let w=p.trim().split(/\s+/);return Array.from({length:Math.ceil(w.length/90)},(_,i)=>w.slice(i*90,(i+1)*90).join(" "));}).filter(Boolean).map((text,i)=>({id:d.id+":"+(i+1),name:d.name,text}))); }
+function passages(docs){let out=[];for(const d of docs){let n=0;for(const p of d.text.split(/\n\s*\n/)){let w=p.trim().split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=90)out.push({id:d.id+":"+(++n),name:d.name,text:w.slice(i,i+90).join(" ")});}}return out;}
 function search(docs,query){let q=[...new Set(tokens(query))];return passages(docs).map(p=>{let t=tokens(p.text+" "+p.name);let set=new Set(t);let score=q.reduce((a,k)=>a+(set.has(k)?1:0),0);return {...p,score};}).filter(p=>p.score>0).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,3);}
 function answer(docs,question,en=false){let sources=search(docs,question);return {sources,answer:sources.length?(en?"Relevant passages from your documents:":"Passages pertinents de vos documents :"):(en?"No matching source. Try a more specific question.":"Aucune source correspondante. Essayez une question plus précise."),steps:["Retriever","Analyst","Verifier"]};}
 root.NexusCore={seed,tokens,passages,search,answer};

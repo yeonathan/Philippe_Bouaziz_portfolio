@@ -32,3 +32,6 @@ node test_core.cjs
 
 ## Démo portfolio (40 s)
 Ouvrir le tableau de bord, sélectionner une question sur le budget, montrer les sources, importer un TXT fictif, interroger le nouveau document, montrer l'animation réseau et exporter le rapport JSON. Mentionner explicitement le mode extractif public et le LLM optionnel local.
+
+## Correctif 2.1
+La page index.html embarque le CSS et le JavaScript afin de fonctionner en un seul fichier sans dépendance réseau. Les fichiers source restent disponibles. Le lien explicite vers index.html inclut une version pour éviter les anciennes copies en cache.
