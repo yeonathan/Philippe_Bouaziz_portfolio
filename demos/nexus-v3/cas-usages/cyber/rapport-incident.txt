@@ -1,0 +1,4 @@
+Dossier ORION — rapport fictif d'incident du 12 décembre 2026.
+L'incident ORION concerne un compte de service compromis.
+La mesure ORION immédiate est la désactivation du compte et la rotation des identifiants.
+Aucune conclusion sur une éventuelle fuite de données n'est établie.

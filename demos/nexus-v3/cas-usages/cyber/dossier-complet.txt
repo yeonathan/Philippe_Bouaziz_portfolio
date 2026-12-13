@@ -1,0 +1,17 @@
+=== procedure-incident.txt ===
+Dossier ORION — procédure de sécurité fictive.
+Un incident ORION critique doit être signalé à l'équipe sécurité dans un délai de 1 heure.
+La qualification ORION initiale doit être terminée dans les 4 heures.
+Les preuves techniques sont conservées dans un espace sécurisé.
+
+=== rapport-incident.txt ===
+Dossier ORION — rapport fictif d'incident du 12 décembre 2026.
+L'incident ORION concerne un compte de service compromis.
+La mesure ORION immédiate est la désactivation du compte et la rotation des identifiants.
+Aucune conclusion sur une éventuelle fuite de données n'est établie.
+
+=== plan-remediation.md ===
+# ORION — plan de remédiation fictif
+La revue ORION des accès privilégiés doit être terminée avant le 20 décembre 2026.
+Le responsable sécurité vérifie les journaux et documente les conclusions.
+Le rétablissement des accès nécessite une validation écrite.

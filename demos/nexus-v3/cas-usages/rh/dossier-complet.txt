@@ -1,0 +1,17 @@
+=== fiche-poste.txt ===
+Dossier VEGA — fiche de poste fictive.
+Le poste VEGA est ingénieur Data, avec Python, SQL et Spark requis.
+L'expérience VEGA minimale demandée est de 3 ans.
+Le télétravail VEGA autorisé est de 2 jours par semaine.
+
+=== procedure-integration.md ===
+# VEGA — intégration fictive
+La formation VEGA de sécurité est obligatoire dans les 10 premiers jours ouvrés.
+Le manager valide les accès informatiques avant l'arrivée.
+Le bilan d'intégration VEGA intervient après 30 jours.
+
+=== politique-rh.txt ===
+Dossier VEGA — politique RH fictive.
+La période d'essai VEGA prévue est de 3 mois selon le contrat exemple.
+Le remboursement VEGA de formation est plafonné à 1 500 CHF par an.
+Ce document est un exemple pédagogique, pas une règle juridique.

@@ -1,0 +1,4 @@
+Dossier VEGA — fiche de poste fictive.
+Le poste VEGA est ingénieur Data, avec Python, SQL et Spark requis.
+L'expérience VEGA minimale demandée est de 3 ans.
+Le télétravail VEGA autorisé est de 2 jours par semaine.

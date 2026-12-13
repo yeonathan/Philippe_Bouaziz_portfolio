@@ -1,0 +1,4 @@
+Dossier ORION — procédure de sécurité fictive.
+Un incident ORION critique doit être signalé à l'équipe sécurité dans un délai de 1 heure.
+La qualification ORION initiale doit être terminée dans les 4 heures.
+Les preuves techniques sont conservées dans un espace sécurisé.

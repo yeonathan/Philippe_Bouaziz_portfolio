@@ -1,0 +1,20 @@
+=== budget-approuve.txt ===
+Projet HORIZON — budget approuvé
+Cas fictif, 2 novembre 2026.
+Le budget HORIZON approuvé est de 250 000 CHF.
+Le plafond de dépense sans nouvelle validation est de 250 000 CHF.
+Tout dépassement doit être soumis au comité financier.
+
+=== previsions.txt ===
+Projet HORIZON — prévision financière
+Cas fictif, 10 décembre 2026.
+Le coût HORIZON prévisionnel total est de 268 000 CHF.
+Le dépassement HORIZON prévisionnel est de 18 000 CHF, soit 7,2 % du budget approuvé.
+La direction financière demande un plan de réduction de 18 000 CHF.
+
+=== depenses.csv ===
+projet;categorie;budget_chf;engage_chf;prevision_chf
+HORIZON;Logiciels;90000;85000;96000
+HORIZON;Prestataires;110000;98000;122000
+HORIZON;Formation;50000;40000;50000
+HORIZON;TOTAL;250000;223000;268000

@@ -1,0 +1,18 @@
+=== objectifs-support.txt ===
+Dossier NOVA — objectifs fictifs du support.
+Le délai NOVA cible de première réponse est de 2 heures.
+La satisfaction NOVA cible est de 95 %.
+Le taux NOVA cible de résolution au premier contact est de 80 %.
+
+=== rapport-qualite.txt ===
+Dossier NOVA — rapport fictif de novembre 2026.
+Le délai NOVA observé de première réponse est de 5 heures.
+La satisfaction NOVA observée est de 87 %.
+Le taux NOVA observé de résolution au premier contact est de 68 %.
+L'écart NOVA de satisfaction est de 8 points sous la cible.
+
+=== indicateurs.csv ===
+dossier;indicateur;objectif;observe;unite
+NOVA;delai_premiere_reponse;2;5;heures
+NOVA;satisfaction;95;87;pourcent
+NOVA;resolution_premier_contact;80;68;pourcent

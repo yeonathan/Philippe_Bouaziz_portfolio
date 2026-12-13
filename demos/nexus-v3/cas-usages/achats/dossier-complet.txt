@@ -1,0 +1,17 @@
+=== contrat-fournisseur.txt ===
+Dossier MERCURE — contrat fictif signé le 1er novembre 2026.
+La livraison MERCURE contractuelle est prévue le 15 janvier 2027.
+Le fournisseur doit prévenir les achats en cas de retard.
+Un fournisseur de secours doit être qualifié si le retard dépasse 7 jours.
+
+=== alerte-retard.txt ===
+Dossier MERCURE — alerte fictive du 12 décembre 2026.
+La livraison MERCURE révisée est annoncée le 29 janvier 2027.
+Le retard MERCURE annoncé est de 14 jours par rapport au contrat.
+Le fournisseur cite une rupture de composants.
+
+=== plan-continuite.md ===
+# MERCURE — Plan de continuité fictif
+Le fournisseur de secours MERCURE doit être qualifié avant le 8 janvier 2027.
+Le responsable achats doit valider la commande de remplacement.
+La date révisée reste à confirmer par le comité de projet.

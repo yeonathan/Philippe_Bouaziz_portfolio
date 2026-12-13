@@ -2,7 +2,7 @@
 
 ![NEHUS SILVER V3 — visuel de présentation](cover.svg)
 
-**[Lancer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3.1) · [Projets IA avancée 2026](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)**
+**[Lancer la démo interactive](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/index.html?v=3.2) · [Projets IA avancée 2026](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#ia-avancee-2026)**
 
 *Reveal the unseen. — Révéler l’invisible.*
 
@@ -31,6 +31,12 @@ Le nom NEHUS SILVER s'inspire du serpent d'airain de Moïse (Nombres 21:8–9), 
 | Report proposé | 14 jours, validation du comité en attente |
 | Satisfaction client | 89 % contre un objectif de 95 % |
 | Délai de réponse | 4 h contre un objectif de 2 h |
+
+## Cas d’usage supplémentaires
+
+[Catalogue de cinq cas d’usage](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/cas-usages/index.html) · [Fichiers et corrigés](cas-usages/README.md).
+
+Finance, achats, RH, cybersécurité et support client : 15 documents fictifs (TXT, MD, CSV), cinq dossiers complets TXT et 15 questions avec résultats attendus. L’import multiple est disponible. Les indicateurs de risques Atlas ne sont pas recalculés sur les nouveaux dossiers ; les réponses du mode public restent extractives.
 
 ## Fonctionnalités
 
