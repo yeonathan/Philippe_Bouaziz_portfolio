@@ -42,3 +42,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #3477f4; outline-off
 .language-switch { display: flex; gap: .25rem; padding: .2rem; border: 1px solid #dae2ef; border-radius: .55rem; }
 .language-switch a { padding: .25rem .6rem; border-radius: .35rem; color: #334865; font-size: .85rem; font-weight: 650; }
 .language-switch a[aria-current="page"] { background: #dceaff; color: #122b50; }
+
+/* Dedicated project navigation tab */
+.site-nav .nehus-nav-link { display: inline-block; background: #142945; color: #f0f5ff; border: 1px solid #516b8d; border-radius: .45rem; padding: .25rem .65rem; font-weight: 750; letter-spacing: .025em; }
+.site-nav .nehus-nav-link:hover { background: #244e87; color: #fff; }
+.site-nav ul { align-items: center; }
