@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paris au soleil | Philippe Bouaziz</title>
+  <link rel="stylesheet" href="../dashboard.css">
+  <link rel="stylesheet" href="soleil.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a id="back" href="../../#demos">← Démos</a><a id="language" href="?lang=en" lang="en">English</a></nav>
+    <header>
+      <h1>Paris au soleil</h1>
+      <p id="intro">Comparez deux balades autour du canal Saint-Martin.</p>
+    </header>
+    <div class="layout">
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="map-heading"><h2 id="map-title">Canal Saint-Martin</h2><span id="sun"></span></div>
+        <canvas id="map" width="960" height="960" aria-label="Carte des rues et des itinéraires autour du canal Saint-Martin" role="img"></canvas>
+        <div class="legend">
+          <span id="short-legend">Trajet court</span><span id="sun-legend">Priorité au soleil</span><span id="shadow-legend">Ombre des bâtiments</span>
+        </div>
+      </section>
+      <section class="panel controls" aria-labelledby="route-title">
+        <h2 id="route-title">Votre balade</h2>
+        <form id="controls" hidden>
+          <label for="origin" id="origin-label">Départ</label>
+          <select id="origin"></select>
+          <label for="destination" id="destination-label">Arrivée</label>
+          <select id="destination"></select>
+          <label for="date" id="date-label">Date</label>
+          <input id="date" type="date" required>
+          <div class="time-label"><label for="time" id="time-label">Heure à Paris</label><output for="time" id="clock">15:30</output></div>
+          <input id="time" type="range" min="360" max="1320" step="15" value="930">
+          <div class="actions"><button id="run" type="submit">Calculer</button><button id="surprise" type="button">Surprenez-moi</button></div>
+        </form>
+        <p id="status" role="status">Chargement de la carte…</p>
+        <div id="results" hidden>
+          <table>
+            <thead><tr><th id="route-column" scope="col">Trajet</th><th scope="col" id="distance-column">Distance</th><th scope="col" id="sun-column">Au soleil</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="comparison"></p>
+        </div>
+      </section>
+    </div>
+    <footer><p id="method">Estimations par ciel dégagé, à l’heure choisie. Les hauteurs manquantes sont estimées. Le calcul ne tient pas compte des arbres ni des fermetures temporaires.</p>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>
+    </footer>
+    <noscript><p>Activez JavaScript pour calculer les itinéraires. Enable JavaScript to calculate the routes.</p></noscript>
+  </main>
+</body>
+</html>
