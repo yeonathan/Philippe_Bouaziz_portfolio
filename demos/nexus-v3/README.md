@@ -38,6 +38,8 @@ Le nom NEHUS SILVER s'inspire du serpent d'airain de Moïse (Nombres 21:8–9), 
 
 Finance, achats, RH, cybersécurité et support client : 15 documents fictifs (TXT, MD, CSV), cinq dossiers complets TXT et 15 questions avec résultats attendus. L’import multiple est disponible. Les indicateurs de risques Atlas ne sont pas recalculés sur les nouveaux dossiers ; les réponses du mode public restent extractives.
 
+Le catalogue est disponible en [anglais](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/cas-usages/index-en.html) : documents traduits, questions et corrigés.
+
 ## Fonctionnalités
 
 - Six textes fictifs bilingues, questions prédéfinies et citations cliquables.

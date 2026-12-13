@@ -1,0 +1,17 @@
+=== job-description.txt ===
+VEGA — fictional job description.
+The VEGA role is Data Engineer, requiring Python, SQL and Spark.
+The minimum VEGA experience requirement is three years.
+VEGA remote work is permitted two days per week.
+
+=== onboarding-procedure.md ===
+# VEGA — fictional onboarding
+VEGA mandatory security training must be completed within the first ten business days.
+The manager approves IT access before arrival.
+The VEGA onboarding review takes place after 30 days.
+
+=== hr-policy.txt ===
+VEGA — fictional HR policy.
+The VEGA probation period in the sample contract is three months.
+The annual VEGA training reimbursement cap is CHF 1,500.
+This is an educational example, not a legal rule.

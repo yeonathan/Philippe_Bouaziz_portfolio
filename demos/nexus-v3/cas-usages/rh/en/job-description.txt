@@ -1,0 +1,4 @@
+VEGA — fictional job description.
+The VEGA role is Data Engineer, requiring Python, SQL and Spark.
+The minimum VEGA experience requirement is three years.
+VEGA remote work is permitted two days per week.

@@ -1,0 +1,4 @@
+case;metric;target;observed;unit
+NOVA;first_response_time;2;5;hours
+NOVA;satisfaction;95;87;percent
+NOVA;first_contact_resolution;80;68;percent

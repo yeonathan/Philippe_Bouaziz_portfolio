@@ -48,3 +48,47 @@ Comparer les objectifs du support aux indicateurs observés.
 - [rapport-qualite.txt](support/rapport-qualite.txt)
 - [indicateurs.csv](support/indicateurs.csv)
 - [Questions et résultats attendus](support/questions.md)
+
+## English version
+
+[English interactive catalogue](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/nexus-v3/cas-usages/index-en.html)
+
+### Finance — budget control
+
+- [Complete case](finance/en/complete-case.txt)
+- [approved-budget.txt](finance/en/approved-budget.txt)
+- [forecast.txt](finance/en/forecast.txt)
+- [expenses.csv](finance/en/expenses.csv)
+- [Questions and answer key](finance/en/questions.md)
+
+### Procurement — supplier risk
+
+- [Complete case](achats/en/complete-case.txt)
+- [supplier-contract.txt](achats/en/supplier-contract.txt)
+- [delay-alert.txt](achats/en/delay-alert.txt)
+- [continuity-plan.md](achats/en/continuity-plan.md)
+- [Questions and answer key](achats/en/questions.md)
+
+### HR — recruitment and onboarding
+
+- [Complete case](rh/en/complete-case.txt)
+- [job-description.txt](rh/en/job-description.txt)
+- [onboarding-procedure.md](rh/en/onboarding-procedure.md)
+- [hr-policy.txt](rh/en/hr-policy.txt)
+- [Questions and answer key](rh/en/questions.md)
+
+### Cybersecurity — incident response
+
+- [Complete case](cyber/en/complete-case.txt)
+- [incident-procedure.txt](cyber/en/incident-procedure.txt)
+- [incident-report.txt](cyber/en/incident-report.txt)
+- [remediation-plan.md](cyber/en/remediation-plan.md)
+- [Questions and answer key](cyber/en/questions.md)
+
+### Customer service — service quality
+
+- [Complete case](support/en/complete-case.txt)
+- [support-targets.txt](support/en/support-targets.txt)
+- [quality-report.txt](support/en/quality-report.txt)
+- [metrics.csv](support/en/metrics.csv)
+- [Questions and answer key](support/en/questions.md)

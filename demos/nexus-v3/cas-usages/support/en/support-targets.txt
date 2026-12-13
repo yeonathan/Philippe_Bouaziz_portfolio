@@ -1,0 +1,4 @@
+NOVA — fictional customer support targets.
+The NOVA first response time target is two hours.
+The NOVA satisfaction target is 95 percent.
+The NOVA first contact resolution target is 80 percent.

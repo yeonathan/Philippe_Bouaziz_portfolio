@@ -1,0 +1,4 @@
+ORION — fictional security procedure.
+A critical ORION incident must be reported to the security team within one hour.
+Initial ORION incident assessment must be completed within four hours.
+Technical evidence must be preserved in secure storage.

@@ -1,0 +1,17 @@
+=== incident-procedure.txt ===
+ORION — fictional security procedure.
+A critical ORION incident must be reported to the security team within one hour.
+Initial ORION incident assessment must be completed within four hours.
+Technical evidence must be preserved in secure storage.
+
+=== incident-report.txt ===
+ORION — fictional incident report dated December 12, 2026.
+The ORION incident involves a compromised service account.
+The immediate ORION response is to disable the account and rotate credentials.
+No conclusion about a possible data leak has been established.
+
+=== remediation-plan.md ===
+# ORION — fictional remediation plan
+The ORION privileged access review must be completed by December 20, 2026.
+The security lead reviews logs and documents findings.
+Restoring access requires written approval.

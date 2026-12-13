@@ -1,0 +1,5 @@
+NOVA — fictional November 2026 quality report.
+The observed NOVA first response time is five hours.
+The observed NOVA satisfaction is 87 percent.
+The observed NOVA first contact resolution rate is 68 percent.
+The NOVA satisfaction gap is eight percentage points below target.

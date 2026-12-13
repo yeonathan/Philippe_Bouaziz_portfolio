@@ -1,0 +1,4 @@
+ORION — fictional incident report dated December 12, 2026.
+The ORION incident involves a compromised service account.
+The immediate ORION response is to disable the account and rotate credentials.
+No conclusion about a possible data leak has been established.

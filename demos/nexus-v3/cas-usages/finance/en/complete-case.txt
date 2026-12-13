@@ -1,0 +1,20 @@
+=== approved-budget.txt ===
+HORIZON project — approved budget
+Fictional case, November 2, 2026.
+The approved HORIZON budget is CHF 250,000.
+The spending ceiling without further approval is CHF 250,000.
+Any HORIZON budget overrun must be approved by the finance committee.
+
+=== forecast.txt ===
+HORIZON project — financial forecast
+Fictional case, December 10, 2026.
+The total HORIZON forecast cost is CHF 268,000.
+The forecast HORIZON budget overrun is CHF 18,000, or 7.2 percent of the approved budget.
+Finance requests a CHF 18,000 cost reduction plan.
+
+=== expenses.csv ===
+project;category;budget_chf;committed_chf;forecast_chf
+HORIZON;Software;90000;85000;96000
+HORIZON;Contractors;110000;98000;122000
+HORIZON;Training;50000;40000;50000
+HORIZON;TOTAL;250000;223000;268000

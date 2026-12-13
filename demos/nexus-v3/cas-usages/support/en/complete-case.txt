@@ -1,0 +1,18 @@
+=== support-targets.txt ===
+NOVA — fictional customer support targets.
+The NOVA first response time target is two hours.
+The NOVA satisfaction target is 95 percent.
+The NOVA first contact resolution target is 80 percent.
+
+=== quality-report.txt ===
+NOVA — fictional November 2026 quality report.
+The observed NOVA first response time is five hours.
+The observed NOVA satisfaction is 87 percent.
+The observed NOVA first contact resolution rate is 68 percent.
+The NOVA satisfaction gap is eight percentage points below target.
+
+=== metrics.csv ===
+case;metric;target;observed;unit
+NOVA;first_response_time;2;5;hours
+NOVA;satisfaction;95;87;percent
+NOVA;first_contact_resolution;80;68;percent
