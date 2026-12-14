@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASTRA Ocean V2 • Antarctic acoustics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06131f;color:#ecf8ff;font:16px/1.5 system-ui}main{width:min(1150px,94%);margin:auto;padding:24px 0}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}b,small,a{color:#69ebd8}small,b{font:600 12px monospace;letter-spacing:1.6px}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-2px;margin:18px 0 0}h2{font-size:19px;margin:0 0 12px}p{color:#abc4d6;margin:6px 0 18px}button,label{cursor:pointer;font:600 14px system-ui;color:inherit;background:#14324a;border:1px solid #2c5068;padding:11px 15px;border-radius:10px}button:hover,label:hover{border-color:cyan}label{background:#70f0d7;color:#052539}label:focus-within{outline:2px solid white}input[type=file]{position:absolute;width:1px;opacity:0}section{display:grid;grid-template-columns:2.2fr 1fr;gap:16px;margin:20px 0}article,aside{min-width:0;border:1px solid #234155;background:#0c2030;border-radius:18px;overflow:hidden}aside,.pad{padding:20px}canvas,video,audio{display:block;width:100%}video{max-height:430px;background:black}[hidden]{display:none!important}#plot{height:152px}#strip{position:relative;cursor:crosshair}#line{position:absolute;width:2px;background:white;top:0;bottom:0;pointer-events:none}#events{max-height:320px;overflow:auto;margin:16px 0}#events button{width:100%;margin:4px 0;text-align:left;display:flex;justify-content:space-between}#events button.active{border-color:#6afcde;background:#104649}strong{font-size:32px}hr{border:0;border-top:1px solid #244258;margin:20px 0}footer{color:#9bb8ca;font-size:14px}@media(max-width:760px){section{grid-template-columns:1fr}.pad,aside{padding:14px}header{font-size:13px}}
+#bars div{background:#163b51;border-radius:5px;margin:6px 0 14px}#bars i{display:block;background:#66ead4;height:7px;border-radius:5px}td,th{padding:7px 12px;text-align:center}td{background:#143047}td.hit{background:#15615e}summary{cursor:pointer;color:#70f0d7}audio{margin-bottom:18px}#status{overflow-wrap:anywhere}#events button{gap:8px}button.active{border-color:#70f0d7}#plot{height:210px}</style>
+<main><header><b>≋ ASTRA OCEAN / V2</b><a href="../../#astra-ocean">← Portfolio</a></header>
+<h1>Antarctic listening station</h1>
+<p>Compare three acoustic patterns from Antarctic hydrophones. Choose a field recording or analyze a clip on your device.</p>
+<nav><div class="row" id="samples"></div><label>Open audio or video<input id="file" type="file" accept="audio/*,video/*"></label></div><small>LOCAL PROCESSING</small></nav>
+<p id="status" role="status"></p>
+<section><article>
+<video id="film" controls playsinline hidden></video>
+<div class="pad"><small id="mode"></small><audio id="sound" controls loop></audio>
+<div class="row"><small>FREQUENCY · 50 Hz</small><span id="time"></span></div>
+<div id="strip"><canvas id="plot" width="800" height="160"></canvas><div id="line"></div></div>
+<div class="row"><span>0 Hz</span><span>Seek in recording</span><span id="end"></span></div>
+<hr><small>MODEL SCORES · 10 SECOND WINDOW</small><h2 id="count"></h2><div id="bars"></div>
+<p>Scores compare dataset classes 0, 4 and 7. They cannot establish species or whale presence. Unrelated sounds can receive high scores.</p></div></article>
+<aside><small>WINDOW LOG</small><h2 id="motion"></h2><hr><h2>Select a window</h2><div id="events"></div><button id="save">Save predictions ↓</button><hr><small>HELD-OUT EVALUATION</small><br><strong id="score"></strong> macro F1
+<p id="split"></p><table id="matrix"></table><p>Rows show reference labels. Columns show predictions.</p></aside></section>
+<footer><details open><summary>How to interpret this experiment</summary>
+<p>Balanced logistic regression uses the mean, maximum and central mean of each log spectral bin from 5 to 45 Hz. The model scores complete 10-second windows every 2 seconds, up to one minute. Upload original-speed audio or video with sound, 10 seconds minimum and 30 MB maximum. Frame change measures brightness variation during playback.</p>
+<p>Training uses labels 0, 4 and 7 from the first 1,999 WhaleSounds records. Fold 0 is held out. Nearby recordings may share conditions across this random split. Performance on other sites and species is unknown. The demo plays normalized clips at 8× to bring low frequencies into hearing range. The chart uses original time and frequency.</p></details>
+<p>Audio by Brian S. Miller, Kathleen M. Stafford, Ilse Van Opzeeland et al. (2020), <a href="https://data.aad.gov.au/metadata/AcousticTrends_BlueFinLibrary">Whale Sounds</a> via <a href="https://huggingface.co/datasets/monster-monash/WhaleSounds">MONSTER WhaleSounds</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts centered, scaled and quantized.</p>
+<p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/demos/astra-v2/train.ipynb">Training notebook</a> · <a href="../astra-ocean/">V1 simulation</a> · <a href="../../#astra-ocean">Portfolio</a></p></footer></main>
+<script src="model.js"></script>
+<script>
+const $=id=>document.getElementById(id), film=$('film'), sound=$('sound'), plot=$('plot'), pen=plot.getContext('2d')
+let player=sound,url,events=[],duration=0,source='',previous,stamp=-1,version=0,observations=[]
+let speed=1,current=-1
+$('score').textContent=model.f1.toFixed(3)
+$('split').textContent=model.train+' training clips · '+model.test+' test clips'
+$('matrix').innerHTML='<tr><th>↓ / →</th>'+model.labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+model.cm.map((r,i)=>'<tr><th>'+model.labels[i]+'</th>'+r.map((n,j)=>'<td class="'+(i===j?'hit':'')+'">'+n+'</td>').join('')+'</tr>').join('')
+model.examples.forEach((e,i)=>{
+ let b=document.createElement('button')
+ b.textContent='Clip '+(i+1)+' · #'+e.id
+ b.onclick=()=>loadClip(null,i)
+ $('samples').append(b)
+})
+function show(i){
+ if(i===current)return
+ current=i
+ let e=events[i]
+ $('count').textContent=e.label===null?'Low signal':'Class '+e.label+' · '+e.start+'–'+e.end+' s'
+ $('bars').innerHTML=e.scores.map((x,j)=>'Class '+model.labels[j]+' · '+(100*x).toFixed(1)+'%<div><i style="width:'+100*x+'%"></i></div>').join('')
+ Array.from($('events').children).forEach((b,j)=>b.classList.toggle('active',i===j))
+}
+function predict(rows,start){
+ let z=rows.slice(start*2,start*2+19).map(r=>r.slice(5,46))
+ let mean=z.flat().reduce((a,b)=>a+b,0)/779
+ if(mean<1e-6)return {label:null,scores:[]}
+ z=z.map(r=>r.map(x=>Math.log(x/(mean+1e-12)+.01)))
+ let avg=a=>a.reduce((s,x)=>s+x,0)/a.length
+ let features=[avg,a=>Math.max(...a),a=>avg(a.slice(7,12))].flatMap(fn=>z[0].map((_,j)=>fn(z.map(r=>r[j]))))
+ let logits=model.weights.map((w,i)=>w.reduce((s,x,j)=>s+x*features[j],model.bias[i]))
+ let exp=logits.map(x=>Math.exp(x-Math.max(...logits)))
+ return {label:model.labels[logits.indexOf(Math.max(...logits))],scores:exp.map(x=>x/exp.reduce((a,b)=>a+b))}
+}
+function analyze(data){
+ duration=data.length/250
+ let rows=[],peak=1e-12
+ for(let i=0;i+250<=data.length;i+=25){
+ let a=data.slice(i,i+250),mean=a.reduce((s,x)=>s+x,0)/250
+ a=a.map((x,j)=>(x-mean)*Math.sin(Math.PI*j/249)**2)
+ let r=[]
+ for(let f=0;f<=50;f++){
+ let k=2*Math.cos(2*Math.PI*f/250),p=0,q=0
+ for(let x of a){let v=x+k*p-q;q=p;p=v}
+ let power=Math.sqrt(Math.max(0,p*p+q*q-k*p*q))
+ r.push(power);peak=Math.max(peak,power)}
+ rows.push(r)}
+ rows.forEach((r,i)=>r.forEach((x,f)=>{
+ let v=Math.max(0,1+Math.log10(x/peak+1e-9)/3)
+ pen.fillStyle='hsl('+(240-80*v)+' 84% '+(5+78*v*v)+'%)'
+ let left=i===0?0:(i+4.5)*80/duration
+ pen.fillRect(left,157-3.14*f,i===rows.length-1?800:((i===0?5.5:1)*80/duration+1),4)
+ }))
+ let frames=rows.filter((_,i)=>i%5===0)
+ for(let start=0;start+10<=duration;start+=2){
+ let e={start,end:start+10,...predict(frames,start)}
+ events.push(e)
+ let b=document.createElement('button')
+ b.textContent=start+'–'+e.end+' s · '+(e.label===null?'Low signal':'Class '+e.label+' · '+(Math.max(...e.scores)*100).toFixed(1)+'%')
+ b.onclick=()=>{player.currentTime=start/speed;player.play()}
+ $('events').append(b)}
+ $('end').textContent=duration.toFixed(1)+' s';$('save').disabled=false;show(0)
+}
+function wav(pcm){
+ let buf=new ArrayBuffer(44+pcm.length*8),v=new DataView(buf)
+ function str(i,s){for(let c of s)v.setUint8(i++,c.charCodeAt(0))}
+ str(0,'RIFF');str(8,'WAVEfmt ');str(36,'data')
+ for(let [i,x] of [[4,buf.byteLength-8],[16,16],[24,8000],[28,16000],[40,buf.byteLength-44]])v.setUint32(i,x,true)
+ for(let [i,x] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,x,true)
+ for(let i=0;i<pcm.length*4;i++){
+ let j=i>>2
+ v.setInt16(44+i*2,pcm[j]+((pcm[j+1]??pcm[j])-pcm[j])*(i%4)/4,true)}
+ return new Blob([buf],{type:'audio/wav'})
+}
+async function loadClip(file,index){
+ let id=++version
+ for(let el of [sound,film]){el.pause();el.removeAttribute('src');el.load()}
+ if(url)URL.revokeObjectURL(url)
+ current=-1;events=[];observations=[];duration=0;previous=null;stamp=-1
+ $('save').disabled=true;pen.clearRect(0,0,800,160)
+ for(let key of ['events','count','bars','end','motion','mode'])$(key).replaceChildren()
+ Array.from($('samples').children).forEach((b,i)=>b.classList.toggle('active',i===index))
+ speed=file?1:8
+ let video=file?.type.startsWith('video/')
+ player=video?film:sound;film.hidden=!video;sound.hidden=!!video
+ try{
+ let ex=model.examples[index]
+ if(file?.size>30000000)throw Error()
+ player.src=url=URL.createObjectURL(file||wav(ex.pcm))
+ source=file?file.name:'WhaleSounds #'+ex.id+' · Reference class '+ex.label
+ $('status').textContent='Analyzing…'
+ $('mode').textContent=file?'ORIGINAL SPEED':'8× PLAYBACK · ORIGINAL TIME BELOW'
+ $('motion').textContent=video?'Play to measure motion':'Audio only'
+ if(file){
+ let buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(await file.arrayBuffer())
+ if(id!==version)return
+ if(buf.duration<10)throw Error()
+ let a=buf.getChannelData(0),data=new Float64Array(Math.min(15000,Math.floor(a.length/64)))
+ // Windowed sinc low-pass before decimation.
+ let taps=Array.from({length:1025},(_,i)=>{let j=i-512;return (j?Math.sin(Math.PI*.01*j)/(Math.PI*j):.01)*Math.sin(Math.PI*i/1024)**2})
+ for(let i=0;i<data.length;i++)for(let j=0;j<taps.length;j++)data[i]+=(a[64*i+j-512]||0)*taps[j]
+ analyze(data)
+ }else analyze(ex.pcm.map(x=>x/32768))
+ $('status').textContent=source+' · '+duration.toFixed(1)+' s analyzed'
+ }catch{if(id===version)$('status').textContent='Use a decodable audio or video file with at least 10 seconds of sound, up to 30 MB.'}
+}
+const thumb=document.createElement('canvas');thumb.width=64;thumb.height=36
+const camera=thumb.getContext('2d',{willReadFrequently:true})
+function tick(){
+ let t=player.currentTime*speed
+ if(events.length)show(Math.min(events.length-1,Math.floor(t/2)))
+ if(player===film&&film.readyState>=2&&Math.abs(t-stamp)>.2){
+ camera.drawImage(film,0,0,64,36);let pixels=camera.getImageData(0,0,64,36).data
+ if(previous&&t>stamp&&t-stamp<.5&&t<=duration){
+ let delta=0;for(let i=1;i<pixels.length;i+=4)delta+=Math.abs(pixels[i]-previous[i])
+ let change=+(delta/2304/255*100).toFixed(2)
+ $('motion').textContent='Frame change · '+change+'%'
+ observations.push({seconds:t,changePercent:change})}
+ previous=pixels;stamp=t}
+ $('time').textContent=t.toFixed(1)+' s'
+ $('line').style.left=(duration?Math.min(100,t/duration*100):0)+'%'
+ events.forEach((e,i)=>$('events').children[i].classList.toggle('active',e.start<=t&&t<=e.end))
+ requestAnimationFrame(tick)}
+$('strip').onclick=e=>{if(duration)player.currentTime=duration*e.offsetX/plot.clientWidth/speed}
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.download='astra-v2.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({source,analyzedSeconds:duration,method:'WhaleSounds logistic regression. Scores ordered 0,4,7. Original seconds. Species unknown.',events,frameChanges:observations},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('file').onchange=e=>{if(e.target.files.length)loadClip(e.target.files[0]);e.target.value=''}
+
+loadClip(null,0);tick()
+</script></html>
