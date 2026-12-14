@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASTRA Ocean V3 · Humpback song lab</title>
+<style>
+*{box-sizing:border-box}body{background:#051421;color:#edf9ff;font:16px/1.5 system-ui;margin:0}main{width:min(1140px,94%);margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,b,a{color:#73eddb}small,b{font:600 12px monospace;letter-spacing:1.4px}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-2px;margin:24px 0 0}h2{font-size:21px;margin:5px 0 14px}p{color:#b2cbda;margin:6px 0 17px}section{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}article{background:#0b2234;border:1px solid #234659;border-radius:18px;min-width:0;overflow:hidden}.pad{padding:20px}canvas,audio,input,select{width:100%;display:block;accent-color:#64e8d4}audio{margin-top:12px}input,select,button{font:inherit;color:inherit;border-radius:9px;padding:9px;background:#15374b;border:1px solid #355568;max-width:100%}button,select,summary,input[type=range]{cursor:pointer}button:hover{border-color:white}button.primary{background:#75eddb;color:#032535;font-weight:650}label{display:block;margin:12px 0;color:#d1e9f4}output{float:right;color:#75eddb}strong{font-size:30px}#strip{position:relative;cursor:crosshair}#line{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec{height:160px}#seq{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#seq button{color:#052034;font-weight:bold;padding:7px 11px}#seq .on{outline:3px solid white}table{width:100%;text-align:center;font-size:14px}td,th{padding:6px;border-radius:6px}td{background:#15374b}summary{color:#73eddb}footer{font-size:14px}#msg{color:#ffce96}#compare{overflow:auto}hr{border:0;border-bottom:1px solid #325062;margin:18px 0}@media(max-width:740px){section{grid-template-columns:1fr}.pad{padding:14px}}
+</style>
+<main><header><b>≋ ASTRA OCEAN / V3</b><a href="../astra-v2/">V2 classifier</a><a href="../../#astra-ocean">Portfolio</a></header>
+<h1>Humpback song lab</h1><p>Which sounds repeat? Explore the order of calls, then compare recordings from different temperatures and dive depths.</p>
+<section><article><canvas id="sea" width="960" height="430" aria-label="Illustrated humpback at simulated depth"></canvas><div class="pad">
+<small>RECORDING</small><select aria-label="Recording" id="pick"></select><audio controls id="audio"></audio><p id="meta"></p>
+<div class="row"><small>SPECTROGRAM · 0–1,200 Hz · below 60 Hz filtered</small><span id="time"></span></div><div id="strip"><canvas width="900" height="180" id="spec"></canvas><div id="line"></div></div>
+<div class="row"><span>0 s</span><span>Tap to seek</span><span id="end"></span></div></div></article>
+<article class="pad"><small>SIMULATION · SEAWATER</small><h2>Sound propagation</h2>
+<label>Temperature <output id="tempOut"></output><input type="range" id="temp" min="2" max="28" value="12" step=".5"></label>
+<label>Depth <output id="depthOut"></output><input type="range" id="depth" min="0" max="1000" value="100" step="5"></label>
+<strong id="speed"></strong> m/s<p id="delay"></p>
+<p>These controls move the illustrated whale and estimate sound speed. They leave the recording and its acoustic labels unchanged.</p>
+<hr><small>FIELD DATA · LOCAL ONLY</small><h2>Add a recording</h2>
+<form id="add"><input id="file" type="file" accept="audio/*" required aria-label="Audio recording">
+<label>Measured water temperature (°C)<input id="water" type="number" min="-2" max="40" step="any" required></label>
+<label>Measured whale depth (m)<input id="dive" type="number" min="0" max="4000" step="any" required></label>
+<button class="primary" id="submit">Analyze & compare</button></form><div id="msg" role="status">Loading song…</div></article></section>
+<section><article class="pad"><small>01 / ACOUSTIC STRUCTURE</small><h2>Candidate sound units</h2>
+<p>Tap a letter to hear that segment. Matching letters mark similar spectral patterns. Pauses and pitch changes mark possible boundaries.</p>
+<div id="seq"></div><p id="motif"></p><div id="legend"></div></article>
+<article class="pad"><small>02 / SEQUENCE</small><h2>What follows each sound?</h2><div id="matrix"></div><p>Rows show the current sound, columns the next one. A dash means there were no outgoing transitions.</p><strong id="entropy"></strong> bits<p>Shannon entropy of unit frequencies</p></article></section>
+<article class="pad"><div class="row"><small>03 / FIELD COMPARISON</small><button id="export">Export analysis ↓</button></div>
+<h2>Temperature, depth and repetition</h2><p>Use independent clips from the same population with synchronized tag data. Enter the whale’s depth, separate from hydrophone depth. Only use clips where conditions are roughly constant.</p>
+<div id="compare"></div><p id="stats"></p>
+<details><summary>Try an illustrative comparison</summary><p>Synthetic sequences only. These invented values demonstrate the calculations and are excluded from field results.</p><div id="mock"></div></details></article>
+<footer><h2>What this can tell us</h2><p>Recurring patterns can suggest phrases to investigate. Meaning requires independent behavioral evidence. Site, individual, season, noise and recording conditions can affect these comparisons. Correlations cannot establish a cause.</p>
+<p>Each clip uses up to 60 seconds of mono audio. The detector groups high-energy 50 ms frames, bridges short gaps, splits on dominant pitch shifts of at least 80 Hz and clusters unit spectra with shared k-means (up to four groups). Adding a clip refits all labels. Thresholds can miss quiet sounds or include noise. The seawater estimate uses Mackenzie (1981), salinity 35 and a uniform 1 km path.</p>
+<p>Humpback excerpt · <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries</a> · 5.5–29.5 s with fades. Temperature and whale depth unavailable. Uploaded clips stay in memory until you close or reload this page.</p></footer></main>
+<script src="../astra-v2/song.js"></script><script>
+const $=id=>document.getElementById(id),audio=$('audio'),clips=[],colors=['#74eed6','#ffbf82','#b7acff','#81cfff'],letters='ABCD'
+let selected,stopAt=Infinity,depth=100,swim=0,last=0
+function scenario(){
+ let t=+$('temp').value,d=depth=+$('depth').value
+ let c=1448.96+4.591*t-.05304*t*t+.0002374*t**3+.0163*d+1.675e-7*d*d-7.139e-13*t*d**3
+ $('tempOut').value=t+' °C';$('depthOut').value=d+' m'
+ $('speed').textContent=c.toFixed(1);$('delay').textContent=(1e6/c).toFixed(1)+' ms to travel 1 km'
+ draw(swim)
+}
+function draw(t){
+ let c=ctx,g=c.createLinearGradient(0,0,100,430)
+ g.addColorStop(0,'#2998a8');g.addColorStop(.45,'#09506b');g.addColorStop(1,'#041829');c.fillStyle=g;c.fillRect(0,0,960,430)
+ for(let i=0;i<18;i++){let x=i*68+23*Math.sin(t*.5+i);c.fillStyle='#aaffff08';c.beginPath();c.moveTo(x,0);c.lineTo(x+26,0);c.lineTo(x-165,420);c.fill()}
+ c.fillStyle='#dcffff66';for(let i=0;i<190;i++)c.fillRect((i*113+t*6)%960,(i*i*17+500-t*4%430)%430,2,2)
+ c.save();c.translate(485+95*Math.cos(t*.23),110+depth*.155+12*Math.sin(t*.58));c.rotate(.1*Math.cos(t*.58))
+ let skin=c.createLinearGradient(0,-80,0,70);skin.addColorStop(0,'#477d90');skin.addColorStop(.38,'#102e40');skin.addColorStop(.78,'#0b2132');skin.addColorStop(1,'#8fb8bd')
+ function shape(d,color){c.fillStyle=color;c.fill(new Path2D(d))}
+ let a=30*Math.sin(t*1.6)
+ shape('M-260 0 Q-245 -83 -42 -65 Q25 -60 70 -40 L98 -54 L92 -33 Q180 0 226 '+a+' l65 -43 q-8 30 -38 53 q30 21 42 52 l-73 -38 Q130 32 42 56 Q-174 101 -260 0',skin)
+ shape('M-104 28 Q-36 34 68 138 Q-26 132 -115 48Z','#1c4358')
+ c.strokeStyle='#86b0ba';c.beginPath();c.moveTo(-257,1);c.quadraticCurveTo(-220,38,-156,25);c.stroke();c.fillStyle='white';c.fillRect(-144,9,5,4);c.restore()
+ c.fillStyle='white';c.font='bold 21px monospace';c.fillText('SIMULATED DEPTH',24,38)
+}
+
+const sea=$('sea'),ctx=sea.getContext('2d')
+const sum=a=>a.reduce((s,x)=>s+x,0),avg=a=>sum(a)/a.length
+function analyze(data){
+ let rows=[],levels=[],units=[]
+ for(let i=0;i+400<=data.length;i+=400){
+ let a=data.slice(i,i+400),r=[]
+ for(let j=0;j<400;j++)a[j]*=Math.sin(Math.PI*j/399)**2
+ for(let f=1;f<=60;f++){
+ let k=2*Math.cos(2*Math.PI*f/400),p=0,q=0
+ for(let j=0;j<400;j++){let z=a[j]+k*p-q;q=p;p=z}
+ r.push(f<3?0:Math.sqrt(Math.max(0,p*p+q*q-k*p*q)))}
+ rows.push(r);levels.push(Math.sqrt(sum(r.slice(2).map(x=>x*x))))}
+ let peak=Math.max(...levels),floor=levels.slice().sort((a,b)=>a-b)[Math.floor(rows.length*.15)]
+ let threshold=Math.max(peak*.055,Math.min(peak*.45,floor*2.1),.001),u
+ levels.forEach((v,i)=>{
+ if(v<threshold)return
+ if(!u||i-u.last>4){u={first:i,last:i};units.push(u)}
+ u.last=i})
+ // Split sustained sounds at persistent changes in dominant frequency.
+ let pitch=rows.map(r=>r.indexOf(Math.max(...r.slice(2)))*20)
+ function median(a){return a.sort((a,b)=>a-b)[Math.floor(a.length/2)]}
+ let parts=[]
+ for(let {first,last} of units){
+ for(let j=first+6;j<=last-5;j++){
+ let before=median(pitch.slice(j-5,j)),after=median(pitch.slice(j,j+5))
+ if(Math.abs(before-after)>=80&&Math.min(before,after)>0&&Math.abs(pitch[j]-after)<40){
+ parts.push({first,last:j-1});first=j;j+=5
+ }}
+ parts.push({first,last})}
+ units=parts
+ units=units.filter(u=>u.last-u.first>=2).map(({first,last})=>{
+ let part=rows.slice(first,last+1),power=part[0].map((_,j)=>avg(part.map(r=>r[j])))
+ let bands=Array.from({length:15},(_,j)=>sum(power.slice(j*4,j*4+4)))
+ return {start:first/20,end:(last+1)/20,peakHz:20*(1+power.indexOf(Math.max(...power))),x:bands.map(v=>Math.sqrt(v/(sum(bands)||1)))}})
+ return {rows,units,duration:data.length/8000}
+}
+function fit(){
+ let all=clips.flatMap(c=>c.units)
+ if(!all.length)return
+ let dist=(a,b)=>sum(a.map((x,i)=>(x-b[i])**2)),centers=[all[0].x]
+ while(centers.length<Math.min(4,Math.ceil(Math.sqrt(all.length)))){
+ let ds=all.map(u=>Math.min(...centers.map(c=>dist(u.x,c))))
+ if(Math.max(...ds)<.0001)break
+ centers.push(all[ds.indexOf(Math.max(...ds))].x)}
+ for(let k=0;k<16;k++){
+ for(let u of all){let ds=centers.map(c=>dist(c,u.x));u.group=ds.indexOf(Math.min(...ds))}
+ centers=centers.map((c,i)=>{let g=all.filter(u=>u.group===i);return g.length?c.map((_,j)=>avg(g.map(u=>u.x[j]))):c})}
+ for(let u of all)u.label=letters[u.group]
+}
+function metrics(seq){
+ let counts={},pairs={},matrix=Array.from(letters,()=>[0,0,0,0]),same=0
+ for(let i=0;i<seq.length;i++){
+ let a=seq[i],b=seq[i+1];counts[a]=(counts[a]||0)+1
+ if(b){matrix[letters.indexOf(a)][letters.indexOf(b)]++;pairs[a+b]=(pairs[a+b]||0)+1;if(a===b)same++}}
+ let entropy=-sum(Object.values(counts).map(n=>n/seq.length*Math.log2(n/seq.length)))
+ return {seq,entropy,matrix,pairs,repeat:seq.length>1?same/(seq.length-1):null}
+}
+function summarize(c){return metrics(c.units.map(u=>u.label).join(''))}
+function table(rows){return '<table>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function compare(rows){
+ return table([['Clip','°C','m','Sequence','Repeat','Bits'],...rows.map(({id,t,d,m})=>[id,t,d,m.seq.match(/.{1,12}/g)?.join('<wbr>')||'—',m.repeat===null?'—':Math.round(m.repeat*100)+'%',m.entropy.toFixed(2)])])
+}
+function corr(rows,key){
+ let x=rows.map(r=>r[key]),y=rows.map(r=>r.m.repeat),a=x.map(v=>v-avg(x)),b=y.map(v=>v-avg(y))
+ let r=sum(a.map((v,i)=>v*b[i]))/Math.sqrt(sum(a.map(v=>v*v))*sum(b.map(v=>v*v)))
+ return Number.isFinite(r)?r.toFixed(2):'undefined (no variation)'
+}
+function field(){
+ let rows=clips.slice(1).map((c,i)=>({id:i+1,t:c.t,d:c.d,m:summarize(c)}))
+ $('compare').innerHTML=rows.length?compare(rows):'Add at least two tagged clips to compare their sequences.'
+ let valid=rows.filter(r=>r.m.repeat!==null)
+ $('stats').textContent='Repeat is the share of adjacent labels that match. '+(valid.length<5?'Pearson correlations appear after five clips with at least two units each.':'Exploratory Pearson r with repeat rate across '+valid.length+' clips · temperature '+corr(valid,'t')+' · depth '+corr(valid,'d')+'.')
+}
+function choose(i){
+ let c=selected=clips[i],m=summarize(c)
+ $('pick').value=i;audio.src=c.url;stopAt=Infinity
+ $('meta').textContent=i?'Field clip '+i+' · '+c.t+' °C · '+c.d+' m':'NOAA Fisheries · Natural speed · Environmental data unavailable'
+ $('end').textContent=c.duration.toFixed(1)+' s'
+ let pen=$('spec').getContext('2d'),peak=Math.max(...c.rows.map(r=>Math.max(...r)))||1
+ c.rows.forEach((r,j)=>r.forEach((v,k)=>{
+ let p=Math.max(0,1+Math.log10(v/peak+1e-9)/3)
+ pen.fillStyle='hsl('+(230-75*p)+' 85% '+(6+76*p*p)+'%)'
+ pen.fillRect(j*900/c.rows.length,177-3*k,900/c.rows.length+1,3)}))
+ $('seq').replaceChildren()
+ for(let u of c.units){
+ let b=document.createElement('button');b.textContent=u.label;b.style.background=colors[u.group]
+ b.title=u.start+'–'+u.end+' s · '+u.peakHz+' Hz'
+ b.onclick=()=>{audio.currentTime=u.start;stopAt=u.end;audio.play()}
+ $('seq').append(b)}
+ let repeated=Object.entries(m.pairs).filter(x=>x[1]>1).map(([k,v])=>k+' × '+v)
+ $('motif').textContent=c.units.length+' units · '+(repeated.length?'Recurring pairs: '+repeated.join(', '):'No repeated pairs detected')
+ $('legend').innerHTML=Array.from(letters,(a,i)=>{
+ let group=c.units.filter(u=>u.label===a)
+ return group.length?'<p style="color:'+colors[i]+'">'+a+' · '+group.length+' units · mean peak '+Math.round(avg(group.map(u=>u.peakHz)))+' Hz</p>':''}).join('')
+ $('entropy').textContent=c.units.length?m.entropy.toFixed(2):'—'
+ $('matrix').innerHTML=table([['→',...letters],...m.matrix.map((r,i)=>[letters[i],...r.map(v=>sum(r)?Math.round(100*v/sum(r))+'%':'—')])])
+ field()
+}
+async function add(file){
+ $('submit').disabled=true
+ try{
+ if(file?.size>30000000)throw Error()
+ let bytes=file?await file.arrayBuffer():Uint8Array.from(atob(songData.split(',')[1]),x=>x.charCodeAt(0)).buffer
+ let buf=await new OfflineAudioContext(1,1,8000).decodeAudioData(bytes)
+ if(buf.duration<1)throw Error()
+ let c=analyze(buf.getChannelData(0).slice(0,480000))
+ c.name=file?file.name:'NOAA · Humpback song'
+ c.url=file?URL.createObjectURL(file):songData
+ c.t=file?+$('water').value:null;c.d=file?+$('dive').value:null
+ $('pick').add(new Option((file?clips.length+' · ':'')+c.name,clips.length))
+ clips.push(c);fit();choose(clips.length-1)
+ $('msg').textContent=file?'Added. Labels refitted across all clips.':'Audio up to 30 MB · First 60 seconds analyzed.'
+ }catch(e){$('msg').textContent='Unable to analyze audio. Try a WAV or MP3 of at least 1 second and at most 30 MB.'}
+ finally{$('submit').disabled=false}
+}
+$('add').onsubmit=e=>{e.preventDefault();add($('file').files[0])}
+$('pick').onchange=e=>choose(+e.target.value)
+$('strip').onclick=e=>{if(selected){stopAt=Infinity;audio.currentTime=e.offsetX/$('spec').clientWidth*selected.duration}}
+$('export').onclick=()=>{
+ let report=clips.map(({name,t,d,units,duration})=>({name,temperatureC:t,whaleDepthM:d,duration,units,...metrics(units.map(u=>u.label).join(''))}))
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({method:'Exploratory k-means. Matrix counts A-D. Depth and temperature user supplied. No inferred meaning.',clips:report},null,2)],{type:'application/json'}));a.download='astra-v3.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('mock').innerHTML=compare([[8,25,'ABABAC'],[8,100,'AAABAC'],[16,25,'ABCABC'],[16,100,'ABBCCA']].map(([t,d,s],i)=>({id:i+1,t,d,m:metrics(s)})))
+$('temp').oninput=$('depth').oninput=scenario
+function tick(now){
+ if(now-last>40&&!matchMedia('(prefers-reduced-motion: reduce)').matches){swim+=Math.min(.06,(now-last)/1000);draw(swim);last=now}
+ if(selected){
+ let t=audio.currentTime
+ if(t>=stopAt||t>=selected.duration){audio.pause();stopAt=Infinity}
+ $('line').style.left=Math.min(100,100*t/selected.duration)+'%'
+ $('time').textContent=t.toFixed(1)+' s'
+ selected.units.forEach((u,i)=>$('seq').children[i].classList.toggle('on',t>=u.start&&t<u.end))}
+ requestAnimationFrame(tick)}
+scenario();add();requestAnimationFrame(tick)
+</script></html>
