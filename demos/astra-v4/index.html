@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>whale-it — How the Ocean Changes Whale Song</title>
 <style>
 *{box-sizing:border-box}body{background:#051421;color:#edf9ff;font:16px/1.5 system-ui;margin:0}main{width:min(1140px,94%);margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,b,a{color:#73eddb}small,b{font:600 12px monospace;letter-spacing:1.4px}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-2px;margin:24px 0 0}h2{font-size:21px;margin:5px 0 14px}p{color:#b2cbda;margin:6px 0 17px}section{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}article{background:#0b2234;border:1px solid #234659;border-radius:18px;min-width:0;overflow:hidden}.pad{padding:20px}canvas,audio,input,select{width:100%;display:block;accent-color:#64e8d4}audio{margin-top:12px}input,select,button{font:inherit;color:inherit;border-radius:9px;padding:9px;background:#15374b;border:1px solid #355568;max-width:100%}button,select,summary,input[type=range]{cursor:pointer}button:hover{border-color:white}button.primary{background:#75eddb;color:#032535;font-weight:650}label{display:block;margin:12px 0;color:#d1e9f4}output{float:right;color:#75eddb}strong{font-size:30px}#strip{position:relative;cursor:crosshair}#line{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec{height:160px}#seq{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#seq button{color:#052034;font-weight:bold;padding:7px 11px}#seq .on{outline:3px solid white}table{width:100%;text-align:center;font-size:14px}td,th{padding:6px;border-radius:6px}td{background:#15374b}summary{color:#73eddb}footer{font-size:14px}#msg{color:#ffce96}#compare{overflow:auto}hr{border:0;border-bottom:1px solid #325062;margin:18px 0}@media(max-width:740px){section{grid-template-columns:1fr}.pad{padding:14px}}
-button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#strip2{position:relative;cursor:crosshair}#line2{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec,#spec2{height:108px}#feedback{color:#73eddb;margin:6px 0}#transport{justify-content:flex-start;gap:6px}#presets{justify-content:flex-start}#seek{padding:0}#sea{max-height:300px}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere} .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}.lane{display:grid;width:100%;grid-template-columns:110px 1fr;align-items:center;text-align:left;margin:6px 0;background:#102e44}.lane span{position:relative;background:#051421;border-radius:6px;overflow:hidden}.lane canvas{height:54px}.lane span:after{content:"";position:absolute;left:var(--cursor);top:0;bottom:0;border-left:2px solid white}#quality{min-width:480px}#reconstruction{scroll-margin-top:12px;overflow-wrap:anywhere}#langSwitch{display:flex;gap:3px;background:#051421;border:1px solid #355568;border-radius:12px;padding:3px}#langSwitch button{font-size:14px;border:none;padding:9px 13px;background:transparent}#langSwitch [aria-pressed=true]{color:#051421;background:#74eed6}header{gap:12px;margin-bottom:12px}h1{text-wrap:balance;overflow-wrap:anywhere}html[lang=en] .lane{grid-template-columns:135px 1fr}</style>
+button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#strip2{position:relative;cursor:crosshair}#line2{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec,#spec2{height:108px}#feedback{color:#73eddb;margin:6px 0}#transport{justify-content:flex-start;gap:6px}#presets{justify-content:flex-start}#seek{padding:0}#sea{max-height:300px}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere} .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}.lane{display:grid;width:100%;grid-template-columns:110px 1fr;align-items:center;text-align:left;margin:6px 0;background:#102e44}.lane span{position:relative;background:#051421;border-radius:6px;overflow:hidden}.lane canvas{height:54px}.lane span:after{content:"";position:absolute;left:var(--cursor);top:0;bottom:0;border-left:2px solid white}#quality{min-width:480px}#reconstruction{scroll-margin-top:12px;overflow-wrap:anywhere}#langSwitch{display:flex;gap:3px;background:#051421;border:1px solid #355568;border-radius:12px;padding:3px}#langSwitch button{font-size:14px;border:none;padding:9px 13px;background:transparent}#langSwitch [aria-pressed=true]{color:#051421;background:#74eed6}header{gap:12px;margin-bottom:12px}h1{text-wrap:balance;overflow-wrap:anywhere}html[lang=en] .lane{grid-template-columns:135px 1fr}#cymbale{scroll-margin:10px}#cymbale .row{justify-content:flex-start;gap:8px}#cymbale .rgrid{margin:18px 0;gap:18px}#cymbale .rgrid>div{min-width:0}#cyPlot{border-radius:12px;margin:10px 0}#cyStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin:12px 0}#cyStats div{background:#102f45;padding:10px;border-radius:10px;color:#c5ddeb;font-size:14px}#cymbale strong{font-size:15px;overflow-wrap:anywhere}.cyExample{border-top:1px solid #32566a;margin-top:18px;padding:4px 0 12px}#cyStats span{display:block;color:white;font-size:18px;font-weight:650}#cyVerdict{font-weight:bold;font-size:18px}#cyCases{margin-bottom:10px}#cymbale details{margin-top:16px}#cymbale output{color:#74eed6}#cyTime{padding:0}#cyAudio button{font-size:15px}</style>
 <main><header><b>≋ whale-it / V4</b><div role="group" id="langSwitch" aria-label="Langue / Language"><button lang="fr">Français</button><button lang="en">English</button></div><a href="../astra-v2/index.html">V2 classifier</a><a href="../astra-v3/index.html">V3 lab</a><a href="../../#astra-ocean">Portfolio</a></header>
-<a href="#reconstruction">↓ Tableau de bord · Reconstruction acoustique</a><h1>How the Ocean Changes Whale Song</h1>
+<a href="#cymbale">↓ Test de la cymbale</a> · <a href="#reconstruction">↓ Tableau de bord · Reconstruction acoustique</a><h1>How the Ocean Changes Whale Song</h1>
 <p style="color:#73eddb;font-size:15px">This project illustrates the use of Astra GPT-6.3 by OpenAI in Low mode for software development.</p><p>Play the humpback song. Switch between Original and Simulated, then try Deep to hear a second arrival after each call.</p><section><article><canvas id="sea" width="960" height="430" aria-label="Illustrated humpback at simulated depth"></canvas><div class="pad">
 <div class="row" id="transport"><button id="play" disabled>▶ Play</button><button id="dry" disabled>Original</button><button id="wet" disabled>Simulated</button></div>
 <p id="feedback" role="status">Preparing audio…</p><input aria-label="Playback position" type="range" id="seek" min="0" step=".01" value="0">
@@ -24,10 +24,50 @@ button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#str
 <p id="resonance"></p>
 <div class="row" style="justify-content:flex-start;gap:6px"><button id="metal0">▶ Air</button><button id="metal1">▶ Immersion</button><button id="metal2">▶ Hydrophone</button><button id="metalStop">Arrêter</button></div>
 <canvas width="640" height="162" id="waves" style="margin-top:12px" aria-label="Enveloppes des trois signaux sur quatre secondes"></canvas>
-<p role="status" id="metalStatus"></p>
+<p role="status" id="metalStatus"></p><a href="#cymbale">↓ Test de la cymbale</a>
 <details><summary>Comment comparer les sons ?</summary>
 <p>Air et Immersion utilisent le même geste de quatre secondes. Seule la charge de l’eau change. Hydrophone applique ensuite les réglages de propagation ci-dessus au son immergé. Gardez l’immersion fixe et faites varier un seul paramètre à la fois. Les courbes indiquent le niveau relatif sur une échelle commune.</p>
 <p>Modèle pédagogique à six modes. À immersion complète, on suppose une masse ajoutée de 60 % pour le premier mode et un amortissement accru. Ces coefficients ne proviennent pas de mesures. L’immersion partielle et la profondeur de propagation sont deux expériences indépendantes, combinées ici virtuellement.</p></details></div><small>WHALE · REPLAY THE SAME 5 SECONDS</small><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="a5">▶ Original</button><button id="b5">▶ Simulated</button></div><p id="ab" role="status"></p><p>Changing a slider selects Simulated. Depth changes the echo paths. Temperature and salinity mostly affect travel time, so the audible change can be small.</p></article></section>
+<article class="pad" id="cymbale">
+<small>BRONZE · 4 S · 8 kHz</small>
+<h2>Peut-on retrouver la vibration de la cymbale ?</h2>
+<p>Le modèle synthétise six modes de vibration. Le signal à retrouver est celui de la cymbale chargée par l’eau, avant les échos. Le son dans l’air sert uniquement à écouter l’effet de l’immersion.</p>
+<div id="cyCases" class="row"><button data-pair="40,0">Canal connu · 40 dB</button><button data-pair="20,0">Bruit modéré · 20 dB</button><button data-pair="20,8">Erreur de +1 ms · 20 dB</button></div>
+<p>Comparez les deux derniers essais pour isoler l’erreur de retard. Les préréglages conservent le même milieu et la même immersion.</p>
+<div class="rgrid">
+<label id="slotimm">Immersion <output id="cyimmOut"></output></label>
+<label id="slottemp">Temperature <output id="cytempOut"></output></label>
+<label id="slotdepth">Source depth <output id="cydepthOut"></output></label>
+<label id="slotrange">Horizontal distance <output id="cyrangeOut"></output></label>
+<label id="slotsalt">Salinity <output id="cysaltOut"></output></label>
+<label id="slotfloor">Seabed</label>
+<label>Rapport signal/bruit <output id="cyDbOut"></output><input type="range" min="0" max="45" id="cyDb" value="40"></label>
+<label>Erreur sur l’écho de surface<select id="cyErr"><option value="0">0 ms</option><option value="1">+0.125 ms</option><option value="8">+1 ms</option></select></label>
+</div>
+<p id="cyMode"></p>
+<div class="rgrid"><div>
+<div class="row"><small>VIBRATION · 40 ms</small><output id="cyStamp"></output></div>
+<canvas id="cyPlot" width="960" height="340" aria-label="Comparaison des vibrations"></canvas>
+<input type="range" min="0" max="3.96" step=".001" value=".85" id="cyTime" aria-label="Début de la fenêtre">
+<div class="row"><strong style="color:#74eed6">┄ Référence immergée</strong><select style="width:auto;color:#ffbf82" id="cyView" aria-label="Courbe à comparer"><option value="1">Hydrophone</option><option value="2" selected>Inversion</option><option value="3">Hybride</option></select></div>
+<p>La ligne orange représente le signal sélectionné. Déplacez le curseur pour examiner 40 ms de vibration à la même échelle.</p>
+<div class="row" id="cyAudio"><button>▶ Référence</button><button>▶ Hydrophone bruité</button><button>▶ Inversion</button><button>▶ Hybride</button><button>■ Stop</button></div>
+</div><div>
+<small>ERREUR RELATIVE · SNR</small>
+<div id="cyStats"></div>
+<p role="status" id="cyVerdict"></p>
+<p>Critère choisi pour cette démonstration : erreur efficace relative ≤ 10 % sur 4 s, soit un SNR de reconstruction ≥ 20 dB. Le verdict retient la meilleure des deux corrections.</p>
+<button id="cyExport">Exporter les mesures · JSON</button>
+</div></div>
+<div class="cyExample"><h3>Résultats de référence</h3>
+<p>Immersion 50 %, eau à 12 °C, source à 350 m, portée de 650 m, salinité de 35 ‰ et fond rocheux. Le premier mode passe de 220 Hz dans l’air à 192,95 Hz sous charge.</p>
+<p>Avec un canal connu, à 40 dB, l’inversion retrouve le signal à 3,65 % d’erreur. À 20 dB, la meilleure correction est hybride, avec 11,45 % d’erreur. En retardant de 1 ms l’écho supposé, cette erreur atteint 108,58 % contre 90,24 % sans correction. Dans ce dernier cas, mieux vaut conserver le signal reçu.</p>
+<button id="cyReset">Reproduire le premier essai</button></div>
+<details><summary>Comment interpréter le test ?</summary>
+<p>Le milieu et l’immersion sont partagés avec la simulation ci-dessus. L’immersion modifie les fréquences et l’amortissement de la source. La profondeur règle le trajet acoustique virtuel indépendamment de l’immersion. À 0 %, on applique virtuellement le canal au son dans l’air.</p>
+<p>Le trajet direct et deux réflexions produisent le signal reçu. Le bruit uniforme est reproductible (graine 51). Le décalage modifie uniquement le retard supposé à l’inversion. L’inversion régularisée (λ = 0,001) est comparée à sa version hybride suivie de l’autoencodeur. Les échos tardifs sont inclus dans le calcul.</p>
+<p>Erreur relative = 100 × ‖signal estimé − référence‖ / ‖référence‖. Le test utilise les amplitudes sans ajustement du gain. Le seuil est indicatif. Il ne valide ni une cymbale réelle ni la restitution du chant émis par une baleine.</p>
+</details></article>
 <article lang="fr" id="reconstruction" class="pad" style="margin:18px 0">
 <small>LABORATOIRE · EXPÉRIENCE CONTRÔLÉE</small>
 <h2>Reconstruction acoustique</h2>
@@ -122,9 +162,11 @@ function bowed(fraction){
 const air=bowed(0)
 let tracks=[],metalNode,metalTimer
 function stopMetal(){
+ cymStop()
  if(metalNode){metalNode.onended=null;metalNode.stop();metalNode=null;$('metalStatus').textContent=''}
 }
 function scheduleMetal(){
+ cymSchedule()
  stopMetal();clearTimeout(metalTimer)
  $('immOut').value=$('imm').value+' %'
  metalTimer=setTimeout(updateMetal,90)
@@ -433,7 +475,7 @@ function denoise(x){
  }
  return y
 }
-function invert(x,paths,snr,lambda){
+function invert(x,paths,snr,lambda,surfaceError=0){
  let size=x.length+Math.max(...paths.map(p=>p.samples))+100,n=2**Math.ceil(Math.log2(size))
  let h=new Float64Array(n),q=new Float64Array(n),a=new Float64Array(n),b=new Float64Array(n)
  for(let p of paths){
@@ -450,6 +492,17 @@ function invert(x,paths,snr,lambda){
   a[i]+=(seed/4294967296-.5)*Math.sqrt(12)*rms*10**(-snr/20)
  }
  let received=Float32Array.from(a.subarray(0,x.length))
+ if(surfaceError){
+  // Keep the measured trace fixed. Only the assumed surface impulse moves.
+  const p=paths[1]
+  h.fill(0);q.fill(0)
+  for(const path of paths){
+   let i=path.samples+(path===p?surfaceError:0)
+   h[i]+=path.hi
+   for(let j=0;j<100;j++)h[i+j]+=(path.lo-path.hi)*.4*.6**j
+  }
+  fft(h,q)
+ }
  b.fill(0);fft(a,b)
  for(let j=0;j<n;j++){
   let d=h[j]**2+q[j]**2+lambda,t=(a[j]*h[j]+b[j]*q[j])/d
@@ -555,7 +608,110 @@ $('rSeek').oninput=e=>{let playing=!!voice;rPause();at=+e.target.value;if(playin
 $('rExport').onclick=()=>{if(!report)return;let a=document.createElement('a');a.download='whale-it-reconstruction.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 
 const translations={"fr":{"whale-it — How the Ocean Changes Whale Song":"whale-it — Comment l’océan modifie le chant des baleines","V2 classifier":"Classifieur V2","V3 lab":"Laboratoire V3","How the Ocean Changes Whale Song":"Comment l’océan modifie le chant des baleines","This project illustrates the use of Astra GPT-6.3 by OpenAI in Low mode for software development.":"Ce projet illustre l’utilisation d’Astra GPT-6.3 d’OpenAI en mode Low pour le développement logiciel.","Play the humpback song. Switch between Original and Simulated, then try Deep to hear a second arrival after each call.":"Écoutez le chant de la baleine à bosse. Alternez entre Original et Simulé, puis choisissez Profondeur pour entendre l’écho après chaque appel.","▶ Play":"▶ Lecture","Simulated":"Simulé","Preparing audio…":"Préparation du son…","ORIGINAL · 0–1,200 Hz":"ORIGINAL · 0–1 200 Hz","SIMULATED · SAME SCALE":"SIMULÉ · MÊME ÉCHELLE","Tap to seek":"Touchez pour avancer","SIMULATION · SEAWATER":"SIMULATION · EAU DE MER","Sound propagation":"Propagation du son","Temperature":"Température","Source depth":"Profondeur de la source","Horizontal distance":"Distance horizontale","Salinity":"Salinité","Seabed":"Fond marin","No bottom echo":"Sans écho du fond","Soft mud":"Vase","Sand":"Sable","Hard rock":"Roche dure","WHALE · REPLAY THE SAME 5 SECONDS":"BALEINE · REJOUER LES MÊMES 5 SECONDES","▶ Simulated":"▶ Simulé","Changing a slider selects Simulated. Depth changes the echo paths. Temperature and salinity mostly affect travel time, so the audible change can be small.":"Déplacer un curseur active le mode Simulé. La profondeur modifie les trajets des échos. La température et la salinité influent surtout sur le temps de trajet. La différence peut être discrète à l’oreille.","How the simulation works":"Comment fonctionne la simulation ?","The illustration shows simplified paths. An imaginary receiver sits 100 m deep over a flat 1,200 m seabed. Direct arrivals are aligned for comparison. The simulation adds a phase-inverted surface reflection and one bottom reflection. It uses cylindrical spreading relative to 250 m, two-band absorption estimates (Ainslie &amp; McColm, pH 8) and illustrative reflection strengths. Peaks above full scale are reduced. Echoes end at the clip boundary.":"Le dessin simplifie les trajets. Un récepteur virtuel se trouve à 100 m de profondeur au-dessus d’un fond plat à 1 200 m. Les arrivées directes sont alignées. La simulation ajoute une réflexion de surface en opposition de phase et une réflexion sur le fond. Elle utilise un étalement cylindrique rapporté à 250 m, une estimation de l’absorption sur deux bandes (Ainslie et McColm, pH 8) et des coefficients de réflexion illustratifs. Les pics excessifs sont atténués. Les échos sont coupés à la fin de l’extrait.","The existing field recording is the input, so the effect adds to any original reflections. Presets are examples in uniform water. These estimates cannot predict a real site or the whale’s behavior. Both charts suppress frequencies below 60 Hz.":"Ces effets s’ajoutent aux réflexions déjà présentes dans l’enregistrement. Les préréglages supposent une eau homogène. Ils ne permettent pas de prédire les conditions réelles d’un site ni le comportement de la baleine. Les deux graphiques masquent les fréquences inférieures à 60 Hz.","FIELD DATA · LOCAL ONLY":"DONNÉES DE TERRAIN · TRAITEMENT LOCAL","Add a recording":"Ajouter un enregistrement","Measured water temperature (°C)":"Température de l’eau mesurée (°C)","Measured whale depth (m)":"Profondeur mesurée de la baleine (m)","Analyze & compare":"Analyser et comparer","Loading song…":"Chargement du chant…","01 / ACOUSTIC STRUCTURE":"01 / STRUCTURE ACOUSTIQUE","Original song · candidate units":"Chant original · unités candidates","Tap a letter to hear that segment. Matching letters mark similar spectral patterns. Pauses and pitch changes mark possible boundaries.":"Touchez une lettre pour écouter le segment. Les lettres identiques signalent des spectres proches. Les pauses et les changements de hauteur suggèrent des limites entre unités.","02 / SEQUENCE":"02 / SÉQUENCE","What follows each sound?":"Quel son vient ensuite ?","Rows show the current sound, columns the next one. A dash means there were no outgoing transitions.":"Les lignes indiquent le son actuel et les colonnes le son suivant. Un tiret indique qu’aucune transition sortante n’a été observée.","Shannon entropy of unit frequencies":"Entropie de Shannon des fréquences d’apparition des unités","03 / FIELD COMPARISON":"03 / COMPARAISON DE TERRAIN","Export analysis ↓":"Exporter l’analyse ↓","Temperature, depth and repetition":"Température, profondeur et répétition","Use independent clips from the same population with synchronized tag data. Enter the whale’s depth, separate from hydrophone depth. Only use clips where conditions are roughly constant.":"Utilisez des extraits indépendants d’une même population avec des données synchronisées. Saisissez la profondeur de la baleine, distincte de celle de l’hydrophone. Choisissez des extraits où les conditions restent relativement stables.","Try an illustrative comparison":"Voir un exemple de comparaison","Synthetic sequences only. These invented values demonstrate the calculations and are excluded from field results.":"Séquences fictives pour illustrer les calculs. Ces valeurs sont exclues des résultats de terrain.","What this can tell us":"Comment interpréter les résultats ?","Recurring patterns can suggest phrases to investigate. Meaning requires independent behavioral evidence. Site, individual, season, noise and recording conditions can affect these comparisons. Correlations cannot establish a cause.":"Les motifs récurrents suggèrent des phrases à étudier. Leur sens doit être établi par des observations comportementales indépendantes. Le site, l’individu, la saison, le bruit et les conditions d’enregistrement influencent les comparaisons. Une corrélation ne démontre pas de causalité.","Each clip uses up to 60 seconds of mono audio. The detector groups high-energy 50 ms frames, bridges short gaps, splits on dominant pitch shifts of at least 80 Hz and clusters unit spectra with shared k-means (up to four groups). Adding a clip refits all labels. Thresholds can miss quiet sounds or include noise. The seawater estimate uses Mackenzie (1981), with adjustable salinity and constant sound speed along each path.":"L’analyse porte sur les 60 premières secondes en mono. Le détecteur regroupe les trames de 50 ms de forte énergie, comble les courtes interruptions et sépare les changements de fréquence dominante d’au moins 80 Hz. Les spectres sont classés par k-means en quatre groupes au maximum. Chaque nouvel extrait entraîne un nouveau classement. Les seuils peuvent écarter des sons faibles ou inclure du bruit. Le modèle de Mackenzie (1981) utilise une salinité réglable et une célérité constante sur chaque trajet.","Humpback excerpt ·":"Extrait de chant de baleine à bosse ·","· 5.5–29.5 s with fades. Temperature and whale depth unavailable. Uploaded clips stay in memory until you close or reload this page.":"· 5,5–29,5 s avec fondus. Température et profondeur inconnues. Les extraits importés restent en mémoire jusqu’à la fermeture ou au rechargement de la page.","Recording":"Enregistrement","Audio recording":"Enregistrement audio","Illustrated humpback at simulated depth":"Illustration de la baleine à la profondeur simulée","Playback position":"Position de lecture","Tap Play to allow audio.":"Appuyez sur Lecture pour autoriser le son.","Playback unavailable. Try opening in Safari or Chrome.":"Lecture indisponible. Essayez Safari ou Chrome.","Simulated · echoes and transmission loss":"Simulé · échos et pertes de transmission","Original · no simulated effects":"Original · sans effets simulés","Simulation ready · press Play":"Simulation prête · appuyez sur Lecture","Arctic":"Arctique","Deep":"Profondeur","Clip":"Extrait","Sequence":"Séquence","Repeat":"Répétition","Add at least two tagged clips to compare their sequences.":"Ajoutez au moins deux extraits avec leurs mesures pour comparer les séquences.","NOAA Fisheries · Natural speed · Environmental data unavailable":"NOAA Fisheries · Vitesse naturelle · Conditions du milieu inconnues","NOAA · Humpback song":"NOAA · Chant de baleine à bosse","Added. Labels refitted across all clips.":"Extrait ajouté. Classement recalculé pour tous les extraits.","Audio up to 30 MB · First 60 seconds analyzed.":"Audio jusqu’à 30 Mo · Analyse des 60 premières secondes.","Audio failed to load. Reload or try an audio file.":"Impossible de charger le son. Rechargez la page ou importez un fichier audio.","Unable to analyze audio. Try a WAV or MP3 of at least 1 second and at most 30 MB.":"Analyse impossible. Essayez un fichier WAV ou MP3 d’au moins une seconde et de 30 Mo maximum."},"en":{"↓ Tableau de bord · Reconstruction acoustique":"↓ Dashboard · Acoustic reconstruction","EXPÉRIENCE · SON DE SYNTHÈSE":"EXPERIMENT · SYNTHETIC SOUND","Cymbale en bronze à l’archet":"Bowed bronze cymbal","Arrêter":"Stop","Comment comparer les sons ?":"How to compare the sounds","Air et Immersion utilisent le même geste de quatre secondes. Seule la charge de l’eau change. Hydrophone applique ensuite les réglages de propagation ci-dessus au son immergé. Gardez l’immersion fixe et faites varier un seul paramètre à la fois. Les courbes indiquent le niveau relatif sur une échelle commune.":"Air and Immersion use the same four-second bow stroke. Only the water loading changes. Hydrophone then applies the propagation settings above to the immersed sound. Keep immersion fixed and vary one parameter at a time. All three envelopes share a common scale.","Modèle pédagogique à six modes. À immersion complète, on suppose une masse ajoutée de 60 % pour le premier mode et un amortissement accru. Ces coefficients ne proviennent pas de mesures. L’immersion partielle et la profondeur de propagation sont deux expériences indépendantes, combinées ici virtuellement.":"This six-mode teaching model assumes 60% added mass for the first mode at full immersion and increased damping. The coefficients are illustrative. Partial immersion and propagation at depth are independent experiments combined virtually here.","LABORATOIRE · EXPÉRIENCE CONTRÔLÉE":"LAB · CONTROLLED EXPERIMENT","Reconstruction acoustique":"Acoustic reconstruction","Le signal de référence est déjà un enregistrement. Le test mesure uniquement la capacité à retirer la propagation et le bruit ajoutés ici. Les quatre pistes partagent le même curseur et la même échelle.":"The reference is already a recording. This test measures how well the model removes the propagation effects and noise added here. All four tracks share a playhead and scale.","Bruit ajouté · SNR":"Added noise · SNR","Régularisation de Wiener":"Wiener regularization","Méthode":"Method","Autoencodeur":"Autoencoder","Hybride":"Hybrid","▶ Écouter":"▶ Listen","↺ Début":"↺ Start","Comment lire ces résultats ?":"How to read these results","Un SNR élevé et une erreur quadratique moyenne racine (RMSE) faible indiquent un signal proche de la référence. La similarité spectrale compare les amplitudes par tranches de 50 ms. La stabilité des pics mesure la part des tranches actives où le pic dominant reste à ±20 Hz entre 60 et 1 200 Hz. Ces scores ne mesurent pas le sens du chant.":"High SNR and low root mean square error (RMSE) indicate a close match to the reference. Spectral similarity compares amplitudes in 50 ms frames. Peak stability measures the share of active frames whose dominant peak stays within ±20 Hz in the 60–1,200 Hz band. These scores cannot establish the meaning of a song.","Wiener inverse le canal simulé connu avec une régularisation constante. L’autoencodeur à filtres partagés apprend à débruiter des fenêtres de neuf échantillons sur des sinusoïdes synthétiques. La méthode hybride applique cet autoencodeur après Wiener. Une méthode peut dégrader le résultat. La comparaison utilise un bruit reproductible et conserve la fin des échos pour l’inversion.":"Wiener filtering inverts the known simulated channel using constant regularization. A shared-weight autoencoder learns to denoise nine-sample windows of synthetic sine waves. The hybrid applies the autoencoder after Wiener filtering. Reconstruction can degrade the signal. The test uses reproducible noise and retains echo tails for inversion.","Exporter les mesures ↓":"Export metrics ↓","Code d’entraînement":"Training code","Position commune":"Shared playback position","Enveloppes des trois signaux sur quatre secondes":"Four-second envelopes of the three signals","Autorisez le son dans le navigateur.":"Allow audio in your browser.","Lecture indisponible sur ce navigateur.":"Playback unavailable in this browser.","Référence":"Reference","Reçu":"Received","Reconstruit":"Reconstructed","Résidu":"Residual","Similarité spectrale":"Spectral similarity","Pics stables":"Stable peaks","Extrait silencieux. Choisissez un autre enregistrement.":"Silent clip. Choose a different recording.","Calcul en cours…":"Calculating…","Touchez une piste pour l’écouter. Résidu = référence − reconstruction.":"Tap a track to listen. Residual = reference − reconstruction."}}
+Object.assign(translations.en,{"↓ Test de la cymbale": "↓ Cymbal test", "Peut-on retrouver la vibration de la cymbale ?": "Can we recover the cymbal’s vibration?", "Le modèle synthétise six modes de vibration. Le signal à retrouver est celui de la cymbale chargée par l’eau, avant les échos. Le son dans l’air sert uniquement à écouter l’effet de l’immersion.": "The model synthesizes six vibration modes. The target is the water-loaded cymbal before echoes. The sound in air is included only to hear how immersion changes the source.", "Canal connu · 40 dB": "Known channel · 40 dB", "Bruit modéré · 20 dB": "Moderate noise · 20 dB", "Erreur de +1 ms · 20 dB": "+1 ms error · 20 dB", "Comparez les deux derniers essais pour isoler l’erreur de retard. Les préréglages conservent le même milieu et la même immersion.": "Compare the last two trials to isolate the delay error. Presets keep the environment and immersion fixed.", "Rapport signal/bruit": "Signal-to-noise ratio", "Erreur sur l’écho de surface": "Surface echo delay error", "Comparaison des vibrations": "Vibration comparison", "Début de la fenêtre": "Window start", "┄ Référence immergée": "┄ Immersed reference", "Courbe à comparer": "Comparison signal", "Hybride": "Hybrid", "La ligne orange représente le signal sélectionné. Déplacez le curseur pour examiner 40 ms de vibration à la même échelle.": "The orange line shows the selected signal. Move the slider to inspect 40 ms of vibration on the same scale.", "▶ Référence": "▶ Reference", "▶ Hydrophone bruité": "▶ Noisy hydrophone", "▶ Hybride": "▶ Hybrid", "ERREUR RELATIVE · SNR": "RELATIVE ERROR · SNR", "Critère choisi pour cette démonstration : erreur efficace relative ≤ 10 % sur 4 s, soit un SNR de reconstruction ≥ 20 dB. Le verdict retient la meilleure des deux corrections.": "This demo uses a relative RMS error of at most 10% over 4 s, equivalent to a reconstruction SNR of at least 20 dB. The verdict uses the better of the two corrections.", "Exporter les mesures · JSON": "Export measurements · JSON", "Comment interpréter le test ?": "How should I interpret the test?", "Le milieu et l’immersion sont partagés avec la simulation ci-dessus. L’immersion modifie les fréquences et l’amortissement de la source. La profondeur règle le trajet acoustique virtuel indépendamment de l’immersion. À 0 %, on applique virtuellement le canal au son dans l’air.": "The simulation above shares these settings. Immersion changes the source frequencies and damping. Depth controls the virtual acoustic path independently of immersion. At 0%, the model applies the underwater channel to the sound in air.", "Le trajet direct et deux réflexions produisent le signal reçu. Le bruit uniforme est reproductible (graine 51). Le décalage modifie uniquement le retard supposé à l’inversion. L’inversion régularisée (λ = 0,001) est comparée à sa version hybride suivie de l’autoencodeur. Les échos tardifs sont inclus dans le calcul.": "The direct path and two reflections produce the received signal. Uniform noise is repeatable (seed 51). The offset changes only the delay assumed during inversion. The test compares regularized inversion (λ = 0.001) with inversion followed by an autoencoder. The calculation includes late echoes.", "Erreur relative = 100 × ‖signal estimé − référence‖ / ‖référence‖. Le test utilise les amplitudes sans ajustement du gain. Le seuil est indicatif. Il ne valide ni une cymbale réelle ni la restitution du chant émis par une baleine.": "Relative error = 100 × ‖estimate − reference‖ / ‖reference‖. The test uses amplitudes without gain adjustment. This illustrative threshold does not validate a physical cymbal or recovery of the song emitted by a whale.", "Résultats de référence": "Reference results", "Immersion 50 %, eau à 12 °C, source à 350 m, portée de 650 m, salinité de 35 ‰ et fond rocheux. Le premier mode passe de 220 Hz dans l’air à 192,95 Hz sous charge.": "50% immersion, water at 12 °C, source depth 350 m, range 650 m, salinity 35 ppt and a rocky seabed. The first mode shifts from 220 Hz in air to 192.95 Hz under water loading.", "Avec un canal connu, à 40 dB, l’inversion retrouve le signal à 3,65 % d’erreur. À 20 dB, la meilleure correction est hybride, avec 11,45 % d’erreur. En retardant de 1 ms l’écho supposé, cette erreur atteint 108,58 % contre 90,24 % sans correction. Dans ce dernier cas, mieux vaut conserver le signal reçu.": "With a known channel at 40 dB, inversion recovers the signal with 3.65% error. At 20 dB, the hybrid method performs best with 11.45% error. Adding 1 ms to the assumed echo delay raises this error to 108.58%, versus 90.24% without correction. In this last case, keeping the received signal is preferable.", "Reproduire le premier essai": "Reproduce the first trial"})
 let language='en'
+const ct=(fr,en)=>language==='fr'?fr:en
+let cymData,cymClock=0,cymVoice,cymJob,cymFrame
+const cymKeys=['imm','temp','depth','range','salt','floor']
+function cymStop(){
+ cancelAnimationFrame(cymFrame)
+ if(cymVoice){cymVoice.onended=null;cymVoice.stop();cymVoice=null}
+ for(const b of $('cyAudio').children)b.setAttribute('aria-pressed','false')
+}
+function cymSchedule(){
+ clearTimeout(cymJob);cymStop();cymData=null
+ for(const key of cymKeys){
+  $('cy'+key).value=$(key).value
+  if(key!=='floor')$('cy'+key+'Out').textContent=$(key).value+({imm:' %',temp:' °C',depth:' m',range:' m',salt:' ppt'})[key]
+ }
+ $('cyDbOut').textContent=$('cyDb').value+' dB'
+ $('cyVerdict').textContent=ct('Calcul en cours…','Computing…')
+ $('cyExport').disabled=true
+ for(const b of $('cyAudio').children)b.disabled=true
+ cymJob=setTimeout(cymCompute,160)
+}
+function cymCompute(){
+ const fraction=+$('imm').value/100,db=+$('cyDb').value,error=+$('cyErr').value
+ const source=bowed(fraction),outputs=invert(source,params.paths,db,.001,error)
+ const labels=[ct('Hydrophone','Hydrophone'),ct('Inversion','Inversion'),ct('Hybride','Hybrid')]
+ const signals=[source,outputs[0],outputs[1],outputs[3]]
+ let power=0,peak=0
+ for(const v of source)power+=v*v
+ const values=signals.slice(1).map((arr,i)=>{
+  let e=0
+  for(let j=0;j<arr.length;j++){e+=(arr[j]-source[j])**2;peak=Math.max(peak,Math.abs(arr[j]),Math.abs(source[j]))}
+  return {method:['received','inversion','hybrid'][i],relativeRmsPercent:100*Math.sqrt(e/power),snrDb:10*Math.log10(power/Math.max(1e-20,e))}
+ })
+ const best=values[1].snrDb>=values[2].snrDb?1:2,v=values[best],pass=v.relativeRmsPercent<=10
+ cymData={signals,peak,report:{source:'bowed bronze, simulated',immersion:fraction,sampleRate:8000,seconds:4,seed:51,environment:params,inputSnrDb:db,assumedSurfaceDelayErrorSamples:error,lambda:.001,metrics:values,thresholdPercent:10}}
+ const num=x=>x.toFixed(2).replace('.',ct(',','.'))
+ $('cyStats').innerHTML=values.map((v,i)=>'<div><strong>'+labels[i]+'</strong><br><span>'+num(v.relativeRmsPercent)+' %</span><br>'+num(v.snrDb)+' dB</div>').join('')
+ $('cyVerdict').textContent=(pass?ct('Seuil atteint','Target met'):ct('Seuil non atteint','Target missed'))+' · '+labels[best]+' · '+num(v.relativeRmsPercent)+ct(' % d’erreur. ','% error. ')+(v.snrDb>values[0].snrDb?ct('La correction améliore le signal reçu.','Correction improves the received signal.'):ct('Le signal reçu est au moins aussi fidèle.','The received signal is at least as accurate.'))
+ $('cyVerdict').style.color=pass?'#74eed6':'#ffbf82'
+ $('cyMode').textContent=ct('Premier mode','First mode')+' · '+num(220/Math.sqrt(1+.6*fraction))+' Hz   /   '+ct('Décroissance','Decay')+' · '+num(1.25/(1+2.5*fraction))+' s   /   '+ct('Écho de surface','Surface echo')+' · +'+num(params.delays[1]*1000)+' ms'
+ $('cyExport').disabled=false
+ for(const b of $('cyAudio').children)b.disabled=false
+ cymPlot()
+}
+function cymPlot(){
+ if(!cymData)return
+ let t=+$('cyTime').value
+ if(cymVoice){t=Math.max(0,Math.min(3.96,ac.currentTime-cymClock));$('cyTime').value=t;cymFrame=requestAnimationFrame(cymPlot)}
+ const canvas=$('cyPlot'),g=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+ g.fillStyle='#04121e';g.fillRect(0,0,w,h)
+ for(let i=0;i<5;i++){
+  g.strokeStyle='#214459';g.beginPath();g.moveTo(i*w/4,0);g.lineTo(i*w/4,h);g.stroke()
+ }
+ const idx=+$('cyView').value,start=Math.round(t*8000)
+ const scale=h*.42/cymData.peak
+ for(let k of [idx,0]){
+  g.strokeStyle=k?'#ffbf82':'#74eed6';g.lineWidth=k?5:3;g.setLineDash(k?[]:[10,5]);g.beginPath()
+  for(let j=0;j<320;j++)g.lineTo(j*w/319,h/2-cymData.signals[k][start+j]*scale)
+  g.stroke()
+ }
+ g.setLineDash([])
+ $('cyStamp').textContent=Math.round(t*1000)+' – '+(Math.round(t*1000)+40)+' ms'
+}
+function cymListen(index){
+ if(!cymData)return
+ pause();rPause();stopMetal()
+ if(index)$('cyView').value=index
+ try{
+  ac??=new AudioContext();ac.resume()
+  let buffer=ac.createBuffer(1,32000,8000);buffer.copyToChannel(cymData.signals[index],0)
+  cymVoice=ac.createBufferSource();cymVoice.buffer=buffer
+  let volume=ac.createGain();volume.gain.value=.65/Math.max(1,cymData.peak)
+  cymVoice.connect(volume).connect(ac.destination)
+  cymVoice.onended=()=>{cymVoice=null;cymStop();$('cyTime').value=.85;cymPlot()}
+  cymClock=ac.currentTime;cymVoice.start();$('cyAudio').children[index].setAttribute('aria-pressed','true');cymPlot()
+ }catch{cymStop();$('cyVerdict').textContent=ct('Lecture indisponible.','Playback unavailable.')}
+}
+function cymInit(){
+ for(const key of cymKeys){
+  let input=$(key).cloneNode(true);input.id='cy'+key
+  $('slot'+key).append(input)
+  input.oninput=()=>{$(key).value=input.value;if(key==='imm')scheduleMetal();else change()}
+ }
+ for(let id of ['cyDb','cyErr'])$(id).oninput=cymSchedule
+ $('cyTime').oninput=()=>{cymStop();cymPlot()}
+ $('cyView').onchange=()=>{cymStop();cymPlot()}
+ for(const [i,b] of [...$('cyAudio').children].entries())b.onclick=()=>i===4?cymStop():cymListen(i)
+ for(const b of $('cyCases').children)b.onclick=()=>{
+  const [noise,offset]=b.dataset.pair.split(',')
+  $('cyDb').value=noise;$('cyErr').value=offset;change()
+ }
+ $('cyReset').onclick=()=>{
+  cymKeys.forEach((key,i)=>$(key).value=[50,12,350,650,35,.9][i])
+  $('cyTime').value=.85;$('cyView').value=2
+  $('cyCases').firstElementChild.click()
+  $('cymbale').scrollIntoView()
+ }
+ $('cyExport').onclick=()=>{
+  if(!cymData)return
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cymData.report,null,2)],{type:'application/json'}));a.download='whale-it-bronze.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+}
+
 const originals=new WeakMap()
 function translate(raw){
  let text=raw.trim(),dict=translations[language]
@@ -586,7 +742,7 @@ function setLanguage(lang){
  for(let button of $('langSwitch').children)button.setAttribute('aria-pressed',button.lang===lang)
  localize(document.querySelector('main'));localize(document.querySelector('title'))
  try{localStorage.setItem('whale-it-lang',lang)}catch{}
- if(params)draw(swim)
+ if(params){draw(swim);cymSchedule()}
 }
 for(let button of $('langSwitch').children)button.onclick=()=>setLanguage(button.lang)
 const changes=new MutationObserver(records=>{
@@ -595,6 +751,7 @@ const changes=new MutationObserver(records=>{
 changes.observe(document.querySelector('main'),{childList:true,subtree:true})
 let preferred=new URLSearchParams(location.search).get('lang')
 try{preferred=preferred||localStorage.getItem('whale-it-lang')}catch{}
+cymInit()
 setLanguage(['en','fr'].includes(preferred)?preferred:navigator.language.startsWith('fr')?'fr':'en')
 
 scenario();add();requestAnimationFrame(tick)
