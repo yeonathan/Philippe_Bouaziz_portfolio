@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASTRA Ocean V4 · Humpback song lab</title>
 <style>
 *{box-sizing:border-box}body{background:#051421;color:#edf9ff;font:16px/1.5 system-ui;margin:0}main{width:min(1140px,94%);margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,b,a{color:#73eddb}small,b{font:600 12px monospace;letter-spacing:1.4px}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-2px;margin:24px 0 0}h2{font-size:21px;margin:5px 0 14px}p{color:#b2cbda;margin:6px 0 17px}section{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}article{background:#0b2234;border:1px solid #234659;border-radius:18px;min-width:0;overflow:hidden}.pad{padding:20px}canvas,audio,input,select{width:100%;display:block;accent-color:#64e8d4}audio{margin-top:12px}input,select,button{font:inherit;color:inherit;border-radius:9px;padding:9px;background:#15374b;border:1px solid #355568;max-width:100%}button,select,summary,input[type=range]{cursor:pointer}button:hover{border-color:white}button.primary{background:#75eddb;color:#032535;font-weight:650}label{display:block;margin:12px 0;color:#d1e9f4}output{float:right;color:#75eddb}strong{font-size:30px}#strip{position:relative;cursor:crosshair}#line{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec{height:160px}#seq{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#seq button{color:#052034;font-weight:bold;padding:7px 11px}#seq .on{outline:3px solid white}table{width:100%;text-align:center;font-size:14px}td,th{padding:6px;border-radius:6px}td{background:#15374b}summary{color:#73eddb}footer{font-size:14px}#msg{color:#ffce96}#compare{overflow:auto}hr{border:0;border-bottom:1px solid #325062;margin:18px 0}@media(max-width:740px){section{grid-template-columns:1fr}.pad{padding:14px}}
-button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#strip2{position:relative;cursor:crosshair}#line2{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec,#spec2{height:108px}#feedback{color:#73eddb;margin:6px 0}#transport{justify-content:flex-start;gap:6px}#presets{justify-content:flex-start}#seek{padding:0}#sea{max-height:300px}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere} </style>
+button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#strip2{position:relative;cursor:crosshair}#line2{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#spec,#spec2{height:108px}#feedback{color:#73eddb;margin:6px 0}#transport{justify-content:flex-start;gap:6px}#presets{justify-content:flex-start}#seek{padding:0}#sea{max-height:300px}button:disabled{opacity:.5}#msg{overflow-wrap:anywhere} .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}.lane{display:grid;width:100%;grid-template-columns:110px 1fr;align-items:center;text-align:left;margin:6px 0;background:#102e44}.lane span{position:relative;background:#051421;border-radius:6px;overflow:hidden}.lane canvas{height:54px}.lane span:after{content:"";position:absolute;left:var(--cursor);top:0;bottom:0;border-left:2px solid white}#quality{min-width:480px}#reconstruction{scroll-margin-top:12px;overflow-wrap:anywhere}</style>
 <main><header><b>≋ ASTRA OCEAN / V4</b><a href="../astra-v2/">V2 classifier</a><a href="../astra-v3/index.html">V3 lab</a><a href="../../#astra-ocean">Portfolio</a></header>
-<h1>How the ocean changes sound</h1><p>Play the humpback song. Switch between Original and Simulated, then try Deep to hear a second arrival after each call.</p><section><article><canvas id="sea" width="960" height="430" aria-label="Illustrated humpback at simulated depth"></canvas><div class="pad">
+<a href="#reconstruction">↓ Tableau de bord · Reconstruction acoustique</a><h1>How the ocean changes sound</h1><p>Play the humpback song. Switch between Original and Simulated, then try Deep to hear a second arrival after each call.</p><section><article><canvas id="sea" width="960" height="430" aria-label="Illustrated humpback at simulated depth"></canvas><div class="pad">
 <div class="row" id="transport"><button id="play" disabled>▶ Play</button><button id="dry" disabled>Original</button><button id="wet" disabled>Simulated</button></div>
 <p id="feedback" role="status">Preparing audio…</p><input aria-label="Playback position" type="range" id="seek" min="0" step=".01" value="0">
 <select aria-label="Recording" id="pick"></select><p id="meta"></p><div class="row"><small>ORIGINAL · 0–1,200 Hz</small><span id="time"></span></div><div id="strip"><canvas width="900" height="180" id="spec"></canvas><div id="line"></div></div>
@@ -27,7 +27,25 @@ button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#str
 <details><summary>Comment comparer les sons ?</summary>
 <p>Air et Immersion utilisent le même geste de quatre secondes. Seule la charge de l’eau change. Hydrophone applique ensuite les réglages de propagation ci-dessus au son immergé. Gardez l’immersion fixe et faites varier un seul paramètre à la fois. Les courbes indiquent le niveau relatif sur une échelle commune.</p>
 <p>Modèle pédagogique à six modes. À immersion complète, on suppose une masse ajoutée de 60 % pour le premier mode et un amortissement accru. Ces coefficients ne proviennent pas de mesures. L’immersion partielle et la profondeur de propagation sont deux expériences indépendantes, combinées ici virtuellement.</p></details></div><small>WHALE · REPLAY THE SAME 5 SECONDS</small><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="a5">▶ Original</button><button id="b5">▶ Simulated</button></div><p id="ab" role="status"></p><p>Changing a slider selects Simulated. Depth changes the echo paths. Temperature and salinity mostly affect travel time, so the audible change can be small.</p></article></section>
-<article class="pad"><details><summary>How the simulation works</summary><p>The illustration shows simplified paths. An imaginary receiver sits 100 m deep over a flat 1,200 m seabed. Direct arrivals are aligned for comparison. The simulation adds a phase-inverted surface reflection and one bottom reflection. It uses cylindrical spreading relative to 250 m, two-band absorption estimates (Ainslie &amp; McColm, pH 8) and illustrative reflection strengths. Peaks above full scale are reduced. Echoes end at the clip boundary.</p><p>The existing field recording is the input, so the effect adds to any original reflections. Presets are examples in uniform water. These estimates cannot predict a real site or the whale’s behavior. Both charts suppress frequencies below 60 Hz.</p></details><hr><small>FIELD DATA · LOCAL ONLY</small><h2>Add a recording</h2>
+<article lang="fr" id="reconstruction" class="pad" style="margin:18px 0">
+<small>LABORATOIRE · EXPÉRIENCE CONTRÔLÉE</small>
+<h2>Reconstruction acoustique</h2>
+<p id="sourceName"></p>
+<p>Le signal de référence est déjà un enregistrement. Le test mesure uniquement la capacité à retirer la propagation et le bruit ajoutés ici. Les quatre pistes partagent le même curseur et la même échelle.</p>
+<div class="rgrid"><label>Bruit ajouté · SNR <output id="noiseLabel"></output><input type="range" min="0" max="45" step="1" value="20" id="noise"></label>
+<label>Régularisation de Wiener <output id="lambdaLabel"></output><input type="range" min="-5" max="0" step=".25" value="-3" id="lambda"></label>
+<label>Méthode<select id="algo"><option>Wiener</option><option>Autoencodeur</option><option selected>Hybride</option></select></label></div>
+<p id="rEnv"></p>
+<div id="lanes"></div>
+<div class="row"><button id="rPlay" class="primary">▶ Écouter</button><button id="rReset">↺ Début</button><span id="rTime"></span></div>
+<input id="rSeek" type="range" aria-label="Position commune" min="0" max="5" step=".005" value="0">
+<p role="status" id="rState"></p>
+<div style="overflow:auto"><table id="quality"></table></div>
+<p id="gainText"></p>
+<details><summary>Comment lire ces résultats ?</summary>
+<p>Un SNR élevé et une erreur quadratique moyenne racine (RMSE) faible indiquent un signal proche de la référence. La similarité spectrale compare les amplitudes par tranches de 50 ms. La stabilité des pics mesure la part des tranches actives où le pic dominant reste à ±20 Hz entre 60 et 1 200 Hz. Ces scores ne mesurent pas le sens du chant.</p>
+<p>Wiener inverse le canal simulé connu avec une régularisation constante. L’autoencodeur à filtres partagés apprend à débruiter des fenêtres de neuf échantillons sur des sinusoïdes synthétiques. La méthode hybride applique cet autoencodeur après Wiener. Une méthode peut dégrader le résultat. La comparaison utilise un bruit reproductible et conserve la fin des échos pour l’inversion.</p></details>
+<div class="row"><button id="rExport">Exporter les mesures ↓</button><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/demos/astra-v4/train_reconstruction.py">Code d’entraînement</a></div></article><article class="pad"><details><summary>How the simulation works</summary><p>The illustration shows simplified paths. An imaginary receiver sits 100 m deep over a flat 1,200 m seabed. Direct arrivals are aligned for comparison. The simulation adds a phase-inverted surface reflection and one bottom reflection. It uses cylindrical spreading relative to 250 m, two-band absorption estimates (Ainslie &amp; McColm, pH 8) and illustrative reflection strengths. Peaks above full scale are reduced. Echoes end at the clip boundary.</p><p>The existing field recording is the input, so the effect adds to any original reflections. Presets are examples in uniform water. These estimates cannot predict a real site or the whale’s behavior. Both charts suppress frequencies below 60 Hz.</p></details><hr><small>FIELD DATA · LOCAL ONLY</small><h2>Add a recording</h2>
 <form id="add"><input id="file" type="file" accept="audio/*" required aria-label="Audio recording">
 <label>Measured water temperature (°C)<input id="water" type="number" min="-2" max="40" step="any" required></label>
 <label>Measured whale depth (m)<input id="dive" type="number" min="0" max="4000" step="any" required></label>
@@ -58,6 +76,7 @@ function pause(){
  $('play').textContent='▶ Play'
 }
 function start(offset){
+ rPause()
  stopMetal()
  if(!selected||!rendered)return
  try{
@@ -129,7 +148,7 @@ function updateMetal(){
 $('imm').oninput=scheduleMetal
 $('metalStop').onclick=stopMetal
 for(let i=0;i<3;i++)$('metal'+i).onclick=()=>{
- pause();stopMetal();updateMetal()
+ rPause();pause();stopMetal();updateMetal()
  try{
  ac??=new AudioContext()
  ac.resume().catch(()=>{$('metalStatus').textContent='Autorisez le son dans le navigateur.'})
@@ -183,7 +202,7 @@ function propagate(x){
 }
 function render(){
  let y=propagate(selected.samples)
- rendered=y
+ rendered=y; scheduleBench()
  if(node&&wet)start(clock())
  let rows=analyze(y,true).rows,pen=$('spec2').getContext('2d')
  let peak=Math.max(...selected.rows.map(r=>Math.max(...r)))||1
@@ -375,5 +394,163 @@ function tick(now){
  $('time').textContent=t.toFixed(1)+' s'
  selected.units.forEach((u,i)=>$('seq').children[i].classList.toggle('on',t>=u.start&&t<u.end))}
  requestAnimationFrame(tick)}
+
+// Reconstruction benchmark: model the full linear convolution, including echo tails.
+const weights=[[[0.182509014, -0.061659297, -0.07304715, -0.493759346, -0.240725214], [0.060135915, 0.024723655, 0.355433346, -0.228190042, -0.134311198], [-0.026315567, 0.090117708, 0.528277203, 0.067451875, -0.142918583], [0.007276603, 0.074442877, 0.228497066, 0.199942785, -0.354784805], [0.165565755, -0.051672253, -0.119468675, 0.154062897, -0.368472835], [0.279595333, -0.207658286, -0.055968027, 0.0258599, 0.011111358], [0.204451401, -0.33858942, 0.154784753, -0.024324369, 0.332468307], [-0.054613876, -0.397462272, 0.17959413, 0.026335615, 0.148086144], [-0.358838807, -0.360270841, 0.065395211, 0.120517127, -0.312079795]], [0.163601793, 0.00663162, 0.010741697, 0.072866594, -0.006642461], [[0.112623718, 0.0226142, 0.137055038, 0.478172844, 0.89341348, 1.037121558, 0.641563022, -0.171222037, -0.959169998], [-0.213930729, 0.07286419, 0.247033521, 0.11795241, -0.191695859, -0.465689127, -0.671445801, -0.8270234, -0.813506745], [-0.00163189, 0.581435571, 0.782312327, 0.367374207, -0.098273989, -0.073725792, 0.177194459, 0.174098662, 0.009123163], [-1.189842975, -0.620833707, 0.087096821, 0.558601562, 0.637996518, 0.445349739, 0.176538642, -0.030960773, -0.086404339], [-0.409520748, -0.250595109, -0.237976668, -0.499623493, -0.548443855, -0.109066768, 0.287340322, 0.115638893, -0.348027508]], [0.066958593, 0.034473693, -0.038772285, -0.124763939, -0.189868452, -0.193586017, -0.109956968, 0.033451429, 0.161674513]]
+function fft(a,b,inv=false){
+ const n=a.length
+ for(let i=1,j=0;i<n;i++){
+  let m=n>>1;while(j&m){j^=m;m>>=1}j^=m
+  if(i<j){let x=a[i],y=b[i];a[i]=a[j];b[i]=b[j];a[j]=x;b[j]=y}
+ }
+ for(let len=2;len<=n;len*=2){
+  let theta=(inv?2:-2)*Math.PI/len,cr=Math.cos(theta),ci=Math.sin(theta)
+  for(let i=0;i<n;i+=len){
+   let r=1,q=0
+   for(let j=i;j<i+len/2;j++){
+    let k=j+len/2,u=r*a[k]-q*b[k],v=q*a[k]+r*b[k]
+    a[k]=a[j]-u;b[k]=b[j]-v;a[j]+=u;b[j]+=v
+    let tmp=r*cr-q*ci;q=q*cr+r*ci;r=tmp
+   }
+  }
+ }
+ if(inv)for(let i=0;i<n;i++){a[i]/=n;b[i]/=n}
+}
+function denoise(x){
+ let [w,b,v,c]=weights,y=new Float32Array(x.length),h=new Float64Array(5)
+ for(let i=-8;i<x.length;i++){
+  for(let k=0;k<5;k++){
+   let a=b[k]
+   for(let j=0;j<9;j++)a+=(x[i+j]||0)*w[j][k]
+   h[k]=Math.tanh(a)
+  }
+  for(let j=0;j<9;j++){
+   if(i+j<0||i+j>=x.length)continue
+   let a=c[j];for(let k=0;k<5;k++)a+=v[k][j]*h[k]
+   y[i+j]+=a/9
+  }
+ }
+ return y
+}
+function invert(x,paths,snr,lambda){
+ let size=x.length+Math.max(...paths.map(p=>p.samples))+100,n=2**Math.ceil(Math.log2(size))
+ let h=new Float64Array(n),q=new Float64Array(n),a=new Float64Array(n),b=new Float64Array(n)
+ for(let p of paths){
+  h[p.samples]+=p.hi
+  for(let j=0;j<100;j++)h[p.samples+j]+=(p.lo-p.hi)*.4*.6**j
+ }
+ a.set(x);fft(h,q);fft(a,b)
+ for(let j=0;j<n;j++){let t=a[j]*h[j]-b[j]*q[j];b[j]=a[j]*q[j]+b[j]*h[j];a[j]=t}
+ fft(a,b,true)
+ let rms=Math.sqrt(a.slice(0,x.length).reduce((s,v)=>s+v*v,0)/x.length)
+ let seed=51
+ for(let i=0;i<size;i++){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  a[i]+=(seed/4294967296-.5)*Math.sqrt(12)*rms*10**(-snr/20)
+ }
+ let received=Float32Array.from(a.subarray(0,x.length))
+ b.fill(0);fft(a,b)
+ for(let j=0;j<n;j++){
+  let d=h[j]**2+q[j]**2+lambda,t=(a[j]*h[j]+b[j]*q[j])/d
+  b[j]=(b[j]*h[j]-a[j]*q[j])/d;a[j]=t
+ }
+ fft(a,b,true)
+ let wiener=Float32Array.from(a.subarray(0,x.length))
+ return [received,wiener,denoise(received),denoise(wiener)]
+}
+function score(x,y,ref){
+ let err=0,power=0
+ for(let i=0;i<x.length;i++){err+=(x[i]-y[i])**2;power+=x[i]**2}
+ let rows=analyze(y,true).rows,dot=0,xx=0,yy=0,ok=0,total=0
+ let peak=Math.max(...ref.map(r=>Math.max(...r)))
+ ref.forEach((r,i)=>{
+  let s=rows[i],m=Math.max(...r)
+  if(m>peak*.08){total++;if(Math.abs(r.indexOf(m)-s.indexOf(Math.max(...s)))<=1)ok++}
+  for(let j=0;j<r.length;j++){dot+=r[j]*s[j];xx+=r[j]**2;yy+=s[j]**2}
+ })
+ return {snrDb:10*Math.log10(power/Math.max(err,1e-20)),rmse:Math.sqrt(err/x.length),spectralCosine:dot/Math.sqrt(xx*yy)||0,peakMatch:total?ok/total:null}
+}
+let bench=[],report,idx=2,at=0,when=0,voice,benchTimer,commonGain=1
+const laneNames=['Référence','Reçu','Reconstruit','Résidu']
+function rClock(){return voice?at+ac.currentTime-when:at}
+function rPause(){
+ if(voice){at=rClock();voice.onended=null;voice.stop();voice=null}
+ $('rPlay').textContent='▶ Écouter'
+}
+function rStart(){
+ if(!bench.length)return
+ pause();stopMetal();rPause()
+ ac??=new AudioContext();ac.resume()
+ let x=bench[idx]
+ if(at>=x.length/8000-.005)at=0
+ let buf=ac.createBuffer(1,x.length,8000);buf.copyToChannel(x,0)
+ let vol=ac.createGain();vol.gain.value=commonGain
+ voice=ac.createBufferSource();voice.buffer=buf;voice.connect(vol).connect(ac.destination)
+ voice.onended=()=>{voice=null;at=0;$('rPlay').textContent='▶ Écouter'}
+ when=ac.currentTime;voice.start(0,at);$('rPlay').textContent='Ⅱ Pause'
+}
+function rTick(){
+ if(bench.length){
+ let t=rClock();$('rTime').textContent=t.toFixed(2)+' / '+$('rSeek').max+' s'
+ $('rSeek').value=t
+ $('lanes').style.setProperty('--cursor',Math.min(100,100*t/+$('rSeek').max)+'%')
+ }
+ if(voice)requestAnimationFrame(rTick)
+}
+function lanes(){
+ let x=bench[0],best=0
+ for(let y of bench)for(let v of y)best=Math.max(best,Math.abs(v))
+ commonGain=.8/Math.max(1,best)
+ $('lanes').replaceChildren()
+ bench.forEach((y,i)=>{
+ let btn=document.createElement('button');btn.className='lane';btn.textContent=laneNames[i]
+ btn.setAttribute('aria-pressed',idx===i)
+ let wrap=document.createElement('span'),cv=document.createElement('canvas')
+ cv.width=640;cv.height=60;wrap.append(cv);btn.append(wrap)
+ let g=cv.getContext('2d');g.fillStyle=colors[i]
+ for(let k=0;k<640;k++){
+  let m=0
+  for(let j=Math.floor(k*x.length/640);j<(k+1)*x.length/640;j++)m=Math.max(m,Math.abs(y[j]))
+  let h=29*m/(best||1);g.fillRect(k,30-h,1,2*h+1)
+ }
+ btn.onclick=()=>{idx=i;Array.from($('lanes').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j));rStart();rTick()}
+ $('lanes').append(btn)
+ })
+ rTick()
+}
+function compute(){
+ rPause()
+ if(!selected)return
+ let from=selected===clips[0]?10.5:0,x=selected.samples.slice(from*8000,(from+5)*8000)
+ let snr=+$('noise').value,lambda=10**+$('lambda').value,k=$('algo').selectedIndex+1
+ $('sourceName').textContent=selected.name+' · '+from+'–'+(from+x.length/8000).toFixed(1)+' s'
+ $('rEnv').textContent=params.temperatureC+' °C · profondeur '+params.sourceDepthM+' m · distance '+params.horizontalRangeM+' m · '+params.salinity+' ppt'
+ if(!x.some(v=>Math.abs(v)>1e-7)){
+ $('rState').textContent='Extrait silencieux. Choisissez un autre enregistrement.'
+ $('quality').replaceChildren();$('lanes').replaceChildren();$('gainText').textContent='';bench=[];report=null;return
+ }
+ let ref=analyze(x,true).rows,out=invert(x,params.paths,snr,lambda)
+ let scores=out.map(y=>score(x,y,ref)),names=['Reçu','Wiener','Autoencodeur','Hybride']
+ report={source:selected.name,startSeconds:from,duration:x.length/8000,environment:params,addedNoiseSnrDb:snr,lambda,method:names[k],metrics:Object.fromEntries(names.map((n,i)=>[n,scores[i]]))}
+ bench=[x,out[0],out[k],x.map((v,i)=>v-out[k][i])]
+ $('rSeek').max=x.length/8000;at=0;lanes()
+ $('quality').innerHTML=table([['Signal','SNR (dB)','RMSE','Similarité spectrale','Pics stables'],...scores.map((s,i)=>[names[i],s.snrDb.toFixed(1),s.rmse.toFixed(4),s.spectralCosine.toFixed(3),s.peakMatch===null?'—':(100*s.peakMatch).toFixed(0)+' %'])])
+ $('quality').rows[k+1].style.color='#73eddb'
+ let delta=scores[k].snrDb-scores[0].snrDb
+ $('gainText').textContent=names[k]+' · variation du SNR par rapport au signal reçu : '+(delta>=0?'+':'')+delta.toFixed(1)+' dB.'
+ $('rState').textContent='Touchez une piste pour l’écouter. Résidu = référence − reconstruction.'
+}
+function scheduleBench(){
+ rPause();clearTimeout(benchTimer)
+ $('noiseLabel').value=$('noise').value+' dB'
+ $('lambdaLabel').value=(10**+$('lambda').value).toPrecision(2)
+ $('rState').textContent='Calcul en cours…'
+ benchTimer=setTimeout(compute,170)
+}
+for(let id of ['noise','lambda','algo'])$(id).oninput=scheduleBench
+$('rPlay').onclick=()=>{if(voice)rPause();else rStart();rTick()}
+$('rReset').onclick=()=>{rPause();at=0;rTick()}
+$('rSeek').oninput=e=>{let playing=!!voice;rPause();at=+e.target.value;if(playing)rStart();rTick()}
+$('rExport').onclick=()=>{if(!report)return;let a=document.createElement('a');a.download='astra-reconstruction.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 scenario();add();requestAnimationFrame(tick)
 </script></html>
