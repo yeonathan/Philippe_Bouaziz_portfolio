@@ -11,12 +11,22 @@ button[aria-pressed=true]{background:#74eed6;color:#042639;font-weight:bold}#str
 <div class="row"><span>0 s</span><span>Tap to seek</span><span id="end"></span></div></div></article>
 <article class="pad"><small>SIMULATION · SEAWATER</small><h2>Sound propagation</h2><div id="presets" class="row"></div>
 <label>Temperature <output id="tempOut"></output><input type="range" id="temp" min="2" max="28" value="12" step=".5"></label>
-<label>Whale depth <output id="depthOut"></output><input type="range" id="depth" min="5" max="1000" value="350" step="5"></label>
+<label>Source depth <output id="depthOut"></output><input type="range" id="depth" min="5" max="1000" value="350" step="5"></label>
 <label>Horizontal distance <output id="rangeOut"></output><input type="range" id="range" min="250" max="5000" step="50" value="650"></label>
 <label>Salinity <output id="saltOut"></output><input type="range" id="salt" min="30" max="40" step=".5" value="35"></label>
 <label>Seabed<select id="floor"><option value="0">No bottom echo</option><option value="0.15">Soft mud</option><option value="0.55">Sand</option><option value="0.9" selected>Hard rock</option></select></label>
 <strong id="speed"></strong> m/s<p id="delay"></p>
-<p id="echo"></p><small>REPLAY THE SAME 5 SECONDS</small><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="a5">▶ Original</button><button id="b5">▶ Simulated</button></div><p id="ab" role="status"></p><p>Changing a slider selects Simulated. Depth changes the echo paths. Temperature and salinity mostly affect travel time, so the audible change can be small.</p></article></section>
+<p id="echo"></p>
+<div id="bronze" lang="fr" style="border-block:1px solid #427187;padding:16px 0;margin-bottom:18px">
+<small>EXPÉRIENCE · SON DE SYNTHÈSE</small><h2>Cymbale en bronze à l’archet</h2>
+<label>Immersion <output id="immOut"></output><input id="imm" type="range" min="0" max="100" step="5" value="50"></label>
+<p id="resonance"></p>
+<div class="row" style="justify-content:flex-start;gap:6px"><button id="metal0">▶ Air</button><button id="metal1">▶ Immersion</button><button id="metal2">▶ Hydrophone</button><button id="metalStop">Arrêter</button></div>
+<canvas width="640" height="162" id="waves" style="margin-top:12px" aria-label="Enveloppes des trois signaux sur quatre secondes"></canvas>
+<p role="status" id="metalStatus"></p>
+<details><summary>Comment comparer les sons ?</summary>
+<p>Air et Immersion utilisent le même geste de quatre secondes. Seule la charge de l’eau change. Hydrophone applique ensuite les réglages de propagation ci-dessus au son immergé. Gardez l’immersion fixe et faites varier un seul paramètre à la fois. Les courbes indiquent le niveau relatif sur une échelle commune.</p>
+<p>Modèle pédagogique à six modes. À immersion complète, on suppose une masse ajoutée de 60 % pour le premier mode et un amortissement accru. Ces coefficients ne proviennent pas de mesures. L’immersion partielle et la profondeur de propagation sont deux expériences indépendantes, combinées ici virtuellement.</p></details></div><small>WHALE · REPLAY THE SAME 5 SECONDS</small><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="a5">▶ Original</button><button id="b5">▶ Simulated</button></div><p id="ab" role="status"></p><p>Changing a slider selects Simulated. Depth changes the echo paths. Temperature and salinity mostly affect travel time, so the audible change can be small.</p></article></section>
 <article class="pad"><details><summary>How the simulation works</summary><p>The illustration shows simplified paths. An imaginary receiver sits 100 m deep over a flat 1,200 m seabed. Direct arrivals are aligned for comparison. The simulation adds a phase-inverted surface reflection and one bottom reflection. It uses cylindrical spreading relative to 250 m, two-band absorption estimates (Ainslie &amp; McColm, pH 8) and illustrative reflection strengths. Peaks above full scale are reduced. Echoes end at the clip boundary.</p><p>The existing field recording is the input, so the effect adds to any original reflections. Presets are examples in uniform water. These estimates cannot predict a real site or the whale’s behavior. Both charts suppress frequencies below 60 Hz.</p></details><hr><small>FIELD DATA · LOCAL ONLY</small><h2>Add a recording</h2>
 <form id="add"><input id="file" type="file" accept="audio/*" required aria-label="Audio recording">
 <label>Measured water temperature (°C)<input id="water" type="number" min="-2" max="40" step="any" required></label>
@@ -48,6 +58,7 @@ function pause(){
  $('play').textContent='▶ Play'
 }
 function start(offset){
+ stopMetal()
  if(!selected||!rendered)return
  try{
  ac??=new AudioContext()
@@ -74,6 +85,64 @@ $('play').onclick=()=>{if(node)pause();else{stopAt=Infinity;start(position)}}
 for(let id of ['dry','wet'])$(id).onclick=()=>{stopAt=Infinity;mode(id==='wet');start(clock())}
 function seek(t){stopAt=Infinity;if(node)start(t);else position=t}
 $('seek').oninput=e=>seek(+e.target.value)
+function bowed(fraction){
+ const out=new Float32Array(32000)
+ const modes=[220,317,451,578,817,1113]
+ modes.forEach((f,k)=>{
+  const hz=f/Math.sqrt(1+.6*fraction/(1+.16*k))
+  const decay=(1.25/(1+.32*k))/(1+2.5*fraction)
+  for(let i=0;i<out.length;i++){
+   let t=i/8000
+   let env=Math.min(1,t/.35)*Math.exp(-Math.max(0,t-1.45)/decay)*Math.min(1,(4-t)*10)
+   out[i]+=.32*env*(1+.07*Math.sin(19*t+k))*Math.sin(2*Math.PI*hz*t+k)/(1+k)
+  }
+ })
+ return out
+}
+const air=bowed(0)
+let tracks=[],metalNode,metalTimer
+function stopMetal(){
+ if(metalNode){metalNode.onended=null;metalNode.stop();metalNode=null;$('metalStatus').textContent=''}
+}
+function scheduleMetal(){
+ stopMetal();clearTimeout(metalTimer)
+ $('immOut').value=$('imm').value+' %'
+ metalTimer=setTimeout(updateMetal,90)
+}
+function updateMetal(){
+ clearTimeout(metalTimer)
+ let f=+$('imm').value/100,loaded=bowed(f)
+ tracks=[air,loaded,propagate(loaded)]
+ $('resonance').textContent='Premier mode · 220 Hz dans l’air → '+(220/Math.sqrt(1+.6*f)).toFixed(1)+' Hz avec immersion'
+ let g=$('waves').getContext('2d')
+ g.clearRect(0,0,640,162);g.font='19px system-ui'
+ tracks.forEach((x,i)=>{
+  g.fillStyle=['#74eed6','#ffbf82','#b7acff'][i]
+  g.fillText(['Air','Immersion','Hydrophone'][i],0,i*54+32)
+  for(let j=0;j<500;j++){
+   let h=0
+   for(let n=64*j;n<64*j+64;n++)h=Math.max(h,Math.abs(x[n]))
+   g.fillRect(135+j,i*54+27-26*h,1,Math.max(1,52*h))
+  }
+ })
+}
+$('imm').oninput=scheduleMetal
+$('metalStop').onclick=stopMetal
+for(let i=0;i<3;i++)$('metal'+i).onclick=()=>{
+ pause();stopMetal();updateMetal()
+ try{
+ ac??=new AudioContext()
+ ac.resume().catch(()=>{$('metalStatus').textContent='Autorisez le son dans le navigateur.'})
+ let buffer=ac.createBuffer(1,32000,8000)
+ buffer.copyToChannel(tracks[i],0)
+ metalNode=ac.createBufferSource();metalNode.buffer=buffer
+ let volume=ac.createGain();volume.gain.value=.6
+ metalNode.connect(volume).connect(ac.destination)
+ metalNode.onended=()=>{metalNode=null;$('metalStatus').textContent=''}
+ metalNode.start()
+ $('metalStatus').textContent='Écoute · '+['Air','Immersion','Hydrophone'][i]
+ }catch(e){$('metalStatus').textContent='Lecture indisponible sur ce navigateur.'}
+}
 function scenario(){
  let [t,d,r,s,b]=controls.map(k=>+$(k).value)
  depth=d
@@ -97,11 +166,12 @@ function scenario(){
  $('delay').textContent=(1000*l/c).toFixed(1)+' ms to receiver · '+(20*Math.log10(paths[0].lo)).toFixed(1)+' dB direct level at 250 Hz relative to 250 m'
  $('echo').textContent='Surface +'+(1000*delays[1]).toFixed(1)+' ms · Bottom '+(b?'+'+(1000*delays[2]).toFixed(1)+' ms':'off')
  draw(swim)
+ scheduleMetal()
  clearTimeout(timer)
  if(selected)timer=setTimeout(render,100)
 }
-function render(){
- let x=selected.samples,y=new Float32Array(x.length),low=new Float32Array(x.length)
+function propagate(x){
+ let y=new Float32Array(x.length),low=new Float32Array(x.length)
  for(let i=0;i<x.length;i++)low[i]=.4*x[i]+.6*(low[i-1]||0)
  for(let {samples,lo,hi} of params.paths){
  for(let j=0;j<x.length-samples;j++)y[j+samples]+=low[j]*lo+(x[j]-low[j])*hi
@@ -109,6 +179,10 @@ function render(){
  let max=1
  for(let v of y)max=Math.max(max,Math.abs(v))
  if(max>1)for(let i=0;i<y.length;i++)y[i]/=max
+ return y
+}
+function render(){
+ let y=propagate(selected.samples)
  rendered=y
  if(node&&wet)start(clock())
  let rows=analyze(y,true).rows,pen=$('spec2').getContext('2d')
