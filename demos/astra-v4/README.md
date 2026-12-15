@@ -1,8 +1,8 @@
-# ASTRA Ocean V4 — Propagation du chant des baleines
+# whale-it — How the Ocean Changes Whale Song
 
 [Ouvrir la démo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/astra-v4/index.html) · [Consulter le code](./index.html) · [Revenir au portfolio](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/#astra-ocean)
 
-Comment distinguer une répétition dans un chant d’un écho produit par le milieu ? ASTRA Ocean permet de comparer le signal enregistré à une simulation de sa propagation. L’analyse des motifs utilise toujours le signal original pour éviter de compter les échos ajoutés comme de nouvelles vocalisations.
+Comment distinguer une répétition dans un chant d’un écho produit par le milieu ? whale-it permet de comparer le signal enregistré à une simulation de sa propagation. L’analyse des motifs utilise toujours le signal original pour éviter de compter les échos ajoutés comme de nouvelles vocalisations.
 
 ## [Tableau de bord de reconstruction](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/astra-v4/index.html#reconstruction)
 
