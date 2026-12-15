@@ -580,6 +580,8 @@ function localize(n){
 function setLanguage(lang){
  language=lang
  document.documentElement.lang=lang
+ document.querySelector('header a[href*="#astra-ocean"]').href=lang==='en'?'../../index-en.html?v=dual#astra-ocean':'../../index.html?v=dual#astra-ocean'
+ try{let url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
  $('bronze').lang=$('reconstruction').lang=lang
  for(let button of $('langSwitch').children)button.setAttribute('aria-pressed',button.lang===lang)
  localize(document.querySelector('main'));localize(document.querySelector('title'))
