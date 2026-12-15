@@ -4,6 +4,22 @@
 
 Comment distinguer une répétition dans un chant d’un écho produit par le milieu ? ASTRA Ocean permet de comparer le signal enregistré à une simulation de sa propagation. L’analyse des motifs utilise toujours le signal original pour éviter de compter les échos ajoutés comme de nouvelles vocalisations.
 
+## [Tableau de bord de reconstruction](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/astra-v4/index.html#reconstruction)
+
+Sur l’extrait NOAA de 10,5 à 15,5 s ou les cinq premières secondes d’un fichier importé, le tableau compare la référence, le signal reçu, la reconstruction et le résidu (référence moins reconstruction). Les pistes partagent le même curseur. Les mesures sont exportables en JSON.
+
+Le simulateur conserve la queue des échos pour inverser le canal. Le lecteur et les mesures se limitent à la durée de la référence. Le bruit blanc uniforme ajouté est reproductible. Son SNR est défini par rapport au signal propagé. Dans le tableau, le SNR mesure au contraire l’erreur totale par rapport à la référence, y compris la perte de niveau et les échos.
+
+| Méthode | Principe et limite |
+| --- | --- |
+| Wiener | Inversion fréquentielle régularisée du canal simulé connu. Augmenter la régularisation limite l’amplification du bruit mais atténue aussi le signal. |
+| Autoencodeur | Réseau 9–5–9 à poids partagés sur des fenêtres glissantes, avec moyenne des estimations superposées. Il apprend à réduire le bruit sur 50 000 fenêtres synthétiques de sinusoïdes et d’harmoniques. Il n’a pas appris à inverser les échos. |
+| Hybride | Wiener suivi du même débruiteur. La physique intervient dans le filtre. Le réseau est entraîné séparément. |
+
+Pour reproduire l’entraînement, exécutez [train_reconstruction.py](./train_reconstruction.py) avec NumPy et scikit-learn. Le script évalue 5 000 fenêtres synthétiques supplémentaires et affiche les poids. Le navigateur utilise des poids intégrés.
+
+Les résultats concernent un canal connu. La similarité spectrale est un cosinus des amplitudes des spectrogrammes. La stabilité des pics compare les fréquences dominantes à une case près sur les tranches dépassant 8 % du pic global. Même des scores parfaits indiqueraient seulement la récupération de l’enregistrement de départ. La propagation réelle avant l’enregistrement reste inconnue.
+
 ## Essai en une minute
 
 1. Sélectionnez **Deep**. Sous **Replay the same 5 seconds**, écoutez **Original**, puis **Simulated**. Les deux boutons rejouent le passage de 10,5 à 15,5 secondes de l’extrait fourni.
