@@ -18,6 +18,56 @@ stats:['The simulator generates 240 points by numerical integration and bisectio
 tests:['On 120 synthetic paired trials at σ = 0.02, mean absolute errors were 0.33 percentage points of narrowing and 0.0068 resistance units. Both solvers share the same assumptions.','Sur 120 essais synthétiques avec deux signaux et σ = 0,02, les erreurs absolues moyennes sont de 0,33 point de sténose et 0,0068 unité de résistance. Les deux solveurs partagent les mêmes hypothèses.'],
 read:['Read the protocol on GitHub','Lire le protocole sur GitHub'],
 warning:['Educational simulation · Relative units · No patient data or clinical validation. These estimates cannot guide medical care.','Simulation pédagogique · Unités relatives · Aucune donnée patient ni validation clinique. Ces estimations ne permettent pas de guider des soins.']}
+Object.assign(labels,{
+intro:['V2 starts with an artery and predicts blood flow. Here you start with a simulated heartbeat and work backwards to find how narrow the artery is and how strongly smaller vessels resist flow.','Dans la V2, on choisit une artère pour calculer son débit. Ici, on part d’un battement simulé pour retrouver le rétrécissement de l’artère et la résistance des petits vaisseaux en aval.'],
+start:['GUIDED EXPERIMENT','EXPÉRIENCE GUIDÉE'],
+experiment:['How much evidence do we need?','Combien de mesures faut-il ?'],
+walk:['Select each step to give the model more information about the same artery. Each number counts the combinations of narrowing and resistance that fit almost as well as the best estimate.','Sélectionnez chaque étape pour fournir davantage de mesures sur la même artère. Chaque nombre indique combien de couples sténose–résistance reproduisent presque aussi bien les mesures que la meilleure estimation.'],
+go:['See the estimated artery ↓','Voir l’artère estimée ↓'],learnlink:['How the model works ↓','Comprendre le modèle ↓'],
+waveGuide:['Orange shows the simulated recording with measurement noise. Green shows the flow predicted from the estimated artery. Watch the peak during relaxation, when most of the simulated flow occurs.','En orange, le signal simulé avec le bruit de mesure. En vert, le débit calculé à partir de l’artère estimée. Observez le pic pendant le relâchement du cœur, lorsque le débit simulé est le plus élevé.'],
+noiseGuide:['Set noise to zero to test ideal measurements. Increase it to see whether the estimate holds up. The hidden artery stays the same.','Réglez le bruit à zéro pour tester des mesures idéales. Augmentez-le pour voir si le résultat reste stable. L’artère cachée reste la même.'],
+axes:['Each position represents one possible artery. Narrowing increases to the right and downstream resistance increases upward. Green marks close matches. The white ring marks the best fit.','Chaque position décrit une artère possible. La sténose augmente vers la droite et la résistance vers le haut. Les solutions proches sont en vert. Le cercle blanc indique la meilleure estimation.'],
+tip:['A wide range means these measurements leave several explanations open. Even a small waveform error can hide a large error in the artery estimate.','Une plage large indique que plusieurs explications restent possibles. Même si les courbes se ressemblent, la sténose estimée peut être loin de sa valeur initiale.'],
+theory:['03 / Model and interpretation','03 / Modèle et interprétation'],
+why:['Why does pressure help?','Pourquoi ajouter la pression ?'],
+forward:['A tight opening and high resistance farther downstream can both reduce flow. A single flow value rarely tells us which caused the reduction. Sampling the whole beat captures how pressure loss changes as flow rises and falls.','Une ouverture étroite et une forte résistance en aval peuvent toutes deux réduire le débit. Un seul point suffit rarement à en distinguer la cause. Sur un cycle entier, on voit comment la perte de pression varie avec le débit.'],
+brain:['What the neural network learns','Ce que le réseau neuronal apprend'],
+training:['For each candidate narrowing, a physics-informed neural network (PINN) uses 48 hidden units to approximate two pressure-loss coefficients along the artery. It fits the equations at 256 locations. A separate search tests 86 diameters and 101 resistance values against the selected measurements.','Pour chaque sténose possible, un réseau guidé par les lois physiques (PINN) utilise 48 neurones cachés pour estimer deux coefficients de perte de pression le long de l’artère. Il ajuste les équations en 256 positions. Une recherche distincte compare 86 diamètres et 101 résistances aux mesures sélectionnées.'],
+terms:['Q is flow. The known inlet pressure drives it. F accounts for losses proportional to flow and G for losses proportional to its square. Dividing outlet pressure by nonzero flow gives a direct clue to resistance R. This helps separate downstream resistance from narrowing.','Q désigne le débit, entraîné par la pression connue à l’entrée. F décrit les pertes proportionnelles au débit, G celles proportionnelles à son carré. Diviser la pression de sortie par un débit non nul renseigne directement sur la résistance R. On distingue ainsi mieux son effet de celui de la sténose.'],
+check:['How to read the error','Comment lire l’erreur'],
+validation:['The model estimates the artery without seeing 120 of the 240 flow samples. We compare its predictions with those reserved points using root mean square error (RMSE). Lower means a closer match in relative flow units. Reveal the original values to check the artery itself.','Le modèle estime l’artère sans utiliser 120 des 240 points de débit. On mesure ensuite la racine de l’erreur quadratique moyenne (RMSE) sur ces points réservés. Une valeur faible indique un meilleur accord en unités de débit relatif. Révélez les valeurs initiales pour vérifier la géométrie elle-même.'],
+clinic:['What can we conclude?','Que peut-on conclure ?'],
+meaning:['These two curves are simulated blood flow, not an ECG. The model assumes a single rigid vessel and a known inlet signal. Real arteries branch and stretch. This experiment cannot diagnose narrowing in a person or tell whether a stent would help.','Ces courbes représentent un débit sanguin simulé et non un ECG. Le modèle suppose une seule artère rigide et un signal connu à l’entrée. Les artères réelles se ramifient et se déforment. Cette expérience ne permet ni de diagnostiquer une sténose chez une personne ni de décider de poser un stent.'],
+tryV2:['Explore stents, pressure and exercise in V2 →','Explorer le stent, la pression et l’effort dans la V2 →']
+})
+const buttons=[0,1,2].map(i=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{$('sensor').selectedIndex=i;solve()}
+ $('choices').append(b);return b
+})
+function guide(){
+ const m=$('sensor').selectedIndex
+ const names=[t('One instant','Un instant'),t('One cycle','Un cycle'),t('Two signals','Deux signaux')]
+ const notes=[t('First flow sample','Premier point de débit'),t('120 flow samples','120 points de débit'),t('120 flow and pressure pairs','120 couples débit et pression')]
+ buttons.forEach((b,i)=>{
+ b.setAttribute('aria-pressed',m===i)
+ b.innerHTML='<b>'+fits[i].near.length+'</b> <strong>'+(i+1)+' · '+names[i]+'</strong><span>'+notes[i]+'</span>'
+ })
+ $('reading').textContent=[
+ t('Only the first orange point is used. The rest of the trace lets you see what the model missed.','Seul le premier point orange est utilisé. Le reste du tracé permet de voir ce qui échappe au modèle.'),
+ t('Every other flow sample now constrains the fit. Compare the green region on the map with step 1.','Un point de débit sur deux sert maintenant au calcul. Comparez la zone verte à celle de la première étape.'),
+ t('Outlet pressure helps isolate resistance. Compare steps 2 and 3. The best estimate can stay the same even when fewer alternatives remain.','La pression de sortie aide à isoler la résistance. Comparez les étapes 2 et 3. La meilleure estimation peut rester identique même si le nombre de solutions diminue.')
+ ][m]
+ const d=out.best.s/100,h=32*(1-d)
+ $('lumen').setAttribute('d','M2 13H80 C125 13 130 '+(45-h)+' 170 '+(45-h)+' S215 13 260 13 H338 V77 H260 C215 77 210 '+(45+h)+' 170 '+(45+h)+' S125 77 80 77 H2 Z')
+ $('pipeNote').textContent=t('Estimated cross-sectional area remaining at the narrowest point','Section estimée restante au point le plus étroit')+' · '+fmt(100*(1-d)**2,1)+' %. '+t('R describes resistance beyond this segment.','R représente la résistance en aval de ce segment.')
+ $('vessel').setAttribute('aria-label',$('pipeNote').textContent)
+ const rs=out.near.map(p=>p.r)
+ $('ranges').textContent=t('Across close matches, diameter loss spans ','Parmi les solutions proches, la sténose varie de ')+out.near[0].s+'–'+out.near.at(-1).s+' % · R '+fmt(Math.min(...rs))+'–'+fmt(Math.max(...rs))
+ $('v2link').href=$('prev').href
+}
+let fits,cacheKey
+
 let s=65,r=.85,seed=65,reveal=false,data,out,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame=120,last=0
 const fmt=(x,n=2)=>x.toFixed(n).replace('.',t('.',','))
 function canvas(id){
@@ -55,7 +105,13 @@ function answer(){
 }
 function solve(){
  const noise=+$('noise').value/100
- data=observe(s,r,noise,seed);out=invert(data,$('sensor').selectedIndex,noise)
+ const key=[s,r,noise,seed].join('/')
+ if(key!==cacheKey){
+  data=observe(s,r,noise,seed)
+  fits=[0,1,2].map(i=>invert(data,i,noise))
+  cacheKey=key
+ }
+ out=fits[$('sensor').selectedIndex];guide()
  $('sigma').textContent='σ = '+fmt(noise)
  $('s').textContent=out.best.s+' %';$('r').textContent=fmt(out.best.r)
  $('count').textContent=t('Near fits','Solutions proches')+' · '+out.near.length+' / 8 686'
