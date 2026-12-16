@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+<defs>
+<radialGradient id="t" cx=".62" cy=".46" r=".73"><stop stop-color="#f8a698"/><stop offset=".55" stop-color="#e7516d"/><stop offset=".89" stop-color="#8c3059"/><stop offset="1" stop-color="#411e46"/></radialGradient>
+<linearGradient id="b"><stop stop-color="#387898"/><stop offset=".48" stop-color="#bef9fc"/><stop offset="1" stop-color="#397895"/></linearGradient>
+<path id="l" d="M183 44C143 40 95 95 73 154 Q48 218 51 272 Q51 318 91 305 C128 289 178 292 211 266 Q232 245 218 183 C205 135 228 55 183 44Z"/>
+<g id="tree" fill="none" stroke="#adf9fa" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#265674" stroke-width="23" d="M240 110 Q210 134 172 163 L145 206"/>
+<path stroke-width="13" d="M240 110 Q210 134 172 163 L145 206"/>
+<path stroke-width="7" d="M187 153L161 121 162 89 M166 174L117 170 95 192 M146 205L129 232 91 259 M146 204L174 228 171 263 M145 207L108 212"/>
+<path stroke-width="4" d="M163 124L132 123 119 141 M161 108L181 87 M178 142L197 115 M147 172L121 153 M110 177L101 163 M131 231L133 268 M174 231L202 210 M168 223L182 190 M110 212L87 228 M111 245L89 239"/>
+<path stroke-width="2" d="M161 92L148 85 M179 92L181 69 M133 123L136 107 M192 125L193 99 M130 159L112 157 M184 194L198 181 M114 245L111 269 M172 245L191 251 M97 257L83 279 M126 266L132 262 142 277 M86 228L77 221 M93 193L88 208 M199 213L207 228 M135 203L122 192"/>
+</g></defs>
+<g fill="url(#t)" stroke="#ff9b9e" stroke-width="1.6"><use href="#l"/><path transform="translate(480) scale(-1 1)" d="M183 44C143 40 95 95 73 154 Q48 218 51 272 Q51 318 91 305 C128 289 175 290 188 269 C203 244 162 209 205 171 C227 144 227 52 183 44Z"/></g>
+<g fill="none" stroke="#64284a" stroke-width="3" opacity=".6"><path d="M63 187Q146 198 201 152 M67 250Q105 216 163 186 M284 173Q344 242 423 251"/></g>
+<use href="#tree"/><use href="#tree" transform="translate(480) scale(-1 1)"/>
+<rect x="225" y="12" width="30" height="106" rx="8" fill="url(#b)"/><path stroke="#346385" stroke-width="3" opacity=".55" d="M226 24h28m-28 10h28m-28 10h28m-28 10h28m-28 10h28m-28 10h28m-28 10h28m-28 10h28"/>
+</svg>

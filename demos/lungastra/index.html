@@ -1,0 +1,27 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lungastra</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 4% 60px;background:radial-gradient(ellipse at 10% 12%,#302037,transparent 42%),#0b101b;color:#f8f6fa;font:16px/1.5 system-ui;--mint:#76e5d0;--rose:#ffa69a;--edge:#343749}nav,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid var(--edge)}nav strong{font-size:21px;margin-right:auto}nav strong span,output,.rose{color:var(--rose)}a,summary,small,.mint{color:var(--mint)}a{text-underline-offset:4px}small{font:600 13px monospace;letter-spacing:1px}header{margin:34px 0 20px;max-width:800px}h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}h2{font-size:23px;letter-spacing:-.035em;margin:8px 0}p{color:#c4cadd;margin:8px 0 16px}.tabs{justify-content:flex-start;gap:8px;margin:16px 0}button,select{background:#24293c;color:inherit;padding:12px 15px;border:1px solid #424860;border-radius:12px;cursor:pointer;font:600 15px system-ui;max-width:100%}button[aria-pressed=true],.primary{background:var(--mint);color:#082023}button:hover{border-color:var(--mint)}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}article,aside,details{min-width:0;border-radius:21px;border:1px solid var(--edge);background:#161925;padding:22px}section,details{margin-top:16px}label{display:block;font-weight:600;margin:16px 0 4px}output{float:right}input{width:100%;accent-color:var(--mint);margin:12px 0}aside p,.note,footer{font-size:14px;color:#b8c2d6}.stage{position:relative;background:radial-gradient(ellipse,#41223d,#101421 70%);border-radius:16px;overflow:hidden}.stage img{width:100%;height:265px;display:block;transform-origin:50% 8%}.stage canvas{position:absolute;inset:0;height:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stats div,.box{background:#0e1321;padding:13px;border-radius:13px;font-size:14px;color:#c3cade}.stats b{font-size:23px;display:block;color:var(--mint)}canvas{display:block;width:100%;height:118px;margin:0}summary{cursor:pointer;font-weight:bold}.box{border-left:3px solid var(--mint);margin-top:14px}footer{margin-top:22px}#loop{height:230px}.eq{font:18px monospace;color:var(--mint);margin:18px 0}select{width:100%}
+@media(max-width:800px){.grid{grid-template-columns:1fr}article,aside,details{padding:15px}nav{font-size:14px;gap:9px}nav strong{width:100%}.stats div{padding:8px;font-size:12px}.stats b{font-size:18px}.stage img{height:205px}button{padding:11px;font-size:14px}.tabs button{flex:auto}}
+</style>
+<nav><strong><span>≈</span> Lungastra</strong><a id="back">Portfolio</a><a id="heart">Cardiastre</a><button id="lang"></button></nav>
+<header><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><a href="#inverse" data-t="jump"></a></header>
+<div id="cases" class="tabs"></div>
+<main class="grid"><article>
+<div class="row"><small id="phase"></small><button id="play"></button></div>
+<div class="stage"><img id="lungs" src="lungs.svg" alt=""><canvas id="air"></canvas></div>
+<div class="stats"><div><span data-t="vt"></span><b id="vt"></b>mL</div><div><span data-t="minute"></span><b id="minute"></b>L/min</div><div><span data-t="tau"></span><b id="tau"></b>s</div></div>
+<div class="row"><b data-t="vol"></b><output id="v"></output></div><canvas id="volume"></canvas>
+<div class="row"><b data-t="flow"></b><output id="q"></output></div><canvas id="flow"></canvas>
+<label><output id="sec"></output><span data-t="cursor"></span><input id="time" type="range" min="0" max="299"></label>
+<p class="note" data-t="legend"></p>
+</article><aside><small data-t="controls"></small><h2 data-t="change"></h2>
+<div id="sliders"></div><button id="reset" data-t="reset"></button>
+<div class="box" id="reading"></div><h2 data-t="loop"></h2><canvas id="loop"></canvas><p class="note" data-t="loopInfo"></p><button id="save" data-t="save"></button></aside></main>
+<section class="grid" id="inverse"><article><small data-t="inv"></small><h2 data-t="unknown"></h2><p data-t="why"></p><div class="tabs"><button id="hiddenCase" class="primary" data-t="new"></button><button id="use" data-t="use"></button></div>
+<label><span data-t="available"></span><select id="mode"><option data-t="relative"></option><option data-t="absolute"></option></select></label>
+<label><output id="noiseVal"></output><span data-t="noise"></span><input id="noise" type="range" min="0" max="20" value="0"></label>
+<p class="note" data-t="compare"></p><canvas id="prediction"></canvas>
+</article><aside><small data-t="result"></small><h2 data-t="best"></h2><div class="stats"><div>R<b id="rr"></b></div><div>C<b id="cc"></b></div><div>RMSE<b id="error"></b></div></div><p id="units" class="note"></p><div class="box" id="finding"></div><div class="tabs"><button id="show"></button></div><p id="answer"></p><p class="note" data-t="limit"></p></aside></section>
+<details open><summary data-t="method"></summary><div class="eq">P(t) = R · Q(t) + V(t) / C<br>Q = dV/dt &nbsp;·&nbsp; τ = R · C</div><p data-t="theory"></p><p data-t="inverseInfo"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/lungastra#readme" data-t="read"></a></details>
+<footer data-t="disclaimer"></footer>
+<script src="model.js"></script><script src="app.js"></script></html>

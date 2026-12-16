@@ -88,9 +88,9 @@ function solve(){
 }
 function translate(){
  document.documentElement.lang=en?'en':'fr'
- document.title='Pulmastre · '+t(...words.title)
+ document.title='Lungastra · '+t(...words.title)
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(...words[e.dataset.t]))
- $('lang').textContent=en?'FR':'EN';$('back').href='../../portfolio-v2'+(en?'-en':'')+'.html#pulmastre'
+ $('lang').textContent=en?'FR':'EN';$('back').href='../../portfolio-v2'+(en?'-en':'')+'.html#lungastra'
  $('heart').href='../cardiastre-v2/index.html?lang='+document.documentElement.lang
  $('lungs').alt=t('Poumons et arbre bronchique','Lungs and bronchial tree')
  $('cases').innerHTML=titles.map(a=>'<button>'+t(...a)+'</button>').join('')
@@ -109,7 +109,7 @@ $('hiddenCase').onclick=()=>{hidden=settings.map(([,min,max,step])=>min+step*Mat
 $('use').onclick=()=>{hidden=params.slice();reveal=false;solve()}
 $('save').onclick=()=>{
  const rows=['seconds,pressure_cmH2O,volume_L,flow_L_s,reference_volume_L,reference_flow_L_s,R,C_ml,bpm',...drive.map((p,i)=>[60*i/N/params[2],p,sim.volume[i],sim.flow[i],base.volume[i],base.flow[i],...params].join(','))]
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='pulmastre.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='lungastra.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 translate();window.onresize=()=>{draw();solve()}
 function tick(now){if(playing&&last){phase=(phase+Math.min(100,now-last)*params[2]*N/60000)%N;draw()}last=now;requestAnimationFrame(tick)}
