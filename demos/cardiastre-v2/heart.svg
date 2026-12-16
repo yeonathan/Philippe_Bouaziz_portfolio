@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 320">
+<defs>
+<radialGradient id="muscle" cx=".62" cy=".35" r=".7"><stop stop-color="#ff9a86"/><stop offset=".35" stop-color="#f5525e"/><stop offset=".74" stop-color="#ad2247"/><stop offset="1" stop-color="#401533"/></radialGradient>
+<linearGradient id="red"><stop stop-color="#741730"/><stop offset=".43" stop-color="#ff786b"/><stop offset="1" stop-color="#b52d4a"/></linearGradient>
+<linearGradient id="vein" x2=".95" y2=".2"><stop stop-color="#304487"/><stop offset=".44" stop-color="#9daff3"/><stop offset="1" stop-color="#4c508d"/></linearGradient>
+<path id="v" d="M170 112Q153 127 160 148C175 179 205 190 210 223Q217 262 239 274M163 151Q200 149 231 130M182 178Q205 180 246 162M205 211Q226 212 259 200M213 241Q222 232 252 239M190 191Q180 214 197 246M161 145Q128 154 96 181T72 221M130 160Q126 185 97 202T106 242M162 150Q146 177 155 206T149 256"/>
+</defs>
+<g fill="none" stroke-linecap="round">
+<path stroke="#514477" stroke-width="31" d="M82 34L88 221M64 94L233 87"/>
+<path stroke="url(#red)" stroke-width="17" d="M124 68L109 23M150 59L148 16M174 54L191 24"/>
+<path stroke="url(#red)" stroke-width="40" d="M111 128C81 27 206 13 206 94L197 156"/>
+<path stroke="#ffb399" opacity=".6" stroke-width="3" d="M100 97C103 40 170 27 194 59"/>
+<path stroke="#9e3654" stroke-width="19" d="M88 118L48 122M89 142L51 150M202 113L253 100M204 132L260 126"/>
+</g>
+<path fill="url(#muscle)" d="M80 105C52 115 45 169 66 208C86 252 146 267 212 292Q258 305 263 260C277 195 247 100 195 100Q161 92 143 122Q107 86 80 105"/>
+<path fill="#681733" opacity=".38" d="M79 222Q83 165 158 137Q121 136 120 103Q58 105 63 182Z"/>
+<path fill="url(#vein)" d="M111 151Q142 130 141 87Q147 66 172 76C200 86 212 62 242 61L248 88C198 87 180 134 165 150Q145 170 111 151"/>
+<path fill="url(#muscle)" d="M111 134C112 82 44 66 44 144Q46 194 82 164Z"/>
+<path fill="url(#red)" d="M173 138Q190 93 214 107Q237 117 221 132L198 134Z"/>
+<g fill="none" stroke-linecap="round">
+<use href="#v" stroke="#761835" stroke-width="8"/><use href="#v" stroke="#ffb29c" stroke-width="3"/>
+<path stroke="#ffdad0" opacity=".65" stroke-width="1.5" d="M218 202L238 183M229 180L240 186M194 150L206 161M199 237L181 259M154 205L171 239M147 185L123 221L130 246M107 202L89 219M77 128L63 150"/>
+<path stroke="#ffe0a2" stroke-width="5" d="M160 148C175 179 205 190 210 223Q217 262 239 274"/>
+<circle cx="194" cy="191" r="13" stroke="white" stroke-width="2"/><circle cx="194" cy="191" r="4" fill="white"/>
+</g></svg>

@@ -1,0 +1,293 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cardiastre V2 · Circulation coronaire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8f3f5;background:radial-gradient(ellipse at 25% 0,#2b192c,transparent 54%),#0c101b;font:16px/1.53 system-ui,sans-serif;--line:#393443;--peach:#ff938a;--mint:#70e1d0;--soft:#c4becc}main{max-width:1180px;width:93%;margin:auto}header,.row,.tools,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid var(--line)}.brand{font-size:21px;letter-spacing:-.7px;font-weight:750}.brand svg{vertical-align:middle;margin-right:8px}a{color:var(--mint);text-underline-offset:4px}button,select{cursor:pointer;border:1px solid #494252;background:#211f30;color:inherit;font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;min-height:43px}button:hover,select:hover{border-color:var(--peach)}:focus-visible{outline:3px solid #ffd593;outline-offset:3px}button[aria-pressed=true],.primary{background:var(--peach);color:#27121b;border-color:transparent}.tabs{gap:4px;justify-content:flex-start}.tabs button{padding:8px 12px}.intro{padding:34px 0 22px}small,.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.6px;color:var(--peach);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.4vw,59px);letter-spacing:-.055em;line-height:1.1;margin:8px 0 14px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px;margin:12px 0 5px}p,summary{color:var(--soft)}.intro p{max-width:810px}.workspace{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(316px,1fr);gap:18px}article,aside,details{min-width:0;background:#161824;border:1px solid var(--line);border-radius:22px;padding:22px}.stage{background:linear-gradient(145deg,#241a29,#101624 68%)}.visual{display:grid;grid-template-columns:34% 66%;align-items:center;margin:15px 0 5px}.anatomy{position:relative;text-align:center;background:radial-gradient(ellipse,#ba2c4730,transparent 70%)}.anatomy img{display:block;width:100%;transform-origin:50% 40%;will-change:transform}.artery{min-width:0}.artery p{font-size:13px;color:#fed8b1}canvas{display:block;width:100%}#tube{aspect-ratio:2/1}#plot{height:160px}.numbers,.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.numbers{border-block:1px solid var(--line);padding:16px 0;margin:13px 0 18px}.numbers b{display:block;font-size:clamp(22px,2.4vw,36px);line-height:1.25;font-variant-numeric:tabular-nums}.numbers span,.note,footer{font-size:14px;color:var(--soft)}#flow,#afterVal{color:var(--mint)}#rate{color:var(--peach)}.tools{justify-content:flex-start}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:5px}.legend i{display:inline-block;width:23px;border-top:3px solid var(--mint);vertical-align:middle;margin-right:5px}.legend .base{border-top:2px dashed #ffac89}aside label{display:block;margin:17px 0 0;font-weight:600}output{color:var(--peach);float:right;font-variant-numeric:tabular-nums}input[type=range],select{display:block;width:100%;margin:7px 0;accent-color:var(--peach)}input[type=range]{height:26px}.switch{display:flex;align-items:center;gap:9px}.switch input{width:20px;height:20px;accent-color:var(--mint)}.box{background:#102932;color:#aaede2;padding:14px;border-radius:12px;font-size:15px;margin-top:14px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}.lower{margin:18px 0}.three{margin:14px 0}.three div{background:#1e2030;border-radius:15px;padding:16px}.three p,details p{font-size:15px}.three h3{margin-top:0;color:#ffb5a6}summary{font-weight:bold;cursor:pointer;color:var(--mint)}details{margin-top:14px}details p{margin:10px 0}footer{padding:20px 0 38px}#message{font-size:14px;margin-top:10px}.tools button{flex-grow:1}.presets{margin-bottom:20px;gap:7px}.presets button{border-radius:25px}#notice{font-size:13px;color:#dfb9b8;margin-top:12px}#phase{font:600 13px monospace;color:#ffd69e}.footlinks{display:flex;flex-wrap:wrap;gap:16px;margin:15px 0}#profile{margin-top:10px}
+@media(max-width:890px){.workspace,.three{grid-template-columns:1fr}.stage,aside,article,details{padding:16px}.three{gap:8px}.visual{grid-template-columns:30% 70%}.intro{padding-top:23px}.numbers{gap:6px}.numbers span{font-size:12px}.tabs button{font-size:13px}.brand{font-size:18px}header{padding:13px 0}.brand svg{width:30px}.tools{gap:6px}.anatomy{margin-left:-10px}#plot{height:135px}.artery p{font-size:12px}.presets{display:grid;grid-template-columns:1fr 1fr}.presets button{font-size:12px;padding:8px 4px}header a{font-size:14px}.presets{position:relative}.row h2{font-size:19px}}
+.explore{margin-left:auto;font-weight:650;font-size:15px}.labgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;margin-top:22px}.labgrid>div{min-width:0}.labpanel{padding:18px;border-radius:16px;background:#202333}.labpanel label{display:block;font-weight:600;margin:12px 0}.labpanel label:first-child{margin-top:0}.labpanel label.switch{display:flex}.lead{max-width:780px;margin-top:8px}.legend .refDots{width:9px;height:9px;border-radius:50%;border:2px solid #fff0cd}#profileChart{height:270px}#pinn{background:linear-gradient(115deg,#161824,#11242d);scroll-margin-top:12px}.labfoot{margin-top:15px}.labfoot p{max-width:660px}#err{color:var(--mint)}#readings b{font-size:clamp(20px,2.4vw,32px)}.labgrid .legend{margin-top:12px}#controls{scroll-margin-top:15px}
+@media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
+</style>
+<main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
+<div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p id="notice" data-t="notice"></p></div>
+<div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
+<div class="workspace"><article class="stage">
+<div class="row"><small data-t="live"></small><span id="phase"></span></div>
+<div class="visual"><div class="anatomy"><img id="heart" alt="" src="heart.svg"></div><div class="artery"><p id="lumen"></p><canvas id="tube" width="900" height="450"></canvas></div></div>
+<div class="numbers"><div><span data-t="hr"></span><b id="rate"></b></div><div><span data-t="area"></span><b id="section"></b></div><div><span data-t="flow"></span><b id="flow"></b></div></div>
+<div class="row"><h2 data-t="pulse"></h2><small data-t="cycle"></small></div>
+<div class="legend"><span><i class="base"></i><span data-t="before"></span></span><span><i></i><span data-t="active"></span></span></div>
+<canvas id="plot"></canvas><p class="note" style="margin-bottom:14px" id="axis"></p><div class="tools"><button id="pause"></button><button id="audio" aria-pressed="false"></button></div><p class="note" id="message" data-t="sound"></p>
+</article>
+<aside id="controls"><div class="row"><h2 data-t="adjust"></h2><button id="reset" data-t="reset"></button></div>
+<label><output id="diam"></output><span data-t="narrow"></span><input id="sten" type="range" min="0" max="90" value="65" step="1"></label>
+<p class="note" data-t="deposit"></p>
+<label class="switch"><input type="checkbox" id="stent"><span data-t="metal"></span></label>
+<p class="note" id="res"></p><hr>
+<label><output id="bpm"></output><span data-t="initial"></span><input type="range" id="freq" min="50" max="140" step="1" value="76"></label>
+<label><span data-t="effort"></span><select id="load"><option value="1" data-t="rest"></option><option value="2" data-t="eff"></option></select></label>
+<label><span data-t="meds"></span><select id="med"><option value="none" data-t="none"></option><option value="beta" data-t="beta"></option><option value="stat" data-t="stat"></option><option value="anti" data-t="anti"></option></select></label>
+<p class="box" id="explain"></p>
+</aside></div>
+<article class="lower" id="pinn">
+<div class="row"><small data-t="network"></small><a href="#controls" data-t="edit"></a></div>
+<h2 data-t="question"></h2>
+<p class="lead" data-t="lead"></p>
+<div class="labgrid">
+<div>
+<div class="tabs" id="profileMode"><button data-t="pressure" aria-pressed="true"></button><button data-t="speed" aria-pressed="false"></button></div>
+<div class="legend"><span><i></i>PINN</span><span><i class="refDots"></i><span data-t="numeric"></span></span><span><i class="base"></i><span data-t="bare"></span></span></div>
+<canvas id="profileChart" height="270" role="img"></canvas>
+<p class="note" data-t="position"></p>
+</div>
+<div class="labpanel">
+<label><output id="sampleText"></output><span data-t="sample"></span><input id="sample" type="range" min="0" max="239" value="108"></label>
+<div class="tabs"><button id="sys" data-t="sys"></button><button id="dia" data-t="dia"></button></div>
+<label><span data-t="widthNN"></span><select id="widthNN"><option>32</option><option>48</option><option selected>64</option></select></label>
+<label class="switch"><input type="checkbox" id="paired"><span data-t="metal"></span></label>
+<p class="note" id="condition"></p>
+</div></div>
+<div class="numbers" id="readings"><div><span data-t="loss"></span><b id="drop"></b></div><div><span data-t="jet"></span><b id="speedUp"></b></div><div><span data-t="error"></span><b id="err"></b></div></div>
+<p class="box" id="finding"></p>
+<div class="row labfoot"><p class="note" data-t="errorNote"></p><button id="saveProfile" data-t="saveProfile"></button></div>
+</article>
+<article class="lower"><small data-t="compare"></small><h2 id="comparison"></h2><p id="interpret"></p>
+<div class="three"><div><h3 data-t="why"></h3><p data-t="whyText"></p></div><div><h3 data-t="lipid"></h3><p data-t="lipidText"></p></div><div><h3 data-t="scope"></h3><p data-t="scopeText"></p></div></div>
+<button id="export" data-t="export"></button></article>
+<details><summary data-t="model"></summary><p data-t="method"></p><h3 data-t="tech"></h3><p data-t="training"></p><p data-t="equation"></p><p data-t="validate"></p><p data-t="math"></p><p data-t="limits"></p><h3 data-t="sources"></h3>
+<div class="footlinks"><a href="https://www.nhlbi.nih.gov/health/atherosclerosis" data-t="ref1"></a><a href="https://www.nhlbi.nih.gov/health/stents" data-t="ref2"></a><a href="https://doi.org/10.1093/eurheartj/ehae177" data-t="ref3"></a></div>
+</details><footer>Cardiastre V2 · Philippe Bouaziz · <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v2">GitHub</a></footer></main>
+<script src="pinn.js"></script><script>
+const words={
+lab:['Physiologie · Simulation interactive','Physiology · Interactive simulation'],
+title:['Comment le sang irrigue-t-il le cœur ?','How does blood reach the heart muscle?'],
+intro:['Suivez un battement dans une artère coronaire gauche. Faites varier la plaque d’athérome, puis comparez le passage du sang avec et sans stent.','Follow a heartbeat through a left coronary artery. Change the plaque burden and compare blood flow with and without a stent.'],
+notice:['Modèle pédagogique fictif, sans valeur diagnostique. Ne modifiez aucun traitement à partir de cette simulation.','Illustrative model with no diagnostic use. Never change treatment based on this simulation.'],
+healthy:['Artère libre','Open artery'],plaque:['Plaque d’athérome','Plaque'],stented:['Avec stent','With stent'],exercise:['À l’effort','Exercise'],
+live:['01 / Circulation coronaire','01 / Coronary circulation'],hr:['Battements/min','Beats/min'],area:['Section ouverte','Open area'],flow:['Débit relatif','Relative flow'],
+pulse:['Débit au fil du battement','Flow during one beat'],cycle:['1 cycle','1 cycle'],before:['Sans intervention','No intervention'],active:['Réglages actuels','Current settings'],
+sound:['Son synthétique du premier et du second bruit cardiaque. Seul le rythme change.','Synthesized first and second heart sounds. Only their timing changes.'],
+adjust:['Paramètres','Controls'],reset:['Réinitialiser','Reset'],narrow:['Sténose initiale','Initial stenosis'],deposit:['Réduction du diamètre par la plaque jaune. Ce pourcentage ne représente pas le taux de cholestérol sanguin.','Diameter reduction caused by the yellow plaque. This percentage is unrelated to a blood cholesterol reading.'],
+metal:['Simuler la pose d’un stent','Simulate stent placement'],initial:['Fréquence de départ','Starting heart rate'],effort:['Activité','Activity'],rest:['Repos','Rest'],eff:['Effort simulé','Simulated exercise'],meds:['Traitement étudié','Treatment focus'],none:['Aucun médicament simulé','No medication simulated'],beta:['Bêtabloquant · rythme','Beta blocker · rate'],stat:['Statine · cholestérol LDL','Statin · LDL cholesterol'],anti:['Antiagrégant · plaquettes','Antiplatelet · platelets'],
+compare:['02 / Comparaison à activité identique','02 / Comparison at the same activity level'],why:['Pourquoi deux phases ?','Why two phases?'],whyText:['Pendant la systole, la contraction du ventricule gauche comprime les petits vaisseaux. Une grande partie de la perfusion du muscle gauche se produit pendant le relâchement, en diastole.','During systole the contracting left ventricle compresses small vessels. Much of the blood supply to the left ventricular muscle arrives during relaxation, in diastole.'],
+lipid:['Plaque et cholestérol','Plaque and cholesterol'],lipidText:['La plaque se forme dans la paroi. Elle contient notamment des lipides, des cellules inflammatoires et du tissu fibreux. Le stent repousse la plaque et soutient le passage ouvert.','Plaque builds up in the vessel wall and contains lipids, inflammatory cells and fibrous tissue. A stent pushes plaque aside and supports the open lumen.'],
+scope:['Comment lire les chiffres ?','What do the numbers mean?'],scopeText:['100 % correspond au débit moyen simulé sans sténose, à la même activité et au même rythme de départ. La section est une surface. Une réduction du diamètre de 50 % ne laisse que 25 % de la surface.','100% is the simulated mean flow without narrowing at the same activity level and starting rate. A 50% diameter reduction leaves only 25% of the original cross-sectional area.'],
+export:['Télécharger la comparaison · CSV','Download comparison · CSV'],model:['Hypothèses, limites et sources','Assumptions, limitations and sources'],
+method:['Artère circulaire idéalisée. Pour une sténose s en fraction du diamètre, la section relative vaut A = (1 − s)². La perte de pression est représentée par un terme linéaire et un terme quadratique. Le débit positif q résout P = [R + 0,003 (1/A² − 1)] q + 0,01 (1/A − 1)² q². Les quantités sont sans unité.','Idealized circular vessel. For fractional diameter narrowing s, relative area A = (1 − s)². A linear and a quadratic term represent pressure loss. Positive flow q solves P = [R + 0.003 (1/A² − 1)] q + 0.01 (1/A − 1)² q². Quantities are dimensionless.'],
+math:['P₀ est une impulsion périodique stylisée, plus forte en diastole. La moyenne est calculée sur 240 points. À l’effort, R passe de 1 à 0,5 et la fréquence augmente de 30 battements/min. Le bêtabloquant réduit ici la fréquence de 15 %. Le stent ramène la sténose à 10 % au maximum. Ces valeurs sont des hypothèses de démonstration.','P₀ is a stylized pulse, higher in diastole. The mean uses 240 samples. Exercise changes R from 1 to 0.5 and adds 30 beats/min. The beta blocker reduces the simulated rate by 15%. The stent limits residual stenosis to 10%. These values are illustrative assumptions.'],
+limits:['Les points rouges illustrent le flux et accélèrent dans le passage étroit. Leur mouvement est schématique. Ce modèle ne calcule ni FFR clinique, ni risque d’infarctus, ni indication de stent. Il omet notamment l’autorégulation, la pression individuelle, les collatérales et les complications. Les références décrivent la physiologie et les soins, sans valider ces coefficients.','Red particles illustrate flow and speed up in the narrow lumen. Their motion is schematic. This model does not calculate clinical FFR, heart attack risk or need for a stent. It omits autoregulation, individual blood pressure, collateral vessels and complications. References provide medical context and do not validate the coefficients.'],
+sources:['Pour approfondir','Further reading'],ref1:['Athérosclérose · NHLBI','Atherosclerosis · NHLBI'],ref2:['Stents · NHLBI','Stents · NHLBI'],ref3:['Syndromes coronariens chroniques · ESC 2024','Chronic coronary syndromes · ESC 2024'],
+noneText:['Activez le stent pour isoler son effet mécanique. Puis passez à l’effort pour observer la limite de débit dans une artère rétrécie.','Enable the stent to isolate its mechanical effect. Then switch to exercise to see how narrowing limits flow.'],
+betaText:['Le bêtabloquant ralentit ici le rythme de 15 % à titre illustratif. La diastole dure plus longtemps. Les effets sur la pression, la contraction et la demande en oxygène ne sont pas modélisés.','The beta blocker illustrates a 15% reduction in rate. Diastole lasts longer. Blood pressure, contractility and oxygen demand effects are omitted.'],
+statText:['Les statines réduisent le LDL et contribuent à stabiliser les plaques dans le temps. Aucun changement instantané du diamètre ou du débit n’est simulé.','Statins lower LDL and help stabilize plaques over time. No immediate diameter or flow change is simulated.'],
+antiText:['Les antiagrégants réduisent l’agrégation des plaquettes et le risque de formation de caillots, notamment après un stent. La coagulation et le risque de saignement ne sont pas simulés.','Antiplatelets reduce platelet aggregation and clot formation, including after stenting. Clotting and bleeding risk are outside this model.']
+}
+Object.assign(words,{"network": ["02 / Laboratoire IA · PINN 1D", "02 / AI lab · 1D PINN"], "edit": ["Modifier la sténose ↑", "Change stenosis ↑"], "question": ["Que se passe-t-il au niveau de la plaque ?", "What happens at the narrowing?"], "lead": ["Choisissez un instant du cycle. Le réseau calcule le profil le long de l’artère. Les points clairs donnent la solution numérique indépendante. Les courbes peuvent se superposer.", "Pick a moment in the cycle. The network computes a profile along the artery. Light dots show an independent numerical solution. The curves may overlap."], "pressure": ["Pression", "Pressure"], "speed": ["Vitesse", "Velocity"], "numeric": ["Solveur numérique", "Numerical solver"], "bare": ["Sans intervention", "No intervention"], "position": ["Distance le long de l’artère, de l’entrée à la sortie. Valeurs en unités arbitraires. La bande centrale délimite la zone étudiée.", "Distance along the artery from inlet to outlet. Values in arbitrary units. The central band marks the region of interest."], "sample": ["Instant du cycle", "Cycle phase"], "sys": ["Mi-systole", "Mid-systole"], "dia": ["Pic diastolique", "Diastolic peak"], "widthNN": ["Neurones cachés", "Hidden neurons"], "loss": ["Perte de pression relative", "Relative pressure loss"], "jet": ["Vitesse au centre / entrée", "Center / inlet velocity"], "error": ["Écart maximal de pression", "Max. pressure difference"], "errorNote": ["Écart maximal entre réseau et solveur sur 129 positions, en % de la pression d’entrée à cet instant. Leur accord mesure la précision du calcul, sans valider le modèle chez un patient.", "Maximum network–solver difference at 129 positions as a percentage of inlet pressure at this phase. Agreement measures numerical accuracy only, without clinical validation."], "saveProfile": ["Exporter le profil · CSV", "Export profile · CSV"], "link": ["Explorer le PINN 1D ↓", "Explore the 1D PINN ↓"], "tech": ["Comment le réseau apprend-il ?", "How does the network learn?"], "training": ["Le navigateur ajuste un réseau à une couche cachée tanh, avec centres fixes, terme linéaire et deux sorties. Seuls les poids de sortie sont entraînés, par moindres carrés sur les dérivées en 256 positions. Aucune mesure de patient ni solution de référence ne sert à l’entraînement.", "The browser fits a single tanh hidden layer with fixed centers, a linear term and two outputs. Only output weights are trained, using least squares on derivatives at 256 points. No patient measurements or reference solutions enter training."], "validate": ["En parallèle, le solveur intègre les résistances par la méthode du point milieu sur 2 048 intervalles puis cherche le débit par dichotomie. Les deux méthodes partagent la même géométrie et les mêmes hypothèses.", "Independently, the solver integrates resistance using 2,048 midpoint intervals and obtains flow by bisection. Both methods share the same geometry and assumptions."], "lab": ["Physiologie · IA guidée par la physique", "Physiology · Physics-informed AI"], "title": ["Comment une plaque modifie-t-elle le débit coronaire ?", "How does plaque change coronary flow?"], "intro": ["Observez chaque battement, puis comparez la pression et la vitesse du sang avant et après un stent virtuel.", "Follow each beat and compare blood pressure and velocity before and after a virtual stent."], "compare": ["03 / Comparaison à activité identique", "03 / Comparison at the same activity level"], "method": ["Modèle 1D quasi stationnaire à paroi rigide. À chaque phase, le débit Q est constant le long de l’artère et la vitesse vaut Q/A. Pour une sténose s, le diamètre relatif suit 1 − s cos²(15π(x − 0,5)/8) dans la zone centrale et vaut 1 ailleurs. A est son carré.", "Quasi-steady 1D model with rigid walls. At each phase, flow Q is constant along the artery and velocity equals Q/A. For stenosis s the diameter ratio is 1 − s cos²(15π(x − 0.5)/8) in the central region and 1 elsewhere. A is its square."], "equation": ["Les sorties F et G s’annulent à l’entrée. Le réseau ajuste F′ = 0,035 + 0,03(A⁻² − 1) et G′ = 0,1(A⁻¹ − 1)². La pression modélisée est P(x) = P₀ − F(x)Q − G(x)Q². La condition de sortie P(1) = RQ fixe Q. Ce modèle simplifié décrit des pertes de charge, sans récupération locale de pression ni turbulence résolue.", "Outputs F and G vanish at the inlet. The network fits F′ = 0.035 + 0.03(A⁻² − 1) and G′ = 0.1(A⁻¹ − 1)². Modeled pressure is P(x) = P₀ − F(x)Q − G(x)Q². The outlet condition P(1) = RQ determines Q. This reduced model describes pressure loss without local pressure recovery or resolved turbulence."]})
+const $=id=>document.getElementById(id),T=(a,b)=>lang==='fr'?a:b,txt=k=>words[k][Number(lang==='en')]
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'fr'
+let state,phase=.47,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,sound=false,ac,last=0,scene=1,raf
+const pct=x=>(Math.round(x*1000+1e-8)/10).toFixed(1).replace('.',T(',','.'))+' %'
+const cache=new Map()
+function cycle(rate,s,activity){
+ const N=+$('widthNN').value,key=s+'-'+N
+ if(!cache.has(key))cache.set(key,geometry(s,N))
+ return cardiac(rate,s,activity,cache.get(key))
+}
+let mode='p',rows=[]
+function val(x,n=2){return x.toFixed(n).replace('.',T(',','.'))}
+function displayProfile(){
+ const {now,before,stent,activity}=state,i=+$('sample').value
+ const neural=profile(now,i),ref=profile(now,i,true),bare=profile(before,i,true)
+ const p=now.inlet[i],err=Math.max(...neural.map((v,k)=>Math.abs(v.p-ref[k].p)))/p
+ rows=neural.map((v,k)=>[v.x,areaAt(v.x,now.s),v.p,ref[k].p,bare[k].p,v.speed,ref[k].speed,bare[k].speed])
+ $('sampleText').textContent=val(100*i/240,1)+' % · '+(i/240<now.split?'Systole':'Diastole')
+ $('paired').disabled=$('stent').disabled;$('paired').checked=stent
+ $('condition').textContent=T('Sténose','Stenosis')+' '+Math.round(now.s*100)+' % · '+now.rate+' bpm · '+txt(activity===2?'eff':'rest')
+ $('drop').textContent=val(100*(1-neural[128].p/p),1)+' %'
+ $('speedUp').textContent='× '+val(1/now.area,2)
+ $('err').textContent=(err<1e-6?'< '+val(.0001,4):val(err*100,4))+' %'
+ const line=T('Débit moyen, sans intervention puis avec les réglages actuels','Mean flow, no intervention vs current settings')
+ $('finding').textContent=line+' · '+pct(before.mean/state.ref.mean)+' → '+pct(now.mean/state.ref.mean)+'. '+(now.s===0?T('Sans plaque, la vitesse reste constante le long de ce conduit de section uniforme.','With no plaque, velocity is constant along this uniform vessel.'):T('La vitesse augmente au centre du rétrécissement car la même quantité de sang traverse une section plus petite. Une vitesse locale élevée ne signifie pas que le cœur reçoit plus de sang.','Velocity rises at the narrowing because the same flow passes through a smaller area. Higher local velocity does not mean more blood reaches the heart.'))
+ const el=$('profileChart'),w=el.clientWidth,h=270
+ el.setAttribute('aria-label',txt(mode==='p'?'pressure':'speed')+' · '+$('condition').textContent)
+ if(!w)return
+ el.width=w*2;el.height=h*2
+ const c=el.getContext('2d');c.scale(2,2)
+ const max=Math.max(...[...neural,...ref,...bare].map(v=>v[mode]))*1.08
+ const X=x=>44+x*(w-58),Y=v=>h-36-(h-58)*v/max
+ c.fillStyle='#ff988410';c.fillRect(X(.5-4/15),12,X(.5+4/15)-X(.5-4/15),h-48)
+ c.font='12px system-ui';c.fillStyle='#ccc6da';c.textAlign='right'
+ for(let j=0;j<=4;j++){
+  const y=Y(max*j/4)
+  c.fillStyle='#ffffff1a';c.fillRect(44,y,w-58,1)
+  c.fillStyle='#cecadd';c.fillText(val(max*j/4,max>10?1:2),39,y+4)
+ }
+ c.textAlign='left';c.fillText(T('Entrée','Inlet'),44,h-11)
+ c.textAlign='right';c.fillText(T('Sortie','Outlet'),w-13,h-11)
+ c.textAlign='center';c.fillText(T('Centre','Center'),X(.5),h-11)
+ for(let series of [bare,neural]){
+  c.beginPath();c.strokeStyle=series===bare?'#ffae8c':'#70e1d0';c.lineWidth=series===bare?2:3
+  c.setLineDash(series===bare?[5,5]:[]);series.forEach(v=>c.lineTo(X(v.x),Y(v[mode])));c.stroke()
+ }
+ c.setLineDash([])
+ for(let j=0;j<=128;j+=8){
+  c.beginPath();c.arc(X(ref[j].x),Y(ref[j][mode]),3,0,Math.PI*2);c.fillStyle='#151823';c.fill();c.strokeStyle='#fff0cd';c.lineWidth=1.6;c.stroke()
+ }
+}
+function selectMode(newMode){
+ mode=newMode
+ Array.from($('profileMode').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(mode==='speed')))
+ displayProfile()
+}
+function saveSpatial(){
+ const {now,before,activity,med,stent}=state
+ const header='x_fraction,area_fraction,p_pinn,p_reference,p_baseline,v_pinn,v_reference,v_baseline,phase_fraction,stenosis,initial_stenosis,stent,bpm,baseline_bpm,activity,treatment,neurons'
+ const csv=[header,...rows.map(row=>[...row,+$('sample').value/240,now.s,before.s,stent,now.rate,before.rate,activity,med,$('widthNN').value].join(','))]
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));a.download='Cardiastre-V2-profile.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('profileMode').children[0].onclick=()=>selectMode('p')
+$('profileMode').children[1].onclick=()=>selectMode('speed')
+$('sys').onclick=()=>{$('sample').value=Math.round(120*state.now.split);displayProfile()}
+$('dia').onclick=()=>{$('sample').value=state.now.curve.indexOf(Math.max(...state.now.curve));displayProfile()}
+$('saveProfile').onclick=saveSpatial
+function update(){
+ const s=+$('sten').value/100,activity=+$('load').value,base=+$('freq').value+(activity===2?30:0),med=$('med').value
+ $('stent').disabled=s<=.1
+ if(s<=.1)$('stent').checked=false
+ const stent=$('stent').checked,rate=med==='beta'?Math.round(.85*base):base
+ const ref=cycle(base,0,activity),before=cycle(base,s,activity),now=cycle(rate,stent ? .1 : s,activity)
+ state={now,before,ref,activity,med,stent}
+ $('axis').textContent=T('Débit en unités relatives · cycle de ','Flow in relative units · cycle of ')+Math.round(60000/rate)+' ms'
+ $('diam').textContent=Math.round(100*s)+' %';$('bpm').textContent=$('freq').value+' bpm'
+ $('res').textContent=s<=.1?T('Option disponible au-delà de 10 % dans ce modèle.','Available above 10% in this model.'):stent?T('Sténose résiduelle supposée de 10 %.','Assumed residual narrowing of 10%.'):T('La plaque limite le passage.','Plaque narrows the lumen.')
+ $('rate').textContent=rate;$('section').textContent=pct(now.area);$('flow').textContent=pct(now.mean/ref.mean)
+ $('lumen').textContent=T('Coupe longitudinale · ','Longitudinal view · ')+(stent?T('stent déployé','deployed stent'):s?T('plaque','plaque'):T('artère libre','open artery'))
+ $('explain').textContent=txt(med+'Text')
+ $('comparison').textContent=T('Débit moyen relatif','Relative mean flow')+'   '+pct(before.mean/ref.mean)+' → '+pct(now.mean/ref.mean)
+ $('interpret').textContent=T('Durée de la diastole simulée par battement','Simulated diastolic duration per beat')+' · '+[before,now].map(v=>Math.round(60000*(1-v.split)/v.rate)+' ms').join(' → ')+'. '+T('Les courbes se superposent si le débit est identique.','The curves overlap when flow is identical.')
+ $('pause').textContent=playing?T('Ⅱ Pause','Ⅱ Pause'):T('▶ Animer','▶ Play')
+ $('audio').textContent=sound?T('Couper le son','Mute'):T('Écouter le cœur','Hear heartbeat')
+ $('audio').setAttribute('aria-pressed',sound)
+ ;[...$('cases').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===scene))
+ displayProfile();render(0)
+}
+function preset(i){
+ scene=i;$('sten').value=i===0?0:65;$('stent').checked=i===2;$('freq').value=76;$('load').value=i===3?2:1;$('med').value='none';update()
+}
+function language(l){
+ lang=l;document.documentElement.lang=l;document.title='Cardiastre V2 · '+txt('title')
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=txt(e.dataset.t))
+ for(let a of ['fr','en'])$(a).setAttribute('aria-pressed',a===l)
+ $('back').href='../../portfolio-v2'+T('','-en')+'.html#cardiastre'
+ $('heart').alt=T('Cœur et artère coronaire gauche en surbrillance','Heart with highlighted left coronary artery')
+ $('tube').setAttribute('aria-label',txt('live'));$('plot').setAttribute('aria-label',txt('pulse'))
+ $('old').href='../cardiastre/index.html?lang='+l;history.replaceState(null,'','?lang='+l+location.hash);update()
+}
+const cells=Array.from({length:104},(_,i)=>({x:(i*137)%936-18,y:Math.sin(i*107.85)*.85,v:.7+.45*Math.sin(i*2.52)**2}))
+function tube(dt,q){
+ const c=$('tube').getContext('2d'),{now,before,stent}=state
+ c.clearRect(0,0,900,450)
+ const shape=x=>Math.abs(x-450)<240?Math.cos((x-450)*Math.PI/480)**2:0
+ const r=130+3*Math.sin(phase*Math.PI*2),radius=x=>r*(1-now.s*shape(x))
+ const grad=(...colors)=>{let g=c.createLinearGradient(0,60,0,390);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ function vessel(fn,fill){
+  c.beginPath()
+  for(let i=0;i<=900;i+=3)c.lineTo(i,225-fn(i))
+  for(let i=900;i>=0;i-=3)c.lineTo(i,225+fn(i))
+  c.closePath();c.fillStyle=fill;c.fill()
+ }
+ vessel(()=>r+32,grad('#933b53','#ff8a75','#802231','#fa7468','#7d263b'))
+ vessel(()=>r+7,grad('#ffb097','#f44357','#ffb097'))
+ if(before.s>0){
+  vessel(x=>r+(stent?18*shape(x):0),grad('#bb5934','#ffd477','#ffb849','#ffda7c','#b85830'))
+  c.fillStyle='#ffe2a994'
+  for(let i=0;i<122;i++){
+   let x=260+(i*73)%380,thick=(now.s*r+(stent?18:0))*shape(x)
+   if(thick<6)continue
+   c.beginPath();c.arc(x,225+(i%2?1:-1)*(radius(x)+thick*(.15+.7*Math.sin(i*19)**2)),Math.min(5,thick*.1),0,2*Math.PI);c.fill()
+  }
+ }
+ vessel(radius,grad('#451225','#851738','#360e22','#7e1934','#401123'))
+ c.save();c.clip()
+ for(let p of cells){
+  let a=radius(p.x)/r
+  p.x+=dt*315*q*p.v/Math.max(.15,a*a)
+  if(p.x>920)p.x-=940
+  let y=225+p.y*radius(p.x)
+  c.beginPath();c.ellipse(p.x,y,12,6,.25*Math.sin(p.x/31+p.y*4),0,7);c.fillStyle='#fc5662';c.fill()
+  c.beginPath();c.ellipse(p.x,y,7,3,0,0,7);c.fillStyle='#b42246';c.fill()
+ }
+ c.restore()
+ if(stent){
+  c.strokeStyle='#d2f5ff';c.lineWidth=3.5
+  for(let side of [-1,1])for(let j=0;j<2;j++){
+   c.beginPath()
+   for(let x=208;x<=692;x+=2)c.lineTo(x,225+side*(radius(x)-7+11*Math.cos((x-208)*Math.PI/22+j*Math.PI)))
+   c.stroke()
+  }
+  for(const x of [208,692]){c.beginPath();c.ellipse(x,225,12,r,0,0,7);c.stroke()}
+ }
+ c.fillStyle='#ffc785';c.font='600 '+(innerWidth<740?38:25)+'px system-ui';c.textAlign='center'
+ c.fillText(T('Diamètre libre','Open diameter')+' · '+Math.round((1-now.s)*100)+' %',450,39)
+ c.strokeStyle='#ffe7c0';c.lineWidth=2;c.beginPath();for(let sign of [-1,1]){let y=225+sign*radius(450);c.moveTo(430,y);c.lineTo(470,y);c.moveTo(450,225);c.lineTo(450,y)}c.stroke()
+ c.fillStyle='#e2acb0';c.fillText(T('Sens de circulation  →','Blood flow  →'),450,442)
+}
+function graph(){
+ const el=$('plot'),w=el.clientWidth,h=el.clientHeight
+ if(!w)return
+ if(el.width!==w*2||el.height!==h*2){el.width=w*2;el.height=h*2}
+ let c=el.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
+ let {now,before,ref}=state,x=w*now.split
+ c.fillStyle='#ff777710';c.fillRect(0,6,x,h-11);c.fillStyle='#72dfd00d';c.fillRect(x,6,w-x,h-11)
+ c.font='12px system-ui';c.fillStyle='#efbeb9';c.fillText('Systole',8,23);c.fillStyle='#91ddd9';c.fillText('Diastole',x+8,23)
+ for(let i=0;i<4;i++){c.fillStyle='#ffffff17';c.fillRect(0,h-8-i*(h-42)/3,w,1)}
+ const max=Math.max(...ref.curve,...now.curve),y=v=>h-8-v/max*(h-42)
+ for(let v of [now,before]){
+  c.beginPath();c.strokeStyle=v===before?'#ffac89':'#70e1d0';c.lineWidth=v===before?2:3
+  c.setLineDash(v===before?[6,6]:[]);v.curve.forEach((q,i)=>c.lineTo(i*w/239,y(q)));c.stroke()
+ }
+ c.setLineDash([]);c.fillStyle='#ffffff87';c.fillRect(phase*w,5,1,h-8);c.fillStyle='white';c.beginPath();c.arc(phase*w,y(now.curve[Math.floor(phase*240)]),4,0,7);c.fill()
+}
+function render(dt){
+ const {now}=state,sys=phase<now.split,beat=sys?Math.sin(Math.PI*phase/now.split)**2:0
+ $('heart').style.transform='scale('+(1-.086*beat)+','+(1-.057*beat)+') rotate('+(-3*beat)+'deg)'
+ const label=sys?T('Systole · contraction','Systole · contraction'):T('Diastole · relâchement','Diastole · relaxation')
+ if($('phase').textContent!==label)$('phase').textContent=label
+ tube(dt,now.curve[Math.floor(phase*240)]);graph()
+}
+function thump(first){
+ if(!ac||!sound)return
+ const osc=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime
+ osc.frequency.setValueAtTime(first?105:145,t);osc.frequency.exponentialRampToValueAtTime(first?46:68,t+.09)
+ gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(first ? .21 : .14,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+(first ? .17 : .12))
+ osc.connect(gain).connect(ac.destination);osc.start(t);osc.stop(t+.18)
+}
+function tick(t){
+ if(!playing)return
+ const dt=last?Math.min(.06,(t-last)/1000):0;last=t
+ const prev=phase;phase=(phase+dt*state.now.rate/60)%1
+ if(phase<prev)thump(true)
+ if(prev<state.now.split&&phase>=state.now.split)thump(false)
+ render(dt);raf=requestAnimationFrame(tick)
+}
+function toggle(){playing=!playing;last=0;cancelAnimationFrame(raf);update();if(playing)raf=requestAnimationFrame(tick)}
+$('pause').onclick=toggle
+$('audio').onclick=async()=>{
+ try{
+  if(!sound){ac??=new AudioContext();await ac.resume();if(!playing)toggle()}
+  sound=!sound;update()
+ }catch{$('message').textContent=T('Son indisponible sur ce navigateur.','Audio unavailable in this browser.')}
+}
+$('export').onclick=()=>{
+ const {now,before,ref,activity,med,stent}=state
+ const csv=['cycle_fraction,baseline_stenosis_pct,residual_stenosis_pct,stent,activity_factor,treatment,baseline_bpm,current_bpm,baseline_flow_au,current_flow_au,reference_mean_au,solver_flow_au,neurons']
+ now.curve.forEach((q,i)=>csv.push([i/240,Math.round(before.s*100),Math.round(now.s*100),stent,activity,med,before.rate,now.rate,before.curve[i],q,ref.mean,now.refCurve[i],$('widthNN').value].join(',')))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));a.download='Cardiastre.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('fr').onclick=()=>language('fr');$('en').onclick=()=>language('en')
+$('reset').onclick=()=>{$('widthNN').value=64;$('sample').value=108;preset(1);selectMode('p')}
+Array.from($('cases').children).forEach((b,i)=>b.onclick=()=>preset(i))
+for(const el of document.querySelectorAll('input,select'))el.oninput=()=>{scene=-1;update()}
+$('sample').oninput=displayProfile
+$('widthNN').oninput=update
+$('paired').oninput=()=>{$('stent').checked=$('paired').checked;scene=-1;update()}
+window.onresize=()=>{render(0);displayProfile()}
+language(lang);if(playing)raf=requestAnimationFrame(tick)
+</script></html>
