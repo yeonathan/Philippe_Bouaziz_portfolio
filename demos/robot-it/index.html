@@ -5,25 +5,29 @@
 </style>
 <style>
 body{background:radial-gradient(ellipse at 70% 0,#223355,transparent 58%),#081321}article,aside,details{background:#101f33}.tabs button{flex:auto}.stats{margin:0 0 14px}#floor{aspect-ratio:7/5;background:#0b1528}#chart{height:170px}.tools button:last-child{margin-left:0}#status{margin-top:0}button:disabled{opacity:.5;cursor:default}.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rows div{background:#07192a;padding:12px;border-radius:12px}.rows b{color:#ffcb90;display:block}.rows div:last-child b{color:var(--mint)}#desc{min-height:44px}.tools{margin:12px 0}.tools button{padding:9px 12px}.inner small{display:block;margin-top:12px}
-</style><nav><strong>▣ Robot-it</strong><a id="back">Portfolio</a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it">GitHub</a><button id="lang"></button></nav>
-<header><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="lead"></p></header>
-<div id="jobs" class="tabs"></div>
-<main><article><canvas width="980" height="700" id="floor" role="img"></canvas><div class="inner">
-<div class="row"><small id="state"></small><span id="step"></span></div>
-<p id="desc"></p>
-<div class="tools"><button id="first" data-t="first"></button><button id="test" data-t="test"></button><button id="stop" data-t="stop"></button></div>
-<div class="rows"><div><b data-t="before"></b><span id="early"></span></div><div><b data-t="after"></b><span id="late"></span></div></div>
-<h2 data-t="curve"></h2><p class="small" data-t="plotInfo"></p><canvas id="chart" role="img"></canvas><button id="csv" data-t="csv"></button>
+#stage{aspect-ratio:1200/880}.pair{display:flex;text-align:center;padding:15px 0 0;background:#0b172a}.pair b{width:50%;font:600 14px monospace;color:#ffbe80}.pair b:last-child{color:var(--mint)}#chart{height:145px}#state{min-height:20px}button{touch-action:manipulation}.tabs button{padding:10px}#info{margin-bottom:0}.tools button{flex:auto}
+</style>
+<nav><strong>▣ Robot-it</strong><a id="back">Portfolio</a><a id="legacy" data-t="legacy"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it">GitHub</a><button id="lang"></button></nav>
+<header><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p></header>
+<div id="tasks" class="tabs"></div>
+<main><article>
+<div class="pair"><b data-t="demo"></b><b id="who"></b></div>
+<canvas id="stage" width="1200" height="880" role="img"></canvas>
+<div class="inner">
+<div class="row"><small id="state"></small><button id="play"></button></div>
+<label><output id="pct"></output><span data-t="phase"></span><input id="seek" type="range" min="0" max="159"></label>
+<div class="tools"><button id="first" data-t="first"></button><button id="test" data-t="test"></button><button id="repeat" class="primary"></button></div>
+<p id="info" class="small" data-t="info"></p>
 </div></article>
-<aside><small data-t="train"></small><h2 data-t="goal"></h2><p id="mission"></p>
-<div class="stats"><div><span data-t="episodes"></span><b id="num"></b></div><div><span data-t="success"></span><b id="rate"></b></div><div><span data-t="moves"></span><b id="avg"></b></div></div>
-<p class="small" data-t="window"></p>
-<div class="tools"><button id="repeat" class="primary" data-t="repeat"></button><button id="one" data-t="one"></button><button id="many" data-t="many"></button></div>
+<aside><small data-t="practice"></small><h2 id="goal"></h2><p id="mission"></p>
+<div class="tools"><button id="one" data-t="one"></button><button id="ten" data-t="ten"></button></div>
+<div class="rows"><div><b data-t="start"></b><span id="initial"></span></div><div><b id="count"></b><span id="current"></span></div></div>
+<h2 data-t="progress"></h2><canvas id="chart" role="img"></canvas>
 <p id="status" class="box"></p>
-<label><output id="alpha"></output><span data-t="alpha"></span><input id="learning" type="range" min="5" max="90" value="32"></label>
-<p data-t="alphaText"></p>
-<label><output id="eps"></output><span data-t="eps"></span><input id="explore" type="range" min="0" max="100" value="80"></label><p data-t="epsText"></p>
-<label><output id="mult"></output><span data-t="speed"></span><input id="speed" type="range" min="1" max="10" value="4"></label>
-<button id="reset" data-t="reset"></button></aside></main>
-<details open><summary data-t="how"></summary><p data-t="method"></p><p data-t="rewards"></p><p data-t="limits"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it#readme" data-t="read"></a></details><footer data-t="foot"></footer>
-<script src="learn.js"></script><script src="app.js"></script></html>
+<label><output id="gain"></output><span data-t="gain"></span><input id="rate" type="range" min="10" max="90" value="45" step="5"></label>
+<label><output id="mult"></output><span data-t="speed"></span><input id="speed" type="range" min="25" max="200" value="100" step="25"></label>
+<div class="tools"><button id="reset" data-t="reset"></button><button id="csv">CSV ↓</button></div>
+</aside></main>
+<details open><summary data-t="how"></summary><p data-t="method"></p><p data-t="limit"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it#readme" data-t="read"></a></details>
+<footer data-t="foot"></footer>
+<script src="motion.js"></script><script src="humanoid.js"></script></html>

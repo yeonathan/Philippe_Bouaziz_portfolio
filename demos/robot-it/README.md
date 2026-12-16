@@ -1,20 +1,19 @@
-# Robot-it
+# Robot-it · Humanoid movement practice
 
 [English](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/robot-it/index.html?lang=en) · [Français](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/robot-it/index.html?lang=fr)
 
-## Experiment / Expérience
+A planar humanoid imitates waving, alternating reaches and a synchronized squat. Use the orange teacher and mint learner to compare gestures. Replay does not modify weights or trajectories. Each exercise keeps its own 160-phase command sequence until reload or reset.
 
-Replay the first episode. Train in batches of 100 or loop one episode at a time. Compare the first exploratory attempt with a greedy test. Switching tasks preserves independent tables until the page reloads. Reset clears only the current task. CSV contains training episodes only. The chart displays the last 300 episodes, with a trailing average of up to 20 visible points.
+Le robot apprend un geste par répétition. La démonstration orange fournit les cibles des mains et du bassin. Après chaque cycle, les erreurs corrigent les commandes articulaires. Chaque tâche garde sa propre mémoire pendant la session.
 
-Rejouez le premier essai, puis lancez trois séries de 100 répétitions. Le test choisit la meilleure action connue sans modifier la mémoire. Comparez les réussites, le nombre d’actions et les blocages. Les tâches ont chacune leur mémoire pour la durée de la page.
+## Iterative learning control
 
-## Tabular Q-learning
+For each phase and arm, compute shoulder-relative hand position from shoulder angle a and elbow bend b using links of 30 and 28 cm. With Jacobian J, target error e and gain η, apply a damped least-squares correction.
 
-State consists of cell and next checkpoint. Actions are north, east, south and west. A blocked move costs 3, an ordinary step costs 1. An intermediate target gives 10 and completion gives 30. Each episode starts at the same cell and stops after completion or 100 actions. The final reward has no bootstrap term on completion.
+    Δθ = η Jᵀ (J Jᵀ + 100 I)⁻¹ e
 
-    Q(s,a) ← Q(s,a) + α [reward + 0.96 max Q(next,·) − Q(s,a)]
-    ε = max(0.03, exploration × exp(−previous episodes / 90))
+Clamp step length to 0.65 radians and enforce angle limits. Hip depth uses a scalar proportional correction. The legs illustrate the resulting depth. RMSE aggregates the two shoulder-relative hand distances and hip height error over 160 phases. A lower score measures imitation of a known target, without dynamics, balance, contact or generalization. CSV logs gain and error by repetition.
 
-Default learning rate 0.32, initial exploration 0.8, pseudorandom seed 65. Ties use the first action. An episode is computed before animation. Replay and greedy tests leave learning and training randomness unchanged. Layouts are fixed, with automatic pickup and drop-off on entry. This demonstrates repeated practice in a simulator, without physical robot control or tests of transfer.
+Run node verify.cjs. With gain 0.45, after 10 updates, errors for wave, reach and squat are approximately 0.565, 0.401 and 0.450 simulated cm. Playback speed does not affect a single update.
 
-Run node check.cjs to reproduce the 300-episode checks. First exploratory episodes each took 100 actions. Greedy tests after training took 10, 14 and 27 actions respectively with zero blocked moves. These results describe one deterministic seed.
+[Earlier grid Q-learning demo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/robot-it/grid.html)
