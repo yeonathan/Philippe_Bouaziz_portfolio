@@ -5,7 +5,7 @@
 .explore{margin-left:auto;font-weight:650;font-size:15px}.labgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;margin-top:22px}.labgrid>div{min-width:0}.labpanel{padding:18px;border-radius:16px;background:#202333}.labpanel label{display:block;font-weight:600;margin:12px 0}.labpanel label:first-child{margin-top:0}.labpanel label.switch{display:flex}.lead{max-width:780px;margin-top:8px}.legend .refDots{width:9px;height:9px;border-radius:50%;border:2px solid #fff0cd}#profileChart{height:270px}#pinn{background:linear-gradient(115deg,#161824,#11242d);scroll-margin-top:12px}.labfoot{margin-top:15px}.labfoot p{max-width:660px}#err{color:var(--mint)}#readings b{font-size:clamp(20px,2.4vw,32px)}.labgrid .legend{margin-top:12px}#controls{scroll-margin-top:15px}
 @media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
 #impact{scroll-margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair b{font-size:20px}.pair i{display:block;height:7px;border-radius:6px;margin-top:6px;background:var(--mint)}.pair>div:first-child i{background:#ff9995}#impact .labpanel{margin-top:12px}#impact h3{margin-top:0}
-</style>
+#plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}</style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p id="notice" data-t="notice"></p></div>
 <div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
@@ -14,8 +14,8 @@
 <div class="visual"><div class="anatomy"><img id="heart" alt="" src="heart.svg"></div><div class="artery"><p id="lumen"></p><canvas id="tube" width="900" height="450"></canvas></div></div>
 <div class="numbers"><div><span data-t="hr"></span><b id="rate"></b></div><div><span data-t="area"></span><b id="section"></b></div><div><span data-t="flow"></span><b id="flow"></b></div></div>
 <div class="row"><h2 data-t="pulse"></h2><small data-t="cycle"></small></div>
-<div class="legend"><span><i class="base"></i><span data-t="before"></span></span><span><i></i><span data-t="active"></span></span></div>
-<canvas id="plot"></canvas><p class="note" style="margin-bottom:14px" id="axis"></p><div class="tools"><button id="pause"></button><button id="audio" aria-pressed="false"></button></div><p class="note" id="message" data-t="sound"></p>
+<p class="note" data-t="guideTwin"></p>
+<canvas role="img" id="plot"></canvas><p class="note" style="margin-bottom:14px" id="axis"></p><div class="tools"><button id="pause"></button><button id="audio" aria-pressed="false"></button></div><p class="note" id="message" data-t="sound"></p>
 </article>
 <aside id="controls"><div class="row"><h2 data-t="adjust"></h2><button id="reset" data-t="reset"></button></div>
 <label><output id="diam"></output><span data-t="narrow"></span><input id="sten" type="range" min="0" max="90" value="65" step="1"></label>
@@ -28,6 +28,7 @@
 <p class="box" id="explain"></p>
 </aside></div>
 <article class="lower" id="pinn">
+<a href="#evidence" data-t="benchLink"></a>
 <div class="row"><small data-t="network"></small><a href="#controls" data-t="edit"></a></div>
 <h2 data-t="question"></h2>
 <p class="lead" data-t="lead"></p><a href="#impact" data-t="jumpImpact"></a>
@@ -67,6 +68,22 @@
 <article class="lower"><small data-t="compare"></small><h2 id="comparison"></h2><p id="interpret"></p>
 <div class="three"><div><h3 data-t="why"></h3><p data-t="whyText"></p></div><div><h3 data-t="lipid"></h3><p data-t="lipidText"></p></div><div><h3 data-t="scope"></h3><p data-t="scopeText"></p></div></div>
 <button id="export" data-t="export"></button></article>
+<article class="lower" id="evidence">
+<small data-t="evTag"></small><h2 data-t="evTitle"></h2>
+<p data-t="evIntro"></p>
+<label><span data-t="evDataset"></span><select id="dbChoice"><option value="mitdb">MIT-BIH Arrhythmia</option><option value="nsrdb">MIT-BIH Normal Sinus Rhythm</option></select></label>
+<div class="tabs"><button id="mae" aria-pressed="true">MAE</button><button id="rmse" aria-pressed="false">RMSE</button></div>
+<p class="note" data-t="evMetric"></p>
+<div id="rrBars"></div><p id="rrBest" class="box" aria-live="polite"></p>
+<details><summary data-t="evProtocol"></summary><p data-t="evData"></p><p id="recordList"></p>
+<a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia</a> · <a href="https://physionet.org/content/nsrdb/1.0.0/">Normal Sinus Rhythm</a> · <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/demos/cardiastre-v2/benchmark.py">Python</a> · <a href="results.json">JSON</a></details>
+<h2 data-t="simTitle"></h2><p data-t="simGuide"></p>
+<div class="tabs"><button id="moderate" aria-pressed="true">10–50 %</button><button id="severe" aria-pressed="false">60–90 %</button></div>
+<div id="simBars"></div><p class="note" data-t="simProtocol"></p>
+<details open><summary data-t="papers"></summary>
+<p data-t="litPhysics"></p><a href="https://arxiv.org/abs/1711.10561">Raissi, Perdikaris &amp; Karniadakis (2017)</a>
+<p data-t="litClinical"></p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6514382/">Coronary Angiography With Pressure Wire and Fractional Flow Reserve (2019)</a> · <a href="https://doi.org/10.1093/eurheartj/ehae177">ESC (2024)</a>
+<p data-t="litTwin"></p></details></article>
 <details><summary data-t="model"></summary><p data-t="method"></p><h3 data-t="tech"></h3><p data-t="training"></p><p data-t="equation"></p><p data-t="validate"></p><p data-t="math"></p><p data-t="limits"></p><h3 data-t="sources"></h3>
 <div class="footlinks"><a href="https://www.nhlbi.nih.gov/health/atherosclerosis" data-t="ref1"></a><a href="https://www.nhlbi.nih.gov/health/stents" data-t="ref2"></a><a href="https://doi.org/10.1093/eurheartj/ehae177" data-t="ref3"></a></div>
 </details><footer>Cardiastre V2 · Philippe Bouaziz · <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v2">GitHub</a></footer></main>
@@ -200,7 +217,7 @@ function update(){
  const stent=$('stent').checked,rate=med==='beta'?Math.round(.85*base):base
  const ref=cycle(base,0,activity),before=cycle(base,s,activity),now=cycle(rate,stent ? .1 : s,activity)
  state={now,before,ref,activity,med,stent};impact()
- $('axis').textContent=T('Débit en unités relatives · cycle de ','Flow in relative units · cycle of ')+Math.round(60000/rate)+' ms'
+ $('axis').textContent=T('Débit relatif · Durée du cycle haut / bas','Relative flow · Top / bottom cycle duration')+' · '+[before,now].map(v=>Math.round(60000/v.rate)+' ms').join(' / ')
  $('diam').textContent=Math.round(100*s)+' %';$('bpm').textContent=$('freq').value+' bpm'
  $('res').textContent=s<=.1?T('Option disponible au-delà de 10 % dans ce modèle.','Available above 10% in this model.'):stent?T('Sténose résiduelle supposée de 10 %.','Assumed residual narrowing of 10%.'):T('La plaque limite le passage.','Plaque narrows the lumen.')
  $('rate').textContent=rate;$('section').textContent=pct(now.area);$('flow').textContent=pct(now.mean/ref.mean)
@@ -217,6 +234,62 @@ function update(){
 function preset(i){
  scene=i;$('sten').value=i===0?0:65;$('stent').checked=i===2;$('freq').value=76;$('load').value=i===3?2:1;$('med').value='none';update()
 }
+const rrData={"mitdb": {"100": [[36.6667, 28.9609, 24.6087], [72.9758, 48.3353, 45.2947]], "101": [[32.4588, 32.8241, 26.7345], [48.7967, 43.9075, 38.8814]], "102": [[29.892, 23.912, 13.5463], [44.779, 33.025, 24.1362]], "103": [[28.8272, 34.7557, 24.6743], [39.7009, 46.4034, 36.76]], "104": [[37.8189, 27.7701, 19.0657], [49.956, 35.8955, 25.9584]], "105": [[26.9033, 24.2567, 67.7402], [69.6425, 48.7914, 89.7062]]}, "nsrdb": {"16265": [[19.6325, 34.4907, 54.5602], [27.7377, 47.9336, 66.0794]], "16272": [[51.2442, 49.2405, 79.9447], [332.2043, 244.1741, 247.7538]], "16273": [[30.6713, 33.7167, 30.5012], [41.5281, 45.1102, 40.6555]], "16420": [[28.9207, 30.0564, 20.5672], [34.924, 39.1539, 26.7069]], "16483": [[13.4983, 24.8481, 12.7149], [20.1802, 33.8128, 18.8551]], "16539": [[16.9705, 28.4505, 19.729], [25.9133, 38.5752, 27.2653]]}}
+let metric=0,high=false
+function bars(id,names,values,unit,digits){
+ const top=Math.max(...values,1e-12)
+ $(id).innerHTML=names.map((n,i)=>'<div style="margin:15px 0"><div class="row"><span>'+n+'</span><b>'+val(values[i],digits)+' '+unit+'</b></div><div style="background:#ffffff12;border-radius:6px;margin-top:6px"><div style="height:10px;border-radius:6px;width:'+100*values[i]/top+'%;background:'+['#ffac89','#83afff','#70e1d0'][i]+'"></div></div></div>').join('')
+}
+function evidence(){
+ const db=rrData[$('dbChoice').value],records=Object.values(db)
+ const names=[T('Dernier intervalle','Last interval'),T('Médiane sur 8','Median of 8'),T('Régression Ridge','Ridge regression')]
+ const values=names.map((_,i)=>records.reduce((a,r)=>a+r[metric][i],0)/records.length)
+ bars('rrBars',names,values,'ms',2)
+ $('rrBest').textContent=T('Erreur moyenne la plus faible sur cet extrait pour la ','Lowest mean error in this subset for ')+(metric?'RMSE':'MAE')+' · '+names[values.indexOf(Math.min(...values))]+'. '+T('Changez de base ou de métrique pour comparer le classement.','Switch databases or metrics to compare rankings.')
+ $('recordList').textContent='PhysioNet · '+Object.keys(db).join(' · ')
+ ;['mae','rmse','moderate','severe'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i%2===(i<2?metric:+high)))
+ const levels=high?[60,70,80,90]:[10,20,30,40,50]
+ const scores=[32,48,64].map(N=>{
+ let worst=0
+ for(const level of levels){
+ const g=geometry(level/100,N)
+ for(const [rate,a] of [[76,1],[106,2]]){
+ const v=cardiac(rate,level/100,a,g)
+ for(const i of [0,120,190]){
+ const ref=profile(v,i,true)
+ profile(v,i).forEach((r,j)=>worst=Math.max(worst,100*Math.abs(r.p-ref[j].p)/v.inlet[i]))
+ }
+ }
+ }
+ return worst
+ })
+ bars('simBars',['PINN · 32','PINN · 48','PINN · 64'],scores,'%',6)
+}
+$('dbChoice').onchange=evidence
+$('mae').onclick=()=>{metric=0;evidence()}
+$('rmse').onclick=()=>{metric=1;evidence()}
+$('moderate').onclick=()=>{high=false;evidence()}
+$('severe').onclick=()=>{high=true;evidence()}
+
+Object.assign(words,{
+pulse:['Jumeau virtuel · Débit coronaire','Virtual twin · Coronary flow'],
+guideTwin:['En haut, sans intervention. En bas, scénario choisi. Même échelle, même phase du battement. Le trait fixe marque le début de la diastole. Si les courbes sont identiques, activez le stent.','Top, no intervention. Bottom, selected scenario. Both use the same scale and beat phase. The fixed line marks the start of diastole. If traces match, try the stent.'],
+benchLink:['Comparer les modèles sur les données ↓','Compare models on data ↓'],
+evTag:['Évaluation · Deux questions distinctes','Evaluation · Two separate questions'],
+evTitle:['Quand surviendra le prochain battement ?','When will the next beat occur?'],
+evIntro:['Ces trois modèles prédisent le délai entre deux battements à partir des intervalles précédents annotés sur ECG. Les enregistrements réels servent uniquement à cette expérience de rythme.','Three models predict the time between beats from previous ECG beat annotations. The real recordings are used only for this timing experiment.'],
+evDataset:['Base de données','Dataset'],
+evMetric:['Une barre courte indique une erreur plus faible. La MAE mesure l’erreur absolue moyenne. La RMSE donne plus de poids aux grandes erreurs. Chaque graphique adapte son échelle au maximum affiché.','Shorter bars mean lower error. MAE measures mean absolute error. RMSE gives more weight to large errors. Each chart scales to its largest value.'],
+evProtocol:['Protocole, données et reproductibilité','Protocol, data and reproducibility'],
+evData:['Six premiers enregistrements par base, 1 800 premiers intervalles chacun. Les 1 260 premiers servent à ajuster une régression Ridge sur huit retards (pénalité 10 000, en ms). Sur les 540 suivants, chaque prédiction utilise les intervalles réellement observés avant elle. Moyenne des six scores par base, 3 240 prédictions. Les battements stimulés et atypiques sont conservés. Le test porte sur la suite du même enregistrement, sans évaluer de nouveaux patients.','First six records per database, first 1,800 intervals each. The initial 1,260 fit an eight-lag Ridge model (penalty 10,000, inputs in ms). Each of the next 540 predictions uses only previously observed intervals. Scores average six record-level metrics per database, covering 3,240 predictions. Paced and atypical beats are retained. The test covers later beats in the same records, not unseen patients.'],
+simTitle:['Le réseau reproduit-il la pression simulée ?','Does the network reproduce simulated pressure?'],
+simGuide:['Choisissez une plage de réduction du diamètre. Les barres indiquent le plus grand écart absolu de pression en pourcentage de la pression d’entrée, face au solveur de référence.','Choose a diameter reduction range. Bars show the largest absolute pressure difference from the reference solver as a percentage of inlet pressure.'],
+simProtocol:['Essai synthétique indépendant des curseurs. Pas de 10 points, 76 bpm au repos et 106 à l’effort, 129 positions, instants 0, 120 et 190 sur 240. Les deux méthodes partagent les mêmes équations. Cet accord numérique ne mesure pas la précision diagnostique.','Synthetic test independent of the sliders. Steps of 10 percentage points, 76 bpm at rest and 106 during exercise, 129 positions, samples 0, 120 and 190 of 240. Both methods share equations. Numerical agreement does not measure diagnostic accuracy.'],
+papers:['Fondements scientifiques et limites','Scientific basis and limitations'],
+litPhysics:['Un PINN pénalise les écarts aux équations physiques. Ici, une couche fixe et deux sorties ajustées approchent les pertes linéaires et quadratiques. Dans une artère rigide, la conservation du débit donne v = Q/A. Une section plus petite accélère localement le sang, tandis que la perte de pression peut limiter le débit global.','A PINN penalizes violations of physical equations. Here, a fixed layer and two fitted outputs approximate linear and quadratic losses. In a rigid vessel, flow conservation gives v = Q/A. A smaller area increases local velocity while pressure loss can limit total flow.'],
+litClinical:['La FFR clinique repose sur des pressions mesurées pendant une hyperémie maximale. La résistance en aval et la réponse microvasculaire influencent le débit. Faire varier une résistance supposée illustre cette dépendance sans reproduire une mesure invasive.','Clinical FFR relies on pressures measured during maximal hyperemia. Downstream resistance and microvascular response affect flow. Varying an assumed resistance illustrates this dependence without replicating invasive measurements.'],
+litTwin:['Ce jumeau expérimental synchronise deux simulations de débit. Les courbes ne sont pas des ECG. Pour personnaliser le modèle, il faudrait mesurer la géométrie, le débit et les pressions du même patient puis vérifier les prédictions sur des mesures indépendantes.','This experimental twin synchronizes two simulated flow traces. They are not ECGs. Personalization would require geometry, flow and pressure measurements from the same patient and testing against independent measurements.']
+})
 function language(l){
  lang=l;document.documentElement.lang=l;document.title='Cardiastre V2 · '+txt('title')
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=txt(e.dataset.t))
@@ -224,7 +297,7 @@ function language(l){
  $('back').href='../../portfolio-v2'+T('','-en')+'.html#cardiastre'
  $('heart').alt=T('Cœur et artère coronaire gauche en surbrillance','Heart with highlighted left coronary artery')
  $('tube').setAttribute('aria-label',txt('live'));$('plot').setAttribute('aria-label',txt('pulse'))
- $('old').href='../cardiastre/index.html?lang='+l;history.replaceState(null,'','?lang='+l+location.hash);update()
+ $('old').href='../cardiastre/index.html?lang='+l;history.replaceState(null,'','?lang='+l+location.hash);update();evidence()
 }
 const cells=Array.from({length:104},(_,i)=>({x:(i*137)%936-18,y:Math.sin(i*107.85)*.85,v:.7+.45*Math.sin(i*2.52)**2}))
 function tube(dt,q){
@@ -279,17 +352,21 @@ function graph(){
  const el=$('plot'),w=el.clientWidth,h=el.clientHeight
  if(!w)return
  if(el.width!==w*2||el.height!==h*2){el.width=w*2;el.height=h*2}
- let c=el.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
- let {now,before,ref}=state,x=w*now.split
- c.fillStyle='#ff777710';c.fillRect(0,6,x,h-11);c.fillStyle='#72dfd00d';c.fillRect(x,6,w-x,h-11)
- c.font='12px system-ui';c.fillStyle='#efbeb9';c.fillText('Systole',8,23);c.fillStyle='#91ddd9';c.fillText('Diastole',x+8,23)
- for(let i=0;i<4;i++){c.fillStyle='#ffffff17';c.fillRect(0,h-8-i*(h-42)/3,w,1)}
- const max=Math.max(...ref.curve,...now.curve),y=v=>h-8-v/max*(h-42)
- for(let v of [now,before]){
-  c.beginPath();c.strokeStyle=v===before?'#ffac89':'#70e1d0';c.lineWidth=v===before?2:3
-  c.setLineDash(v===before?[6,6]:[]);v.curve.forEach((q,i)=>c.lineTo(i*w/239,y(q)));c.stroke()
+ const c=el.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
+ const {now,before,ref}=state,max=Math.max(...ref.curve,...now.curve,...before.curve)
+ const ix=Math.floor(phase*240)
+ for(const [j,v] of [before,now].entries()){
+  const top=j*h/2,color=j?'#70e1d0':'#ffac89',bottom=top+h/2-12,y=q=>bottom-q/max*(h/2-48)
+  c.fillStyle=color+'0a';c.fillRect(0,top+2,w,h/2-6)
+  c.fillStyle=color;c.font='bold 13px system-ui';c.fillText(j?txt('active'):txt('before'),8,top+20,w*.56)
+  c.textAlign='right';c.fillText(v.rate+' bpm · '+val(v.curve[ix]),w-7,top+20,w*.41);c.textAlign='left'
+  c.fillStyle='#ffffff20';for(let i=0;i<4;i++)c.fillRect(0,y(max*i/3),w,1)
+  c.fillRect(v.split*w,top+30,1,h/2-40)
+  c.beginPath();c.strokeStyle=color;c.lineWidth=2.5
+  v.curve.forEach((q,i)=>c.lineTo(i*w/239,y(q)));c.stroke()
+  c.fillStyle=color;c.beginPath();c.arc(phase*w,y(v.curve[ix]),4,0,7);c.fill()
  }
- c.setLineDash([]);c.fillStyle='#ffffff87';c.fillRect(phase*w,5,1,h-8);c.fillStyle='white';c.beginPath();c.arc(phase*w,y(now.curve[Math.floor(phase*240)]),4,0,7);c.fill()
+ c.fillStyle='#ffffff85';c.fillRect(phase*w,28,1,h-34)
 }
 function render(dt){
  const {now}=state,sys=phase<now.split,beat=sys?Math.sin(Math.PI*phase/now.split)**2:0
