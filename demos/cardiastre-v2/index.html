@@ -4,6 +4,7 @@
 @media(max-width:890px){.workspace,.three{grid-template-columns:1fr}.stage,aside,article,details{padding:16px}.three{gap:8px}.visual{grid-template-columns:30% 70%}.intro{padding-top:23px}.numbers{gap:6px}.numbers span{font-size:12px}.tabs button{font-size:13px}.brand{font-size:18px}header{padding:13px 0}.brand svg{width:30px}.tools{gap:6px}.anatomy{margin-left:-10px}#plot{height:135px}.artery p{font-size:12px}.presets{display:grid;grid-template-columns:1fr 1fr}.presets button{font-size:12px;padding:8px 4px}header a{font-size:14px}.presets{position:relative}.row h2{font-size:19px}}
 .explore{margin-left:auto;font-weight:650;font-size:15px}.labgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;margin-top:22px}.labgrid>div{min-width:0}.labpanel{padding:18px;border-radius:16px;background:#202333}.labpanel label{display:block;font-weight:600;margin:12px 0}.labpanel label:first-child{margin-top:0}.labpanel label.switch{display:flex}.lead{max-width:780px;margin-top:8px}.legend .refDots{width:9px;height:9px;border-radius:50%;border:2px solid #fff0cd}#profileChart{height:270px}#pinn{background:linear-gradient(115deg,#161824,#11242d);scroll-margin-top:12px}.labfoot{margin-top:15px}.labfoot p{max-width:660px}#err{color:var(--mint)}#readings b{font-size:clamp(20px,2.4vw,32px)}.labgrid .legend{margin-top:12px}#controls{scroll-margin-top:15px}
 @media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
+#impact{scroll-margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair b{font-size:20px}.pair i{display:block;height:7px;border-radius:6px;margin-top:6px;background:var(--mint)}.pair>div:first-child i{background:#ff9995}#impact .labpanel{margin-top:12px}#impact h3{margin-top:0}
 </style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p id="notice" data-t="notice"></p></div>
@@ -29,7 +30,7 @@
 <article class="lower" id="pinn">
 <div class="row"><small data-t="network"></small><a href="#controls" data-t="edit"></a></div>
 <h2 data-t="question"></h2>
-<p class="lead" data-t="lead"></p>
+<p class="lead" data-t="lead"></p><a href="#impact" data-t="jumpImpact"></a>
 <details id="prediction" open style="scroll-margin-top:5rem"><summary data-t="guideTitle"></summary>
 <h3 data-t="guideChoice"></h3><p data-t="guideFit"></p>
 <h3 data-t="guideTarget"></h3><p data-t="guideOutput"></p>
@@ -51,6 +52,17 @@
 <div class="numbers" id="readings"><div><span data-t="loss"></span><b id="drop"></b></div><div><span data-t="jet"></span><b id="speedUp"></b></div><div><span data-t="error"></span><b id="err"></b></div></div>
 <p class="box" id="finding"></p>
 <div class="row labfoot"><p class="note" data-t="errorNote"></p><button id="saveProfile" data-t="saveProfile"></button></div>
+</article>
+<article class="lower" id="impact">
+<div class="row"><small data-t="impactTag"></small><a href="#controls" data-t="edit"></a></div>
+<h2 data-t="impactTitle"></h2><p data-t="impactIntro"></p>
+<label><output id="resValue"></output><span data-t="sliderR"></span><input id="distal" type="range" min="20" max="60" step="5" value="35"></label>
+<p class="note" data-t="resNote"></p>
+<div id="conditions"></div>
+<div class="three" id="scenarioGrid"></div>
+<p class="box" id="insight" aria-live="polite"></p>
+<h3 data-t="clinicalQ"></h3><p data-t="clinicalA"></p>
+<details><summary data-t="limitsQ"></summary><p data-t="limitsA"></p><p id="sensitivity"></p></details>
 </article>
 <article class="lower"><small data-t="compare"></small><h2 id="comparison"></h2><p id="interpret"></p>
 <div class="three"><div><h3 data-t="why"></h3><p data-t="whyText"></p></div><div><h3 data-t="lipid"></h3><p data-t="lipidText"></p></div><div><h3 data-t="scope"></h3><p data-t="scopeText"></p></div></div>
@@ -151,13 +163,43 @@ $('profileMode').children[1].onclick=()=>selectMode('speed')
 $('sys').onclick=()=>{$('sample').value=Math.round(120*state.now.split);displayProfile()}
 $('dia').onclick=()=>{$('sample').value=state.now.curve.indexOf(Math.max(...state.now.curve));displayProfile()}
 $('saveProfile').onclick=saveSpatial
+Object.assign(words,{
+jumpImpact:['Comparer les effets du stent ↓','Compare stent effects ↓'],
+impactTag:['Expérience · Effet du stent','Experiment · Stent effect'],
+impactTitle:['Une même sténose limite-t-elle davantage le débit à l’effort ?','Does the same narrowing limit flow more during exercise?'],
+impactIntro:['Comparez les deux colonnes à fréquence identique dans chaque scénario. Les barres indiquent le débit moyen en pourcentage de celui d’une artère sans plaque dans les mêmes conditions. Les deux hypothèses restent visibles quelle que soit la case « stent ».','Compare the two columns at the same heart rate within each scenario. Bars show mean flow as a percentage of flow through a plaque-free artery under the same conditions. Both scenarios remain visible regardless of the stent checkbox.'],
+sliderR:['Résistance en aval pendant l’hyperémie simulée','Downstream resistance during simulated hyperemia'],
+resNote:['100 % correspond au repos. Baissez la résistance pour simuler la dilatation des petits vaisseaux à fréquence de repos. Seul le scénario d’hyperémie change.','100% represents rest. Lower resistance to simulate dilation of small vessels at resting heart rate. Only the hyperemia scenario changes.'],
+clinicalQ:['Que peut-on en conclure pour le diagnostic ?','What does this tell us about diagnosis?'],
+clinicalA:['Une artère peut laisser passer assez de sang au repos mais limiter la hausse du débit quand les besoins augmentent. En clinique, la FFR aide à évaluer une sténose en comparant la pression en aval à la pression aortique pendant une hyperémie maximale. Ici, les pressions sont simulées et la dilatation est hypothétique. Aucun seuil clinique de FFR ne s’applique. Ces résultats ne permettent ni de diagnostiquer une ischémie ni de décider de poser un stent.','An artery may carry enough blood at rest yet limit the rise in flow as demand increases. Clinicians use FFR to assess narrowing by comparing distal and aortic pressures during maximal hyperemia. Here the pressures are simulated and dilation is hypothetical. Clinical FFR thresholds do not apply. These results cannot diagnose ischemia or determine whether a stent is needed.'],
+limitsQ:['Calcul et sensibilité aux hypothèses','Calculation and sensitivity to assumptions'],
+limitsA:['Le rapport de pression divise la pression moyenne de sortie par celle d’entrée sur 240 instants. Le rapport des débits compare l’hyperémie au repos pour la même artère. La plage ci-dessous fait varier la résistance de 20 à 60 % du repos. Elle décrit la sensibilité du modèle, sans donner d’intervalle de confiance clinique.','The pressure ratio divides mean outlet pressure by mean inlet pressure over 240 time points. The flow ratio compares hyperemia to rest for the same artery. The range below varies resistance from 20 to 60% of resting resistance. It illustrates model sensitivity and is not a clinical confidence interval.']
+})
+function impact(){
+ const s=state.before.s,d=Math.min(.1,s),R=+$('distal').value/100
+ const rate=a=>Math.round((+$('freq').value+a)* (state.med==='beta' ? .85 : 1))
+ const run=(r,a=0)=>[s,d,0].map(x=>cycle(rate(a),x,1/r))
+ const sets=[run(1),run(.5,30),run(R)]
+ $('resValue').textContent=Math.round(R*100)+' %'
+ $('conditions').textContent=T('Sans stent → Avec stent','No stent → With stent')+' · '+pct(s)+' → '+pct(d)+T(' de rétrécissement du diamètre',' diameter narrowing')
+ const relative=(i,k)=>sets[i][k].mean/sets[i][2].mean
+ $('scenarioGrid').innerHTML=sets.map(([v,w],i)=>{
+ const ratio=x=>val(x.mean*[1,.5,R][i]/(x.inlet.reduce((a,b)=>a+b)/240),3)
+ return '<div class="labpanel"><h3>'+[T('Repos','Rest'),T('Effort','Exercise'),T('Hyperémie','Hyperemia')][i]+' · '+v.rate+' bpm</h3>'+T('Débit relatif','Relative flow')+'<div class="pair">'+[T('Sans','Without'),T('Avec','With')].map((name,k)=>'<div>'+name+'<br><b>'+pct(relative(i,k))+'</b><i style="width:'+Math.min(100,relative(i,k)*100)+'%"></i></div>').join('')+'</div>'+T('Pression sortie / entrée','Outlet / inlet pressure')+'<br><b>'+ratio(v)+' → '+ratio(w)+'</b></div>'
+ }).join('')
+ const delta=100*(relative(0,0)-relative(1,0))
+ $('insight').textContent=(s<=.1?T('À 10 % ou moins, le modèle conserve le même diamètre. ','At 10% or less the model keeps the same diameter. '):T('Sans stent, l’écart de débit relatif entre repos et effort est de ','Without a stent, the relative flow gap between rest and exercise is ')+val(Math.abs(delta),1)+' points. ')+T('Débit en hyperémie / débit au repos, sans puis avec stent simulé','Hyperemic / resting flow, without then with a simulated stent')+' · '+[0,1].map(k=>'×'+val(sets[2][k].mean/sets[0][k].mean)).join(' → ')
+ $('sensitivity').textContent=T('Rapport des débits sans stent','Flow ratio without a stent')+' · '+[.6,.2].map(r=>'×'+val(cycle(rate(0),s,1/r).mean/sets[0][0].mean)).join(' – ')
+}
+$('distal').oninput=impact
+$('reset').addEventListener('click',()=>{$('distal').value=35;impact()})
 function update(){
  const s=+$('sten').value/100,activity=+$('load').value,base=+$('freq').value+(activity===2?30:0),med=$('med').value
  $('stent').disabled=s<=.1
  if(s<=.1)$('stent').checked=false
  const stent=$('stent').checked,rate=med==='beta'?Math.round(.85*base):base
  const ref=cycle(base,0,activity),before=cycle(base,s,activity),now=cycle(rate,stent ? .1 : s,activity)
- state={now,before,ref,activity,med,stent}
+ state={now,before,ref,activity,med,stent};impact()
  $('axis').textContent=T('Débit en unités relatives · cycle de ','Flow in relative units · cycle of ')+Math.round(60000/rate)+' ms'
  $('diam').textContent=Math.round(100*s)+' %';$('bpm').textContent=$('freq').value+' bpm'
  $('res').textContent=s<=.1?T('Option disponible au-delà de 10 % dans ce modèle.','Available above 10% in this model.'):stent?T('Sténose résiduelle supposée de 10 %.','Assumed residual narrowing of 10%.'):T('La plaque limite le passage.','Plaque narrows the lumen.')
