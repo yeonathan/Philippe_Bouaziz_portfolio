@@ -141,6 +141,16 @@ $('csv').onclick=()=>{
  data.forEach((v,i)=>rows.push([i/240,v.p,v.q,v.d,out.curve[i],out.best.r*out.curve[i],i%2?'test':mode===0&&i?'unused':mode===2?'flow_pressure':'flow',out.best.s,out.best.r,+$('noise').value/100,seed].join(',')))
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='cardiastre-v65.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
+if(document.documentElement.classList.contains('embedded')){
+ window.setLabLanguage=l=>{fr=l==='fr';translate()}
+ window.importV2=(diameter,resistance)=>{
+  s=diameter;r=resistance;seed=65;reveal=false;frame=120
+  $('noise').value=2;$('sensor').selectedIndex=2;solve()
+ }
+ document.querySelectorAll('a[href^="https"]').forEach(a=>a.target='_top')
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe($('observed'))
+}
+let visible=true
 translate();window.onresize=()=>{heat();traces()}
-function tick(now){if(playing&&last){frame=(frame+Math.min(100,now-last)*76*240/60000)%240;traces()}last=now;requestAnimationFrame(tick)}
+function tick(now){if(visible&&playing&&last){frame=(frame+Math.min(100,now-last)*76*240/60000)%240;traces()}last=now;requestAnimationFrame(tick)}
 requestAnimationFrame(tick)

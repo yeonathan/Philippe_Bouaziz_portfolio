@@ -5,9 +5,9 @@
 .explore{margin-left:auto;font-weight:650;font-size:15px}.labgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;margin-top:22px}.labgrid>div{min-width:0}.labpanel{padding:18px;border-radius:16px;background:#202333}.labpanel label{display:block;font-weight:600;margin:12px 0}.labpanel label:first-child{margin-top:0}.labpanel label.switch{display:flex}.lead{max-width:780px;margin-top:8px}.legend .refDots{width:9px;height:9px;border-radius:50%;border:2px solid #fff0cd}#profileChart{height:270px}#pinn{background:linear-gradient(115deg,#161824,#11242d);scroll-margin-top:12px}.labfoot{margin-top:15px}.labfoot p{max-width:660px}#err{color:var(--mint)}#readings b{font-size:clamp(20px,2.4vw,32px)}.labgrid .legend{margin-top:12px}#controls{scroll-margin-top:15px}
 @media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
 #impact{scroll-margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair b{font-size:20px}.pair i{display:block;height:7px;border-radius:6px;margin-top:6px;background:var(--mint)}.pair>div:first-child i{background:#ff9995}#impact .labpanel{margin-top:12px}#impact h3{margin-top:0}
-#plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}</style>
+#plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}#v65{margin-top:32px;scroll-margin-top:18px}#v65 iframe{display:block;width:100%;height:1600px;border:none;margin-top:16px}#v65 .box{margin:14px 0}#transferStatus{color:var(--mint)}#v65 .row{flex-wrap:wrap;gap:12px}#v65 button{white-space:normal}</style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
-<div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p></div>
+<div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>
 <div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
 <div class="workspace"><article class="stage">
 <div class="row"><small data-t="live"></small><span id="phase"></span></div>
@@ -86,7 +86,18 @@
 <p data-t="litTwin"></p></details></article>
 <details><summary data-t="model"></summary><p data-t="method"></p><h3 data-t="tech"></h3><p data-t="training"></p><p data-t="equation"></p><p data-t="validate"></p><p data-t="math"></p><p data-t="limits"></p><h3 data-t="sources"></h3>
 <div class="footlinks"><a href="https://www.nhlbi.nih.gov/health/atherosclerosis" data-t="ref1"></a><a href="https://www.nhlbi.nih.gov/health/stents" data-t="ref2"></a><a href="https://doi.org/10.1093/eurheartj/ehae177" data-t="ref3"></a></div>
-</details><footer>Cardiastre V2 · Philippe Bouaziz · <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v2">GitHub</a></footer></main>
+</details>
+<section id="v65">
+<article>
+<small data-t="part65"></small><h2 data-t="question65"></h2>
+<p class="lead" data-t="explain65"></p>
+<div class="three"><div><h3 data-t="a65"></h3><p data-t="a65b"></p></div><div><h3 data-t="b65"></h3><p data-t="b65b"></p></div><div><h3 data-t="c65"></h3><p data-t="c65b"></p></div></div>
+<p class="box" data-t="scope65"></p>
+<div class="row"><button id="transfer65" data-t="use65"></button><a id="open65" data-t="solo65"></a></div>
+<p class="note" role="status" id="transferStatus"></p></article>
+<iframe loading="lazy" id="lab65" title="Cardiastre V65"></iframe>
+<a href="#controls" data-t="up65"></a></section>
+<footer>Cardiastre V2 + V65 · Philippe Bouaziz · <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v2">GitHub</a></footer></main>
 <script src="pinn.js"></script><script>
 const words={
 lab:['Physiologie · Simulation interactive','Physiology · Interactive simulation'],
@@ -291,8 +302,52 @@ litClinical:['La FFR clinique repose sur des pressions mesurées pendant une hyp
 litTwin:['Ce jumeau expérimental synchronise deux simulations de débit. Les courbes ne sont pas des ECG. Pour personnaliser le modèle, il faudrait mesurer la géométrie, le débit et les pressions du même patient puis vérifier les prédictions sur des mesures indépendantes.','This experimental twin synchronizes two simulated flow traces. They are not ECGs. Personalization would require geometry, flow and pressure measurements from the same patient and testing against independent measurements.']
 })
 words.engineCredit=["Développement assisté par Astra 6.3 (mode faible). Le moteur JavaScript exécute la simulation dans le navigateur, sans MATLAB.","Developed with assistance from Astra 6.3 (Low mode). The JavaScript engine runs the simulation in your browser without MATLAB."]
+Object.assign(words,{
+jump65:['Aller à la suite · V65, retrouver la sténose ↓','Continue to V65 · Reconstruct the narrowing ↓'],
+part65:['04 / Cardiastre V65 · Modèle inverse','04 / Cardiastre V65 · Inverse model'],
+question65:['Peut-on retrouver la sténose à partir du débit ?','Can we recover the narrowing from flow?'],
+explain65:['Dans la V2, vous choisissez le diamètre de l’artère et observez le débit. Dans la V65, le réseau fait le chemin inverse. Il cherche quelle combinaison de rétrécissement et de résistance en aval explique le mieux les signaux simulés.','In V2 you choose the artery diameter and observe flow. In V65 the model works backwards to find the combination of narrowing and downstream resistance that best explains the simulated signals.'],
+a65:['1 · Observer','1 · Observe'],a65b:['Commencez par un seul point de débit. Plusieurs artères différentes peuvent donner cette même valeur.','Start with one flow sample. Several different arteries can produce the same reading.'],
+b65:['2 · Reconstruire','2 · Reconstruct'],b65b:['Ajoutez un cycle de débit, puis la pression. Regardez la zone verte sur la carte des solutions possibles.','Add the flow waveform, then pressure. Watch the green region on the map of possible solutions.'],
+c65:['3 · Vérifier','3 · Verify'],c65b:['Révélez les valeurs initiales. Une courbe bien reproduite ne garantit pas que le diamètre a été retrouvé.','Reveal the original values. Matching the waveform does not guarantee that the diameter is correct.'],
+scope65:['La V65 démarre avec un cas indépendant. Vous pouvez aussi reprendre la sténose résiduelle de la V2 et sa résistance au repos ou à l’effort. La V65 génère alors un nouveau cycle à 76 bpm, avec un bruit de 0,02. Les traitements et la fréquence de la V2 ne sont pas transférés.','V65 starts with an independent case. You can also import the residual narrowing and rest or exercise resistance from V2. V65 generates a new beat at 76 bpm with noise of 0.02. V2 medications and heart rate are not transferred.'],
+use65:['Reprendre mon cas V2','Use my V2 case'],solo65:['Ouvrir V65 seule ↗','Open V65 separately ↗'],up65:['↑ Retour aux réglages V2','↑ Back to V2 controls']
+})
+const frame65=$('lab65')
+let pending65,watch65
+function sync65(){
+ const win=frame65.contentWindow
+ if(!win?.setLabLanguage)return
+ win.setLabLanguage(lang)
+ if(pending65){
+ win.importV2(...pending65);pending65=null
+ $('transferStatus').textContent=T('Cas V2 chargé. Révélez les valeurs ci-dessous pour vérifier la reconstruction.','V2 case loaded. Reveal the values below to check the reconstruction.')
+ }
+}
+frame65.onload=()=>{
+ const body=frame65.contentDocument.body
+ watch65?.disconnect()
+ watch65=new ResizeObserver(()=>frame65.style.height=Math.ceil(body.getBoundingClientRect().height+2)+'px')
+ watch65.observe(body);sync65()
+}
+$('transfer65').onclick=()=>{
+ const d=Math.round(100*state.now.s)
+ if(d>85){
+ pending65=null
+ $('transferStatus').textContent=T('La V65 couvre de 0 à 85 %. Réduisez la sténose dans la V2 avant de transférer ce cas.','V65 covers 0 to 85%. Lower the V2 narrowing before importing this case.')
+ return
+ }
+ pending65=[d,1/state.activity];frame65.loading='eager';sync65()
+ frame65.scrollIntoView({block:'start'})
+}
 function language(l){
- lang=l;document.documentElement.lang=l;document.title='Cardiastre V2 · '+txt('title')
+ lang=l;document.documentElement.lang=l;
+ $('open65').href='../cardiastre-v65/index.html?lang='+l
+ $('transferStatus').textContent=''
+ frame65.title=T('V65 · Reconstruction de la sténose','V65 · Reconstruct the narrowing')
+ if(!frame65.hasAttribute('src'))frame65.src=$('open65').href+'&embed=1'
+ else sync65()
+ document.title='Cardiastre V2 · '+txt('title')
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=txt(e.dataset.t))
  for(let a of ['fr','en'])$(a).setAttribute('aria-pressed',a===l)
  $('back').href='../../portfolio-v2'+T('','-en')+'.html#cardiastre'

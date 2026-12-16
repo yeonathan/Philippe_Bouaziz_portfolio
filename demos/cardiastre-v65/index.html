@@ -15,7 +15,12 @@ nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justif
 .lesson{margin-top:16px}.lesson h3{margin:16px 0 0;font-size:17px;color:var(--pink)}
 #ranges{color:#f9cab9}.eq{background:#0b1220;padding:12px;border-radius:10px;font:15px/1.8 monospace;color:var(--mint)}
 @media(max-width:770px){.steps{grid-template-columns:1fr}.steps button{padding:9px 12px}.steps strong{display:inline}.steps b{float:right;font-size:16px}}
-</style>
+
+html.embedded body{max-width:none;padding:0;background:transparent;display:flow-root}
+.embedded nav,.embedded header,.embedded #v2link{display:none}
+.embedded article,.embedded details{background:#161824;border-radius:22px}
+.embedded footer{padding-bottom:12px}
+</style><script>if(window!==parent && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
 <nav><strong>Cardiastre <span class="coral">V65</span></strong><a id="back">Portfolio</a><a id="prev" data-i="prev"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65">GitHub</a><button id="lang"></button></nav>
 <header><div><span class="tag">NOVORALIXα / INVERSE PINN</span><h1 data-i="title"></h1><p data-i="intro"></p></div><img id="heart" alt="" src="heart.svg"></header>
 <article class="guide">
@@ -58,4 +63,4 @@ nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justif
 <details><summary data-i="method"></summary><p data-i="physics"></p><p data-i="stats"></p><p data-i="tests"></p>
 <a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65#readme" data-i="read"></a></details>
 <footer data-i="warning"></footer>
-<script src="pinn.js"></script><script src="inverse.js"></script><script src="app.js?guide=2"></script></html>
+<script src="pinn.js"></script><script src="inverse.js"></script><script src="app.js?guide=3"></script></html>
