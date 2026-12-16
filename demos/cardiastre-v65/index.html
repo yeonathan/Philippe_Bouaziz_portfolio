@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardiastre V65</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 4% 60px;background:radial-gradient(ellipse at 85% 4%,#39202f,transparent 42%),#0b101a;color:#f8f6f7;font:16px/1.5 system-ui,sans-serif;--mint:#78ebcb;--pink:#ff998b;--line:#343747}
+nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{padding:20px 0;border-bottom:1px solid var(--line)}nav strong{font-size:20px;letter-spacing:-.7px}a,summary{color:var(--mint)}a{text-underline-offset:4px}small,.tag{font:600 12px/1.6 monospace;letter-spacing:1px;color:var(--mint)}h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.05em;line-height:1.07;margin:10px 0 14px}h2{font-size:20px;letter-spacing:-.5px}p,label{color:#bec6d6}header{display:grid;grid-template-columns:1fr 22%;align-items:center;padding:22px 0}header img{width:100%;max-height:180px;filter:drop-shadow(0 10px 22px #fa4f6533)}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}article,details{min-width:0;background:#161c29;border:1px solid var(--line);border-radius:20px;padding:22px}button,select{font:600 15px system-ui;color:inherit;background:#262e40;border:1px solid #465063;cursor:pointer;padding:11px 14px;border-radius:11px;max-width:100%}button:hover,select:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#08241f}select,input{display:block;width:100%;margin:7px 0 14px;accent-color:var(--mint)}select{white-space:normal}canvas{width:100%;height:123px;display:block;margin:6px 0 12px}#map{height:205px;margin:12px 0 0;background:#0b1220}article p,footer,.muted,label{font-size:14px}.coral{color:var(--pink)}.mint{color:var(--mint)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.metrics div,#answer{padding:13px;border-radius:12px;background:#0e1420;font-size:14px;color:#b9c3d7}.metrics b{display:block;font:600 26px monospace;color:#fff}.row b{font-variant-numeric:tabular-nums}.actions{justify-content:flex-start;margin-top:12px}#answer{margin-top:12px;color:var(--mint)}details,footer{margin-top:16px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0}footer{color:#b4bdce}#key{display:inline-block;width:70px;height:7px;background:linear-gradient(90deg,#203052,#78ebcb);border-radius:5px}
+@media(max-width:770px){.grid{grid-template-columns:1fr}article,details{padding:16px}nav{gap:9px;font-size:14px}nav strong{width:100%}header{display:block;position:relative}header img{position:absolute;right:0;top:15px;width:19%}h1{max-width:82%}header p{font-size:14px}.tag{letter-spacing:0}button,select{font-size:14px;padding:11px 9px}}
+</style>
+<nav><strong>Cardiastre <span class="coral">V65</span></strong><a id="back">Portfolio</a><a id="prev" data-i="prev"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65">GitHub</a><button id="lang"></button></nav>
+<header><div><span class="tag">NOVORALIXα / INVERSE PINN</span><h1 data-i="title"></h1><p data-i="intro"></p></div><img id="heart" alt="" src="heart.svg"></header>
+<main class="grid">
+<article><div class="row"><small data-i="signal"></small><button id="play"></button></div>
+<div class="row coral"><b data-i="obs"></b><b id="obsVal"></b></div><canvas id="observed" role="img"></canvas>
+<div class="row mint"><b data-i="fit"></b><b id="fitVal"></b></div><canvas id="fitted" role="img"></canvas>
+<div class="row muted"><span>0 ms</span><span>76 bpm</span><span>789 ms</span></div>
+<label><span data-i="phase"></span> <output id="time"></output><input type="range" min="0" max="239" value="120" id="phase"></label>
+<p data-i="scale"></p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<label><span data-i="give"></span><select id="sensor"><option data-i="one"></option><option data-i="flow"></option><option selected data-i="both"></option></select></label>
+<label><span data-i="noise"></span> <output id="sigma"></output><input id="noise" type="range" min="0" max="8" value="2"></label>
+<div class="actions"><button class="primary" id="next" data-i="next"></button><button id="reset" data-i="reset"></button><button id="csv">CSV ↓</button></div>
+</article>
+<article><small data-i="result"></small><h2 data-i="estimate"></h2>
+<div class="metrics"><div><span data-i="sten"></span><b id="s"></b></div><div><span data-i="res"></span><b id="r"></b></div></div>
+<button id="show"></button><div id="answer" hidden></div>
+<div style="margin-top:20px" class="row"><h2 data-i="ambiguity"></h2><i id="key"></i></div>
+<canvas id="map" role="img"></canvas>
+<p data-i="axes"></p>
+<div aria-live="polite"><p class="mint" id="count" style="margin:14px 0 5px"></p><p id="rmse"></p></div>
+<p style="margin-top:12px" data-i="tip"></p>
+</article></main>
+<details><summary data-i="method"></summary><p data-i="physics"></p><p data-i="stats"></p><p data-i="tests"></p>
+<a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65#readme" data-i="read"></a></details>
+<footer data-i="warning"></footer>
+<script src="pinn.js"></script><script src="inverse.js"></script><script src="app.js"></script></html>
