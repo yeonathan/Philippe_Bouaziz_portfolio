@@ -6,7 +6,7 @@
 @media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
 #impact{scroll-margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair b{font-size:20px}.pair i{display:block;height:7px;border-radius:6px;margin-top:6px;background:var(--mint)}.pair>div:first-child i{background:#ff9995}#impact .labpanel{margin-top:12px}#impact h3{margin-top:0}
 #plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}#v65{margin-top:32px;scroll-margin-top:18px}#v65 iframe{display:block;width:100%;height:1600px;border:none;margin-top:16px}#v65 .box{margin:14px 0}#transferStatus{color:var(--mint)}#v65 .row{flex-wrap:wrap;gap:12px}#v65 button{white-space:normal}</style>
-<main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
+<main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>
 <div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
 <div class="workspace"><article class="stage">
@@ -353,6 +353,7 @@ function language(l){
  $('back').href='../../portfolio-v2'+T('','-en')+'.html#cardiastre'
  $('heart').alt=T('Cœur et artère coronaire gauche en surbrillance','Heart with highlighted left coronary artery')
  $('tube').setAttribute('aria-label',txt('live'));$('plot').setAttribute('aria-label',txt('pulse'))
+ $('catalog').textContent=T('Données','Data');$('catalog').href='../catalogue/index.html?lang='+l
  $('old').href='../cardiastre/index.html?lang='+l;history.replaceState(null,'','?lang='+l+location.hash);update();evidence()
 }
 const cells=Array.from({length:104},(_,i)=>({x:(i*137)%936-18,y:Math.sin(i*107.85)*.85,v:.7+.45*Math.sin(i*2.52)**2}))
