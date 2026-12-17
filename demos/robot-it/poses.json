@@ -1,0 +1,578 @@
+[
+ {
+  "name": [
+   "Mountain",
+   "Montagne"
+  ],
+  "cue": [
+   "Stand tall with arms beside the hips.",
+   "Garder le buste droit et les bras le long du corps."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    10,
+    14,
+    0
+   ],
+   [
+    10,
+    14,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    0
+   ]
+  ],
+  "view": 20
+ },
+ {
+  "name": [
+   "Tree",
+   "Arbre"
+  ],
+  "cue": [
+   "Balance on the left leg. Lift the right knee outward and bring the hands overhead.",
+   "En appui à gauche, ouvrir le genou droit et rapprocher les mains au-dessus de la tête."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    168,
+    229,
+    0
+   ],
+   [
+    168,
+    229,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    52,
+    -85,
+    0
+   ]
+  ],
+  "view": 20
+ },
+ {
+  "name": [
+   "Raised hands",
+   "Mains levées"
+  ],
+  "cue": [
+   "Reach upward with both arms extended.",
+   "Étirer les deux bras vers le haut."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    176,
+    176,
+    0
+   ],
+   [
+    176,
+    176,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    0
+   ]
+  ],
+  "view": 20
+ },
+ {
+  "name": [
+   "Chair",
+   "Chaise"
+  ],
+  "cue": [
+   "Bend both knees, shift the hips back and reach up.",
+   "Fléchir les genoux, reculer les hanches et lever les bras."
+  ],
+  "trunk": 30,
+  "arms": [
+   [
+    150,
+    150,
+    90
+   ],
+   [
+    150,
+    150,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    54,
+    -23,
+    90
+   ],
+   [
+    54,
+    -23,
+    90
+   ]
+  ],
+  "view": 68
+ },
+ {
+  "name": [
+   "Warrior I",
+   "Guerrier I"
+  ],
+  "cue": [
+   "Bend the right knee forward, extend the left leg back and lift both arms.",
+   "Fléchir le genou droit, tendre la jambe gauche derrière et lever les bras."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    168,
+    229,
+    0
+   ],
+   [
+    168,
+    229,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    -43,
+    -43,
+    90
+   ],
+   [
+    72,
+    -4,
+    90
+   ]
+  ],
+  "view": 63
+ },
+ {
+  "name": [
+   "Warrior II",
+   "Guerrier II"
+  ],
+  "cue": [
+   "Open the arms at shoulder height and bend the right leg out.",
+   "Ouvrir les bras à hauteur des épaules et fléchir la jambe droite."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    90,
+    90,
+    0
+   ],
+   [
+    90,
+    90,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    44,
+    44,
+    0
+   ],
+   [
+    67,
+    1,
+    0
+   ]
+  ],
+  "view": 8
+ },
+ {
+  "name": [
+   "Warrior III",
+   "Guerrier III"
+  ],
+  "cue": [
+   "Align the extended arms, torso and lifted leg horizontally.",
+   "Aligner les bras tendus, le torse et la jambe levée à l’horizontale."
+  ],
+  "trunk": 90,
+  "arms": [
+   [
+    90,
+    90,
+    90
+   ],
+   [
+    90,
+    90,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    4,
+    4,
+    0
+   ],
+   [
+    -90,
+    -90,
+    90
+   ]
+  ],
+  "view": 78
+ },
+ {
+  "name": [
+   "Star",
+   "Étoile"
+  ],
+  "cue": [
+   "Spread the feet wide and extend both arms diagonally.",
+   "Écarter les pieds et tendre les bras en diagonale."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    125,
+    125,
+    0
+   ],
+   [
+    125,
+    125,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    31,
+    31,
+    0
+   ],
+   [
+    31,
+    31,
+    0
+   ]
+  ],
+  "view": 20
+ },
+ {
+  "name": [
+   "Goddess",
+   "Déesse"
+  ],
+  "cue": [
+   "Open the knees and lift both forearms vertically.",
+   "Ouvrir les genoux et relever les avant-bras à la verticale."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    90,
+    180,
+    0
+   ],
+   [
+    90,
+    180,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    68,
+    -3,
+    0
+   ],
+   [
+    68,
+    -3,
+    0
+   ]
+  ],
+  "view": 20
+ },
+ {
+  "name": [
+   "Standing forward fold",
+   "Pince debout"
+  ],
+  "cue": [
+   "Hinge forward and reach down alongside the shins.",
+   "Incliner le buste et descendre les mains le long des tibias."
+  ],
+  "trunk": 153,
+  "arms": [
+   [
+    -14,
+    -14,
+    90
+   ],
+   [
+    -14,
+    -14,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    0
+   ]
+  ],
+  "view": 64
+ },
+ {
+  "name": [
+   "Half lift",
+   "Demi-flexion avant"
+  ],
+  "cue": [
+   "Hold the torso parallel to the ground with hands below the shoulders.",
+   "Maintenir le torse parallèle au sol et les mains sous les épaules."
+  ],
+  "trunk": 90,
+  "arms": [
+   [
+    0,
+    0,
+    90
+   ],
+   [
+    0,
+    0,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    4,
+    4,
+    0
+   ],
+   [
+    4,
+    4,
+    0
+   ]
+  ],
+  "view": 70
+ },
+ {
+  "name": [
+   "Downward-facing dog",
+   "Chien tête en bas"
+  ],
+  "cue": [
+   "Lift the hips into an inverted V with arms reaching forward.",
+   "Lever les hanches en V inversé et allonger les bras devant."
+  ],
+  "trunk": 121,
+  "arms": [
+   [
+    57,
+    57,
+    90
+   ],
+   [
+    57,
+    57,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    -50,
+    -50,
+    90
+   ],
+   [
+    -50,
+    -50,
+    90
+   ]
+  ],
+  "view": 72
+ },
+ {
+  "name": [
+   "High plank",
+   "Planche haute"
+  ],
+  "cue": [
+   "Align hips and shoulders with wrists below shoulders.",
+   "Aligner les hanches et les épaules, poignets sous les épaules."
+  ],
+  "trunk": 65,
+  "arms": [
+   [
+    0,
+    0,
+    90
+   ],
+   [
+    0,
+    0,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    -65,
+    -65,
+    90
+   ],
+   [
+    -65,
+    -65,
+    90
+   ]
+  ],
+  "view": 75
+ },
+ {
+  "name": [
+   "Tabletop",
+   "Table à quatre pattes"
+  ],
+  "cue": [
+   "Place knees below hips and hands below shoulders.",
+   "Placer les genoux sous les hanches et les mains sous les épaules."
+  ],
+  "trunk": 73,
+  "arms": [
+   [
+    0,
+    0,
+    90
+   ],
+   [
+    0,
+    0,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    0,
+    -90,
+    90
+   ],
+   [
+    0,
+    -90,
+    90
+   ]
+  ],
+  "view": 65
+ },
+ {
+  "name": [
+   "Staff",
+   "Bâton"
+  ],
+  "cue": [
+   "Sit upright with both legs extended forward.",
+   "Redresser le buste et tendre les deux jambes vers l’avant."
+  ],
+  "trunk": 0,
+  "arms": [
+   [
+    12,
+    12,
+    0
+   ],
+   [
+    12,
+    12,
+    0
+   ]
+  ],
+  "legs": [
+   [
+    90,
+    90,
+    90
+   ],
+   [
+    90,
+    90,
+    90
+   ]
+  ],
+  "view": 65
+ },
+ {
+  "name": [
+   "Boat",
+   "Bateau"
+  ],
+  "cue": [
+   "Lean back and raise straight legs, reaching forward with both hands.",
+   "Incliner le buste en arrière, lever les jambes et tendre les mains devant."
+  ],
+  "trunk": -36,
+  "arms": [
+   [
+    90,
+    90,
+    90
+   ],
+   [
+    90,
+    90,
+    90
+   ]
+  ],
+  "legs": [
+   [
+    132,
+    132,
+    90
+   ],
+   [
+    132,
+    132,
+    90
+   ]
+  ],
+  "view": 68
+ }
+]

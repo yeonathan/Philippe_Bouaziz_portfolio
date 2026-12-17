@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yoga Humanoid Training Dataset · Robot-it</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 4% 60px;max-width:1260px;background:#071522;color:#edf7ff;font:16px/1.5 system-ui;--mint:#78f3d9}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-bottom:18px;border-bottom:1px solid #264153}nav strong{margin-right:auto}a,small,output{color:var(--mint)}small{font: bold 13px monospace;letter-spacing:1px}h1{font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:16px 0}header{margin:28px 0}p{color:#bacddd;max-width:820px}main{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}article,aside,details{min-width:0;background:#102639;border:1px solid #28485b;border-radius:20px;padding:20px}canvas{width:100%;display:block;border-radius:13px;background:radial-gradient(ellipse at center,#21485b,#081724 78%)}button,select{background:#19394f;color:inherit;font:inherit;border:1px solid #3c6175;border-radius:10px;padding:10px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--mint)}button.primary{background:var(--mint);color:#082a32;font-weight:bold}label{display:block;margin:14px 0 6px}input[type=range],select{width:100%;accent-color:var(--mint)}input{accent-color:var(--mint)}output{float:right}h2{font-size:23px;margin:6px 0}details{margin-top:16px}summary{cursor:pointer}#error{font-size:26px;color:#ffcc87;font-weight:bold}#cue{min-height:48px}#legend{margin:8px 0;font-size:14px}.row{justify-content:space-between}#save{margin-top:18px}#save button{flex:auto}@media(max-width:800px){main{grid-template-columns:1fr}article,aside{padding:13px}nav{font-size:14px}#cue{min-height:0}}
+</style>
+<nav><strong>▣ Robot-it</strong><a id="lab"></a><a id="coach"></a><button id="lang"></button></nav>
+<header><small>ROBOT-IT / KINEMATICS 01</small><h1>Yoga Humanoid Training Dataset</h1><p id="intro"></p></header>
+<main><article>
+<div class="row"><small id="count"></small><span><button id="prev">←</button> <button id="next">→</button></span></div>
+<select id="pose"></select><p id="cue"></p>
+<canvas id="view" width="1000" height="800" role="img"></canvas>
+<p id="legend"></p>
+<div class="row"><button id="play" class="primary"></button><button id="hold"></button><output id="time"></output></div>
+<input type="range" min="0" max="120" value="60" id="frame">
+<label><output id="deg"></output><span id="cam"></span><input id="camera" type="range" min="-180" max="180" value="18"></label>
+</article><aside>
+<small id="training"></small><h2 id="goal"></h2>
+<p id="guide"></p><label for="joint" id="jointlabel"></label><select id="joint"></select>
+<label><output id="delta"></output><span id="offset"></span><input id="angle" type="range" min="-45" max="45" value="24"></label>
+<div id="error"></div><p id="metric"></p>
+<div class="row"><button id="correct" class="primary"></button><button id="reset"></button></div>
+<hr style="border:1px solid #264153;margin:22px 0"><small id="export"></small>
+<p id="desc"></p><div id="save" class="row"><button id="csv"></button><button id="json"></button></div>
+<p id="note"></p>
+</aside></main>
+<details><summary id="method"></summary><p id="info"></p><a href="poses.json" download>poses.json ↓</a></details>
+<script src="yoga.js"></script></html>
