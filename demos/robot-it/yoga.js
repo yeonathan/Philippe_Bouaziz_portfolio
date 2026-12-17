@@ -36,6 +36,7 @@ const ctx=$('view').getContext('2d')
 function draw(){
  const f=+$('frame').value,j=+$('joint').value,offset=+$('angle').value,a=+$('camera').value*R
  const A=sample(i,f),B=sample(i,f,offset,j)
+ physiology(A,B,f)
  const points=Object.keys(A),project=([x,y,z])=>[500+315*(x*Math.cos(a)+z*Math.sin(a)),713-315*y, z*Math.cos(a)-x*Math.sin(a)]
  const norm=p=>Math.hypot(...A[p].map((v,d)=>v-B[p][d]))
  const err=points.reduce((s,p)=>s+norm(p),0)/points.length
