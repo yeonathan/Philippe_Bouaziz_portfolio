@@ -111,7 +111,8 @@ function run(n){
 }
 function translate(){
  $('slogan').textContent=T('Even robots need to train.','Même les robots doivent s’entraîner.')
- $('adjust').textContent=T('In this animation, the robot spots a 32° difference in the mirror, levels its arms and repeats the raise.','Dans cette animation, le robot repère un écart de 32° dans le miroir, aligne ses bras et répète le mouvement.')
+ $('previous').textContent=T('Watch the mirror drill ↗','Voir l’exercice du miroir ↗')
+ $('adjust').textContent=T('Watch the robot settle into tree pose on a wooden deck by the sea. The ring follows its knee as the balance marker moves to the center of the glass display.','Sur une terrasse en bois face à la mer, le robot prend la posture de l’arbre. Le cercle suit son genou tandis que le repère d’équilibre rejoint le centre de la cible sur la vitre.')
  $('mirror').setAttribute('aria-label',$('adjust').textContent)
  $('action').href='workout.html?lang='+T('en','fr');$('action').textContent=T('Start a guided workout →','Choisir une séance guidée →')
  document.documentElement.lang=T('en','fr');$('lang').textContent=T('FR','EN')
