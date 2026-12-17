@@ -42,7 +42,7 @@
 <h3 id="phName"></h3>
 <div id="phGrid"></div>
 <p class="box" id="phResult"></p>
-<a id="phSource" target="_blank" rel="noopener"></a>
+<a id="phData"></a><br><a id="phSource" target="_blank" rel="noopener"></a>
 </div>
 <p data-t="notice"></p>
 </article>
@@ -543,6 +543,8 @@ function pharmacology(med,base,rate){
  $('phName').textContent=T(...drug)
  $('phGrid').innerHTML=effects.map((e,i)=>'<div><b>0'+(i+1)+' · '+titles[i]+'</b>'+T(...e)+'</div>').join('')
  $('phResult').textContent=T('Fréquence V2 à activité identique · ','V2 rate at the same activity · ')+base+' → '+rate+' bpm. '+(med==='beta'?T('Hypothèse fixe de −15 %, sans relation dose-effet.','Fixed −15% assumption without dose response.'):T('Aucun effet numérique du médicament sur le débit ou le rythme.','No numerical drug effect on flow or rate.'))+T(' La V65 ne reprend aucun médicament.',' V65 does not import medication effects.')
+ $('phData').textContent=T('Catalogue des effets des médicaments →','Drug effects catalogue →')
+ $('phData').href='../catalogue/index.html?lang='+lang+'&topic=Drugs'
  $('phSource').hidden=med==='none'
  $('phSource').href='https://dailymed.nlm.nih.gov/dailymed/search.cfm?query='+drug[1]
  $('phSource').textContent=T('Notices en anglais · ','Drug labels · ')+drug[1]+' ↗'
@@ -550,4 +552,3 @@ function pharmacology(med,base,rate){
 
 language(lang);if(playing)raf=requestAnimationFrame(tick)
 </script></html>
-

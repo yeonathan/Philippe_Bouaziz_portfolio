@@ -1,13 +1,19 @@
 const $=id=>document.getElementById(id)
-let fr=new URLSearchParams(location.search).get('lang')==='fr',category='All',limit=12,results=[]
+let fr=new URLSearchParams(location.search).get('lang')==='fr',category=new URLSearchParams(location.search).get('topic')==='Drugs'?'Drugs':'All',limit=12,results=[]
 const t=(a,b)=>fr?b:a
-const areas={All:['All','Tout'],Coronary:['Coronary flow','Débit coronaire'],Anatomy:['Vascular anatomy','Anatomie vasculaire'],Models:['Simulation','Simulation'],ECG:['ECG & rhythm','ECG et rythme'],Waves:['Waveforms','Signaux'],Imaging:['Imaging','Imagerie'],Outcomes:['Cohorts','Cohortes'],Molecular:['Molecular','Moléculaire']}
+const areas={All:['All','Tout'],Drugs:['Drug effects','Effets des médicaments'],Coronary:['Coronary flow','Débit coronaire'],Anatomy:['Vascular anatomy','Anatomie vasculaire'],Models:['Simulation','Simulation'],ECG:['ECG & rhythm','ECG et rythme'],Waves:['Waveforms','Signaux'],Imaging:['Imaging','Imagerie'],Outcomes:['Cohorts','Cohortes'],Molecular:['Molecular','Moléculaire']}
 const access={All:['All access types','Tous les accès'],Open:['Open','Ouvert'],Terms:['Check terms','Conditions à vérifier'],Controlled:['Controlled','Contrôlé'],Review:['Contributor review','Examen par le déposant']}
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_]/g,' ')
 function make(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
 function render(){
+ const params=new URLSearchParams({lang:t('en','fr')})
+ if(category==='Drugs')params.set('topic','Drugs')
+ history.replaceState(null,'','?'+params)
+ $('lead').textContent=category==='Drugs'?t('Explore cell experiments, animal tissue, human ECGs and clinical studies. These resources do not validate Cardiastre’s assumed rate change.','Explorez cellules, tissus animaux, ECG humains et études cliniques. Ces ressources ne valident pas la variation de fréquence supposée par Cardiastre.'):$('lead').dataset.default
+ $('sim').href='../cardiastre-v2/index.html?lang='+t('en','fr')+(category==='Drugs'?'#drugs':'')
+
  const words=norm($('q').value.trim()).split(/\s+/)
- results=datasets.filter(d=>(category==='All'||category===d.category)&&($('access').value==='All'||$('access').value===d.access)&&words.every(w=>norm([d.name,d.en,d.fr,d.url,d.source,...areas[d.category]].join(' ')).includes(w)))
+ results=datasets.filter(d=>(category==='All'||category===d.category||(category==='Drugs'&&/ecgrdvq|ecgdmmld/.test(d.url)))&&($('access').value==='All'||$('access').value===d.access)&&words.every(w=>norm([d.name,d.en,d.fr,d.url,d.source,...areas[d.category]].join(' ')).includes(w)))
  $('count').textContent=results.length+' / '+datasets.length+t(' resources',' ressources')
  $('cards').replaceChildren()
  results.slice(0,limit).forEach(d=>{
@@ -31,7 +37,8 @@ function translate(){
  $('title').textContent=t('Cardiovascular data atlas','Atlas des données cardiovasculaires')
  document.title='Cardiastre · '+$('title').textContent
  $('lead').textContent=t('Find data for coronary flow, cardiac imaging and beat prediction. Start with DEFINE-FLOW for pressure and flow, or MIT-BIH to reproduce the rhythm benchmark.','Explorez les données de débit coronaire, d’imagerie et de rythme. Commencez par DEFINE-FLOW pour la pression et le débit, ou MIT-BIH pour reproduire le test de rythme.')
- $('stats').innerHTML='<span><b>'+datasets.length+'</b> '+t('resources','ressources')+'</span><span><b>'+datasets.filter(d=>d.access==='Open').length+'</b> '+t('open','ouvertes')+'</span><span><b>8</b> '+t('topics','thèmes')+'</span>'
+ $('lead').dataset.default=$('lead').textContent
+ $('stats').innerHTML='<span><b>'+datasets.length+'</b> '+t('resources','ressources')+'</span><span><b>'+datasets.filter(d=>d.access==='Open').length+'</b> '+t('open','ouvertes')+'</span><span><b>'+(Object.keys(areas).length-1)+'</b> '+t('topics','thèmes')+'</span>'
  $('q').placeholder=t('Search FFR, ECG, MRI, MESA…','Rechercher FFR, ECG, IRM, MESA…');$('q').setAttribute('aria-label',$('q').placeholder)
  const chosen=$('access').value||'All';$('access').replaceChildren()
  for(const [k,v] of Object.entries(access))$('access').add(new Option(t(...v),k))

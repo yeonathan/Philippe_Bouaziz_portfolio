@@ -212,8 +212,8 @@ const datasets=[
   "access": "Open",
   "source": "PhysioNet",
   "url": "https://physionet.org/content/ecgdmmld/",
-  "en": "Rhythm or electrical activity. Check lead system and annotations.",
-  "fr": "Rythme ou activité électrique. Vérifier les dérivations et les annotations."
+  "en": "Randomized crossover trial in 22 healthy adults. Compare ECG repolarization across drug periods. No direct coronary flow measurements inferred.",
+  "fr": "Essai croisé randomisé chez 22 adultes en bonne santé. Comparer la repolarisation sur ECG selon le traitement. Aucun débit coronaire déduit."
  },
  {
   "name": "ECG Effects of Ranolazine, Dofetilide, Verapamil, and Quinidine",
@@ -221,8 +221,8 @@ const datasets=[
   "access": "Open",
   "source": "PhysioNet",
   "url": "https://physionet.org/content/ecgrdvq/",
-  "en": "Rhythm or electrical activity. Check lead system and annotations.",
-  "fr": "Rythme ou activité électrique. Vérifier les dérivations et les annotations."
+  "en": "Randomized crossover trial in 22 healthy adults. Compare ECG repolarization across drug periods. No direct coronary flow measurements inferred.",
+  "fr": "Essai croisé randomisé chez 22 adultes en bonne santé. Comparer la repolarisation sur ECG selon le traitement. Aucun débit coronaire déduit."
  },
  {
   "name": "ECG-ID Database",
@@ -997,5 +997,68 @@ const datasets=[
   "url": "https://www.cardiacatlas.org/",
   "en": "Collection of cardiac imaging cohorts and shape models",
   "fr": "Collection de cohortes d’imagerie et modèles de forme"
+ },
+ {
+  "name": "Doxorubicin · multi-omics",
+  "category": "Drugs",
+  "access": "Open",
+  "source": "Dryad",
+  "url": "https://doi.org/10.5061/dryad.g335f",
+  "en": "Expression profiling of human stem cell-derived cardiomyocytes exposed to doxorubicin. Explore molecular responses to injury.",
+  "fr": "Profils d’expression de cardiomyocytes dérivés de cellules souches humaines exposés à la doxorubicine. Étudier la réponse moléculaire aux lésions."
+ },
+ {
+  "name": "Doxorubicin · 100 genes",
+  "category": "Drugs",
+  "access": "Open",
+  "source": "Figshare",
+  "url": "https://doi.org/10.6084/m9.figshare.22404567",
+  "en": "Spatial transcriptomics of human iPSC-derived cardiomyocytes after 12 hours of doxorubicin or vehicle exposure. Four H5AD files.",
+  "fr": "Transcriptomique spatiale de cardiomyocytes humains dérivés d’iPSC après 12 h sous doxorubicine ou solvant témoin. Quatre fichiers H5AD."
+ },
+ {
+  "name": "Doxorubicin · co-culture",
+  "category": "Drugs",
+  "access": "Terms",
+  "source": "Zenodo",
+  "url": "https://doi.org/10.5281/zenodo.17974611",
+  "en": "Explore how endothelial cells modify the response of stem cell-derived cardiomyocytes to doxorubicin in vitro.",
+  "fr": "Étudier comment les cellules endothéliales modifient la réponse à la doxorubicine des cardiomyocytes dérivés de cellules souches in vitro."
+ },
+ {
+  "name": "Atorvastatin · plaque",
+  "category": "Drugs",
+  "access": "Open",
+  "source": "Figshare",
+  "url": "https://doi.org/10.6084/m9.figshare.21926049",
+  "en": "Mouse arterial histology. Compare plaque composition after restoration of flow with atorvastatin treatment. Animal tissue only.",
+  "fr": "Histologie artérielle chez la souris. Comparer la composition des plaques après restauration du débit ou sous atorvastatine. Tissu animal uniquement."
+ },
+ {
+  "name": "Digoxin · single ventricle",
+  "category": "Drugs",
+  "access": "Controlled",
+  "source": "NICHD DASH",
+  "url": "https://doi.org/10.57982/qx2x-mq22",
+  "en": "Multicenter pharmacokinetics and safety study of digoxin in infants with single-ventricle heart disease. Do not extrapolate to adults.",
+  "fr": "Étude multicentrique de la pharmacocinétique et de la sécurité de la digoxine chez les nourrissons ayant un ventricule unique. Ne pas extrapoler aux adultes."
+ },
+ {
+  "name": "Metoprolol + telmisartan + amlodipine",
+  "category": "Drugs",
+  "access": "Terms",
+  "source": "Zenodo",
+  "url": "https://doi.org/10.5281/zenodo.24663669",
+  "en": "Retrospective cohort with coronary disease. Heart rate and blood pressure after combination therapy. Cannot isolate the effect of metoprolol.",
+  "fr": "Cohorte rétrospective de patients coronariens. Fréquence et pression artérielle après trithérapie. Impossible d’isoler l’effet du métoprolol."
+ },
+ {
+  "name": "Clopidogrel · CYP2C19 / PON1",
+  "category": "Drugs",
+  "access": "Open",
+  "source": "SciELO Figshare",
+  "url": "https://doi.org/10.6084/m9.figshare.7899794",
+  "en": "Published tables and figures on platelet response to clopidogrel and genetic variants. Aggregate results only.",
+  "fr": "Tableaux et figures publiés sur la réponse plaquettaire au clopidogrel et les variants génétiques. Résultats agrégés uniquement."
  }
 ]
