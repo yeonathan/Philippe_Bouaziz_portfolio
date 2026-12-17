@@ -1,0 +1,167 @@
+const visual=()=>{
+ const defs={
+  source:['Mouvement','Motion','#66efd0',{source:['Cible','Target',[['OpenCap','OpenCap'],['Sinusoïde','Sine']]],joint:['Articulation','Joint',[['Cheville','Ankle'],['Genou','Knee'],['Hanche','Hip']]]}],
+  scale:['Amplitude','Amplitude','#f6bc75',{factor:['Facteur','Scale',0.2,1.5,.05]}],
+  smooth:['Lissage','Smoothing','#f6bc75',{width:['Rayon (points)','Radius (samples)',1,15,1]}],
+  offset:['Décalage','Offset','#f6bc75',{bias:['Angle (°)','Angle (°)',-25,25,1]}],
+  learn:['Apprentissage','Learning','#b598ff',{gain:['Gain','Gain',0,1.5,.05],count:['Corrections','Updates',0,50,1]}],
+  motor:['Moteur','Motor','#74bfff',{tau:['Retard (s)','Lag (s)',.04,.5,.01]}],
+  sink:['Analyse','Analysis','#66efd0',{}]
+ }
+ const defaults={source:0,joint:1,factor:.85,width:3,bias:5,gain:.6,count:8,tau:.12}
+ let list=[],pending=null,enabled=false
+ const label=b=>T(...defs[b.type]),name=b=>b.id+' · '+label(b)
+ function status(s,bad=false){$('feedback').textContent=s;$('feedback').className=bad?'bad':''}
+ function reset(){
+  list=['source','learn','motor','sink'].map((type,i)=>({id:i+1,type,from:i||null,args:args(type)}));pending=null
+ }
+ function args(type){return Object.fromEntries(Object.keys(defs[type][3]).map(k=>[k,defaults[k]]))}
+ function changed(){cancel();status(T('Modèle modifié. Lance la simulation.','Model changed. Run the simulation.'))}
+ function get(id){return list.find(b=>b.id===id)}
+ function draw(){
+  if(!enabled)return
+  const area=$('wires').getBoundingClientRect(),vertical=matchMedia('(max-width:610px)').matches
+  let paths=''
+  const center=el=>{const r=el.getBoundingClientRect();return [r.x-area.x+r.width/2,r.y-area.y+r.height/2]}
+  for(const block of list)if(block.from){
+   const [x,y]=center($('out'+block.from)),[u,v]=center($('in'+block.id))
+   let d
+   if(vertical)d=v>y&&v-y<90?'M'+x+' '+y+' L'+u+' '+v:'M'+x+' '+y+' v22 H9 V'+(v-22)+' H'+u+' V'+v
+   else if(u>x&&Math.abs(v-y)<4)d='M'+x+' '+y+' H'+u
+   else{
+    const lane=v>y?$('out'+block.from).parentNode.getBoundingClientRect().bottom-area.y+25:$('out'+block.from).parentNode.getBoundingClientRect().top-area.y-20
+    d='M'+x+' '+y+' h24 V'+lane+' H'+(u-24)+' V'+v+' H'+u
+   }
+   paths+='<path d="'+d+'" stroke="#76e7d4" fill="none" stroke-width="2.5" stroke-linejoin="round"/>'
+  }
+  $('wires').innerHTML=paths
+ }
+ function connect(b){
+  if(pending===null){
+   if(b.from){b.from=null;changed();render()}
+   else status(T('Sélectionne d’abord une sortie.','Select an output first.'),true)
+   return
+  }
+  for(let n=get(pending);n;n=get(n.from))if(n===b){status(T('Boucle interdite. Choisis une autre entrée.','Cycle detected. Choose another input.'),true);return}
+  for(const n of list)if(n.from===pending)n.from=null
+  b.from=pending;pending=null;changed();render()
+ }
+ function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+ function render(){
+  const nodes=$('nodes');nodes.replaceChildren()
+  for(const b of list){
+   const node=document.createElement('div');node.className='node';node.style.setProperty('--tone',defs[b.type][2])
+   if(!['source','sink'].includes(b.type)){
+    const del=button('×',()=>{list=list.filter(n=>n!==b);for(const n of list)if(n.from===b.id)n.from=b.from;pending=null;changed();render()})
+    del.className='del';del.setAttribute('aria-label',T('Supprimer ','Remove ')+name(b));node.append(del)
+   }
+   const h=document.createElement('h3');h.textContent=name(b);node.append(h)
+   if(b.type==='sink'){const hint=document.createElement('p');hint.textContent=T('Trajectoires · erreur · CSV','Trajectories · error · CSV');node.append(hint)}
+   for(const [k,spec] of Object.entries(defs[b.type][3])){
+    const l=document.createElement('label');l.textContent=T(...spec)
+    const sel=Array.isArray(spec[2]),el=document.createElement(sel?'select':'input')
+    el.id='param'+b.id+k
+    if(sel)spec[2].forEach((item,i)=>el.add(new Option(T(...item),i)))
+    else{el.type='number';el.min=spec[2];el.max=spec[3];el.step=spec[4]}
+    el.value=b.args[k];el.oninput=()=>{b.args[k]=el.value===''?null:Number(el.value);changed()};l.append(el);node.append(l)
+   }
+   for(const out of [false,true]){
+    if(b.type===(out?'sink':'source'))continue
+    const btn=button(out?(verticalArrow()):b.from?'●':'○',()=>{
+     if(!out)return connect(b)
+     pending=pending===b.id?null:b.id;render()
+     status(pending?name(b)+T(' → choisis une entrée.',' → choose an input.'):T('Sélection annulée.','Selection cleared.'))
+    })
+    btn.id=(out?'out':'in')+b.id;btn.className='port '+(out?'out':'in')+(out&&pending===b.id?' pending':'')
+    btn.title=(out?T('Sortie','Output'):T('Entrée','Input'))+' · '+name(b)+(!out&&b.from?' ← '+name(get(b.from)):'')
+    btn.setAttribute('aria-label',btn.title);node.append(btn)
+   }
+   nodes.append(node)
+  }
+  draw()
+ }
+ function verticalArrow(){return matchMedia('(max-width:610px)').matches?'↓':'→'}
+ function validate(model){
+  const assert=(ok,msg)=>{if(!ok)throw Error(msg||T('Fichier de modèle invalide.','Invalid model file.'))}
+  assert(Array.isArray(model)&&model.length>=2&&model.length<=10)
+  const ids=new Set(),used=new Set()
+  for(const b of model){
+   assert(b&&Object.hasOwn(defs,b.type)&&Number.isSafeInteger(b.id)&&b.id>0&&!ids.has(b.id)&&b.args)
+   ids.add(b.id)
+   for(const [k,s] of Object.entries(defs[b.type][3])){
+    const x=b.args[k],sel=Array.isArray(s[2]),min=sel?0:s[2],max=sel?s[2].length-1:s[3]
+    assert(Number.isFinite(x)&&x>=min&&x<=max&&(!(sel||s[4]===1)||Number.isInteger(x)),name(b)+' · '+T(...s)+' ('+min+'–'+max+')')
+   }
+  }
+  for(const kind of ['source','sink','learn','motor'])assert(model.filter(n=>n.type===kind).length===1,T('Un bloc requis : ','One block required: ')+T(...defs[kind]))
+  const map=new Map(model.map(n=>[n.id,n]))
+  for(const b of model){
+   assert(b.type==='source'?b.from===null:map.has(b.from)&&!used.has(b.from)&&map.get(b.from).type!=='sink',T('Vérifie l’entrée du bloc ','Check the input of block ')+name(b))
+   used.add(b.from)
+  }
+  const chain=[]
+  for(let b=model.find(b=>b.type==='sink');b;b=map.get(b.from)){assert(!chain.includes(b));chain.unshift(b)}
+  assert(chain.length===model.length&&chain.at(-3).type==='learn'&&chain.at(-2).type==='motor',T('Relie tous les blocs dans cet ordre : mouvement → filtres éventuels → apprentissage → moteur → analyse.','Connect all blocks in order: motion → optional filters → learning → motor → analysis.'))
+  return chain
+ }
+ async function simulate(){
+  pending=null;render()
+  try{
+   const chain=validate(list),source=chain[0].args,learning=chain.at(-3).args,motor=chain.at(-2).args
+   const plan={joint:source.joint,source:source.source,filters:structuredClone(chain.slice(1,-3)),gain:learning.gain,count:learning.count,tau:motor.tau}
+   status(T('Calcul…','Running…'))
+   const ok=await run(plan)
+   if(ok===undefined)return
+   if(!ok)throw Error($('result').textContent)
+   status(chain.map(b=>b.id).join(' → ')+'  ·  '+$('result').textContent.split('\n')[0])
+  }catch(e){status(e.message,true)}
+ }
+ function controls(){
+  const labels={visualTab:['Programmation visuelle','Visual programming'],codeTab:['Console','Console'],blockTitle:['ÉDITEUR DE BLOCS','BLOCK EDITOR'],restore:['Réinitialiser','Reset'],simulate:['▶ Simuler','▶ Simulate'],guideBlocks:['Clique sur la flèche de sortie puis sur le cercle d’entrée. Clique sur une entrée pleine pour la débrancher. Insère les filtres avant l’apprentissage. Une sortie dessert un seul bloc.','Select an output arrow then an input circle. Select a filled input to disconnect it. Place filters before learning. Each output connects to one block.']}
+  for(const [id,p] of Object.entries(labels))$(id).textContent=T(...p)
+  $('palette').replaceChildren(...['scale','smooth','offset','learn','motor'].map(type=>button('+ '+T(...defs[type]),()=>{
+   if(list.length>=10||(['learn','motor'].includes(type)&&list.some(b=>b.type===type)))return status(T('Limite atteinte ou bloc déjà présent.','Limit reached or block already present.'),true)
+   const id=Math.max(...list.map(b=>b.id))+1
+   const pos=list.findIndex(n=>type==='motor'?n.type==='sink':type==='learn'?['motor','sink'].includes(n.type):['learn','motor','sink'].includes(n.type))
+   const next=list[pos]
+   list.splice(pos,0,{id,type,args:args(type),from:next.from});next.from=id;pending=null;changed();render()
+  })))
+ }
+ function open(flag){
+  enabled=flag
+  $('subtitle').textContent=flag?T('Relie les blocs pour apprendre au robot à reproduire un mouvement.','Connect blocks to train the robot to reproduce a motion.'):T('Écris une formule, lance le calcul et explore les résultats.','Write a formula, run the calculation and explore the results.')
+  $('tag').textContent=T('LABORATOIRE NUMÉRIQUE / 03','NUMERICAL LAB / 03')
+  document.body.classList.toggle('visual',flag);$('blockLab').hidden=!flag
+  $('visualTab').setAttribute('aria-pressed',String(flag));$('codeTab').setAttribute('aria-pressed',String(!flag))
+  history.replaceState(null,'',location.pathname+location.search+(flag?'#blocks':'#console'))
+  if(flag){cancel();render();simulate()}else run()
+ }
+ $('visualTab').onclick=()=>open(true);$('codeTab').onclick=()=>open(false)
+ $('lang').onclick=()=>{fr=!fr;history.replaceState(null,'','?lang='+(fr?'fr':'en'));translate();controls();open(enabled)}
+ $('restore').onclick=()=>{reset();simulate()}
+ $('simulate').onclick=simulate
+ $('exportGraph').onclick=()=>{try{validate(list);download('blocks.json',new Blob([JSON.stringify({version:1,blocks:list},null,2)],{type:'application/json'}))}catch(e){status(e.message,true)}}
+ $('importGraph').onclick=()=>$('graphFile').click()
+ $('graphFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return
+  try{
+   if(file.size>30000)throw Error('30 kB max')
+   const o=JSON.parse(await file.text());if(o.version!==1)throw Error('Version 1')
+   validate(o.blocks);list=o.blocks;pending=null;simulate()
+  }catch(err){status(err.message,true)}
+ }
+ matchMedia('(max-width:610px)').addEventListener('change',render)
+ new ResizeObserver(draw).observe($('board'))
+ reset();controls();open(location.hash==='#blocks'||location.hash==='')
+}
+function transformTargets(rows,plan){
+ let q=rows.map((r,n)=>plan.source===0?[r[4],-r[5],r[6]]:[15,55,70].map(k=>k*(1-Math.cos(n*Math.PI/20))/2))
+ for(const {type,args} of plan.filters){
+  if(type==='smooth'){
+   const w=args.width
+   q=q.map((p,n)=>{const a=q.slice(Math.max(0,n-w),n+w+1);return p.map((_,j)=>a.reduce((s,v)=>s+v[j],0)/a.length)})
+  }else q=q.map(p=>p.map(x=>type==='scale'?x*args.factor:x+args.bias))
+ }
+ return q.map((p,n)=>[n/25,0,0,0,p[0],-p[1],p[2]])
+}
+visual()

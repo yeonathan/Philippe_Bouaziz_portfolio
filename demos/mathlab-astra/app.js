@@ -33,7 +33,7 @@ function cancel(){
  for(const id of ['key','probe','empty','result','status'])$(id).textContent=''
  $('canvas').hidden=true;$('csv').disabled=$('png').disabled=true;$('result').className='';mark()
 }
-async function run(){
+async function run(plan=null){
  cancel();const id=token,lo=$('lo').valueAsNumber,hi=$('hi').valueAsNumber,code=$('code').value
  const finish=({error,output,series:lines})=>{
   if(id!==token)return
@@ -46,19 +46,27 @@ async function run(){
   $('canvas').hidden=false;$('csv').disabled=$('png').disabled=false
   paint();probe(.5)
  }
- if(!(hi>lo&&Number.isFinite(hi-lo)))return finish({error:T('Vérifie les bornes, x max doit dépasser x min.','Check bounds. x max must exceed x min.')})
+ if(!plan?.filters&&!(hi>lo&&Number.isFinite(hi-lo)))return finish({error:T('Vérifie les bornes, x max doit dépasser x min.','Check bounds. x max must exceed x min.')})
  $('status').textContent=T('Calcul…','Running…')
  timer=setTimeout(()=>{finish({error:T('Temps limite atteint. Simplifie le script.','Time limit reached. Simplify the script.')});token++},8000)
  try{
-  const robot=/^\s*(robot|learn)\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
+  const robot=plan?.source===1?null:plan?.filters||/^\s*(robot|learn)\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
   if(id!==token)return
+  if(plan?.filters){
+   const rows=plan.source===1?Array.from({length:201}):robot[0].frames
+   const cmd=['learn',['ankle','knee','hip'][plan.joint],plan.gain,plan.count,plan.tau].join(' ')
+   const t=learn(cmd,[{frames:transformTargets(rows,plan)}])
+   finish(showMotion(t));renderPose()
+   $('description').textContent=$('selectJoint').selectedOptions[0].textContent+' · '+(plan.source===1?T('Sinusoïde','Sine'):'OpenCap')+' · '+plan.filters.length+T(' filtre(s)',' filter(s)')+' · x = s, y = °'
+   return true
+  }
   if(/^learn\s/.test(code.trim())){
    $('originLink').href='../robot-it/v4.html?lang='+(fr?'fr':'en')
    finish(showMotion(learn(code,robot)));renderPose();return
   }
   worker=new Worker('engine.js?v=ilc');worker.onmessage=e=>finish(e.data);worker.onerror=e=>finish({error:e.message||T('Moteur indisponible','Engine unavailable')})
   worker.postMessage({code,lo,hi,fr,robot,motion:trial?{t:trial.times,ref:trial.target.map(p=>p[trial.joint]),initial:trial.first.map(p=>p[trial.joint]),updated:trial.last.map(p=>p[trial.joint]),rmse:trial.history.map(p=>p[trial.joint])}:null})
- }catch(e){finish({error:e.message})}
+ }catch(e){finish({error:e.message});return false}
 }
 const short=n=>Number(n.toPrecision(4)).toString()
 function paint(cursor){

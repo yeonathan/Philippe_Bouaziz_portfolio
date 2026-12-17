@@ -111,4 +111,4 @@ $('vectors').onclick=()=>{
  run();$('code').scrollIntoView({block:'center'})
 }
 examples.push(motionExample)
-translate();load(4)
+translate();$('code').value=examples[4][2]

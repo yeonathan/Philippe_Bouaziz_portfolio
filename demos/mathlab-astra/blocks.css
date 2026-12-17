@@ -1,0 +1,16 @@
+#modes{margin:0 0 16px}#modes button[aria-pressed=true],#simulate{background:#66efd0;color:#061a26;font-weight:bold}
+body.visual #presets,body.visual main>article:first-child,body.visual #manual,body.visual #settings,body.visual #vectors,body.visual #originLink{display:none}
+body.visual main{display:block}body.visual #canvas{height:265px}
+#blockLab{padding:16px}#board{position:relative;background:radial-gradient(#253651 1px,transparent 1px) 0 0/16px 16px,#091426;border:1px solid #2e4165;border-radius:14px;margin:14px 0}
+#nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:68px 52px;padding:35px 32px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:relative;background:linear-gradient(145deg,#192844,#101d36);box-shadow:0 6px 12px #02091680;border-radius:14px;border:1px solid #435572;border-top:3px solid var(--tone);padding:12px;min-width:0}
+.node h3{margin:0 0 10px;font-size:16px;color:var(--tone);overflow-wrap:anywhere}
+.node label{display:block;font-size:14px;color:#c0cce2;margin-top:6px}
+.node input,.node select{display:block;width:100%;margin-top:4px;padding:6px;font-size:16px}
+.node .port{position:absolute;top:50%;transform:translateY(-50%);background:#09172a;border:2px solid var(--tone);color:var(--tone);padding:0;border-radius:50%;width:29px;height:29px;font-size:17px;line-height:20px;z-index:2}
+.node .out{right:-16px}.node .in{left:-16px}.node .port.pending{background:#ffe282;color:#0a1021;border-color:#ffe282;box-shadow:0 0 0 5px #ffe28233}
+.node .del{padding:2px 8px;float:right;margin-left:4px}#feedback{color:#9df4df;max-width:100%;overflow-wrap:anywhere;flex:1 1 270px}#feedback.bad{color:#ffb594}
+#palette button{padding:7px 11px}#guideBlocks{font-size:15px}#simulate{min-height:44px}
+@media(max-width:1060px){#nodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){#nodes{grid-template-columns:1fr;padding:26px 19px;gap:46px}.node{padding:12px 18px}.node .port{top:auto;left:50%;transform:translateX(-50%);right:auto}.node .out{bottom:-16px}.node .in{top:-16px}.node label{display:flex;align-items:center;justify-content:space-between;gap:6px}.node input,.node select{width:53%}#palette{gap:7px}#blockLab{padding:10px}#simulate{width:100%}}
