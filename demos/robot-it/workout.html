@@ -7,7 +7,7 @@
 <nav><strong>▣ Robot-it</strong><a id="back">Portfolio</a><a id="lab"></a><button id="lang"></button></nav>
 <header><small>ROBOT-IT / MOVE</small><h1 id="title"></h1><p id="note"></p></header>
 <section style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-bottom:26px"><video style="width:min(100%,660px);border-radius:18px" id="mirror" src="tel-aviv.mp4" poster="tel-aviv.jpg" controls muted playsinline preload="metadata"></video>
-<div style="flex:1;min-width:min(240px,100%)"><small>ROBOT-IT / 01</small><h2 id="slogan"></h2><p id="adjust"></p><a id="action"></a><br><a id="yogaData" href="yoga.html">Robot-it V3 · Yoga Humanoid Training Dataset →</a><br><a href="yoga.mp4">Yoga · V1 ↗</a><br><a id="previous" href="mirror.mp4"></a></div></section>
+<div style="flex:1;min-width:min(240px,100%)"><small>ROBOT-IT / 01</small><h2 id="slogan"></h2><p id="adjust"></p><a id="action"></a><br><a id="v4" href="v4.html">Robot-it V4 · MuJoCo →</a><br><a id="yogaData" href="yoga.html">Robot-it V3 · Yoga Humanoid Training Dataset →</a><br><a href="yoga.mp4">Yoga · V1 ↗</a><br><a id="previous" href="mirror.mp4"></a></div></section>
 <div id="choice" class="tabs"></div>
 <main><article>
 <div id="room"><canvas id="coach" width="1000" height="880" role="img"></canvas><span id="timer"></span><small id="stageText"></small></div>
@@ -18,6 +18,6 @@
 <ul id="plan"></ul><div id="safety" class="box"></div></aside></main>
 <footer id="foot"></footer>
 <script src="motion.js"></script><script src="coach.js?v=tlv"></script><script>
-function linkYoga(){document.getElementById('yogaData').href='yoga.html?lang='+document.documentElement.lang}
+function linkYoga(){document.getElementById('v4').href='v4.html?lang='+document.documentElement.lang;document.getElementById('yogaData').href='yoga.html?lang='+document.documentElement.lang}
 linkYoga();document.getElementById('lang').addEventListener('click',linkYoga)
 </script></html>

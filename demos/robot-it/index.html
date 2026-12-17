@@ -10,7 +10,7 @@ body{background:radial-gradient(ellipse at 70% 0,#223355,transparent 58%),#08132
 <nav><strong>▣ Robot-it</strong><a id="back">Portfolio</a><a id="legacy" data-t="legacy"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it">GitHub</a><button id="lang"></button></nav>
 <header><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p></header>
 <section style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-bottom:26px"><video style="width:min(100%,660px);border-radius:18px" id="mirror" src="tel-aviv.mp4" poster="tel-aviv.jpg" controls muted playsinline preload="metadata"></video>
-<div style="flex:1;min-width:min(240px,100%)"><small>ROBOT-IT / 01</small><h2 id="slogan"></h2><p id="adjust"></p><a id="action"></a><br><a id="yogaData" href="yoga.html">Robot-it V3 · Yoga Humanoid Training Dataset →</a><br><a href="yoga.mp4">Yoga · V1 ↗</a><br><a id="previous" href="mirror.mp4"></a></div></section>
+<div style="flex:1;min-width:min(240px,100%)"><small>ROBOT-IT / 01</small><h2 id="slogan"></h2><p id="adjust"></p><a id="action"></a><br><a id="v4" href="v4.html">Robot-it V4 · MuJoCo →</a><br><a id="yogaData" href="yoga.html">Robot-it V3 · Yoga Humanoid Training Dataset →</a><br><a href="yoga.mp4">Yoga · V1 ↗</a><br><a id="previous" href="mirror.mp4"></a></div></section>
 <div id="tasks" class="tabs"></div>
 <main><article>
 <div class="pair"><b data-t="demo"></b><b id="who"></b></div>
@@ -33,6 +33,6 @@ body{background:radial-gradient(ellipse at 70% 0,#223355,transparent 58%),#08132
 <details open><summary data-t="how"></summary><p data-t="method"></p><p data-t="limit"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/robot-it#readme" data-t="read"></a></details>
 <footer data-t="foot"></footer>
 <script src="motion.js"></script><script src="humanoid.js?v=tlv"></script><script>
-function linkYoga(){document.getElementById('yogaData').href='yoga.html?lang='+document.documentElement.lang}
+function linkYoga(){document.getElementById('v4').href='v4.html?lang='+document.documentElement.lang;document.getElementById('yogaData').href='yoga.html?lang='+document.documentElement.lang}
 linkYoga();document.getElementById('lang').addEventListener('click',linkYoga)
 </script></html>

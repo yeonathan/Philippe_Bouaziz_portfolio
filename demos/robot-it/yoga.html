@@ -6,7 +6,7 @@ header{background:linear-gradient(90deg,#081627 19%,#081627ed 43%,#08162720),url
 main{margin-top:16px;grid-template-columns:1fr 1fr}.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.triptych>div{min-width:0;background:#081724;border:1px solid #34516a;border-radius:16px;padding-top:12px}.triptych small{font-size:14px}.triptych div:nth-child(2) small{color:#ffbf78}.triptych canvas{background:radial-gradient(ellipse,#163a50,#081724 74%)}#view{max-width:630px;margin:auto}#cue{min-height:0}#trace{margin-top:12px}#readout{color:white}details{margin:12px 0}#apply{border-color:var(--mint)}#pose{font-weight:bold;font-size:19px;margin-top:8px}#metric{margin:6px 0}
 @media(max-width:800px){main{grid-template-columns:1fr}header{padding:16px;background-image:linear-gradient(90deg,#081627ee,#08162799),url(tel-aviv.jpg)}header h1,header p{max-width:100%}.triptych{gap:3px}.triptych small{font-size:10px;letter-spacing:0}.triptych>div{border-radius:8px}.studio{padding:8px}#readout{margin:4px 0}#time{font-size:13px}}
 </style>
-<nav><strong>▣ Robot-it V3</strong><a id="lab"></a><a id="coach"></a><a id="phLink" href="#physiology"></a><button id="lang"></button></nav>
+<nav><strong>▣ Robot-it V3</strong><a id="v4" href="v4.html">Robot-it V4 →</a><a id="lab"></a><a id="coach"></a><a id="phLink" href="#physiology"></a><button id="lang"></button></nav>
 <header><small>NOVORALIXα   /   ROBOT-IT V3</small><h1 id="vtitle">Human &amp; humanoid</h1><p id="intro"></p></header>
 <article id="observed">
 <small>TENSORFLOW · MOVENET / 2D</small>
@@ -50,4 +50,4 @@ main{margin-top:16px;grid-template-columns:1fr 1fr}.triptych{display:grid;grid-t
 <div><small id="angleHead"></small><table style="width:100%;text-align:left;line-height:2.1;font-variant-numeric:tabular-nums;margin:12px 0" id="phRows"></table><button id="angleCSV"></button></div>
 </div></article>
 <details><summary id="method"></summary><p id="info"></p><a href="poses.json" download>poses.json ↓</a></details>
-<script src="physiology.js"></script><script src="yoga-v3.js"></script><script src="observations.js"></script><script src="empirical.js"></script><script src="twin.js?v=real"></script></html>
+<script src="physiology.js"></script><script src="yoga-v3.js"></script><script src="observations.js"></script><script src="empirical.js"></script><script src="twin.js?v=real"></script><script>function v4link(){document.getElementById('v4').href='v4.html?lang='+(new URLSearchParams(location.search).get('lang')==='fr'?'fr':'en')}v4link();document.getElementById('lang').addEventListener('click',v4link)</script></html>
