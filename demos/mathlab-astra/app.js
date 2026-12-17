@@ -13,7 +13,7 @@ function translate(){
  for(const [id,p] of Object.entries(text))$(id).textContent=T(...p)
  $('code').setAttribute('aria-label',$('editor').textContent);$('canvas').setAttribute('aria-label',$('graph').textContent)
  $('presets').replaceChildren(...examples.map((e,i)=>{const b=document.createElement('button');b.textContent=T(e[0],e[1]);b.onclick=()=>load(i);return b}))
- $('docs').innerHTML=T('<p>Une commande par ligne. Utilise le point décimal, les radians et # pour les commentaires. Chaque exécution repart de zéro. Raccourci Ctrl ou ⌘ + Entrée.</p>','<p>One command per line. Use decimal points, radians and # for comments. Each run starts fresh. Shortcut Ctrl or ⌘ + Enter.</p>')+
+ $('docs').innerHTML='<p>'+T('Après learn, les vecteurs t (s), ref, initial, updated (angles en degrés) et rmse (erreur par répétition) restent disponibles pour la dernière articulation entraînée dans cette page. Essaie max(updated) ou norm(ref-updated)/sqrt(201).','After learn, vectors t (s), ref, initial, updated (angles in degrees) and rmse (error by repetition) remain available for the last joint trained on this page. Try max(updated) or norm(ref-updated)/sqrt(201).')+'</p>'+'<code>learn knee 0.6 8 0.12</code><p>'+T('Commande autonome · articulation (ankle, knee, hip), gain, nombre de corrections, constante de temps en secondes.','Standalone command · joint (ankle, knee, hip), gain, updates, time constant in seconds.')+'</p>'+T('<p>Une commande par ligne. Utilise le point décimal, les radians et # pour les commentaires. Chaque exécution repart de zéro. Raccourci Ctrl ou ⌘ + Entrée.</p>','<p>One command per line. Use decimal points, radians and # for comments. Each run starts fresh. Shortcut Ctrl or ⌘ + Enter.</p>')+
  '<code>a = 3<br>plot a*sin(x)<br>diff x^3 + cos(x)<br>ode -2*y | 1<br>A = [2,1;1,3]<br>inv(A)<br>lusolve(A,[1;2])<br>mean([3,5,7])<br>sqrt(-1)</code>'+
  T('<p>plot échantillonne 601 points. diff calcule une dérivée symbolique. ode résout y′ = f(x,y) avec la valeur initiale après | à x min, en 600 pas RK4 fixes. Vérifie les singularités et la convergence avant toute interprétation. Utilise x et y uniquement dans les expressions. Les scripts sont des fichiers texte. Les commandes robot utilisent le temps enregistré indépendamment des bornes.</p>','<p>plot samples 601 points. diff returns a symbolic derivative. ode solves y′ = f(x,y) with the initial value after | at x min using 600 fixed RK4 steps. Check singularities and convergence before interpreting results. Reserve x and y for expressions. Scripts are text files. Robot commands use recorded time independently of the bounds.</p>')+
  '<a href="../robot-it/v4.html?lang='+l+'">Robot-it V4 · MuJoCo ↗</a>'
@@ -22,12 +22,13 @@ function mark(){
  chosen=examples.findIndex(e=>e[2]===$('code').value)
  ;[...$('presets').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===chosen)))
  $('description').textContent=chosen<0?T('Script personnalisé','Custom script'):T(examples[chosen][5],examples[chosen][6])
- $('bounds').hidden=chosen===3
+ $('bounds').hidden=chosen===3||/^learn\s/.test($('code').value.trim())
 }
 function load(n){
  const e=examples[n];$('code').value=e[2];$('lo').value=e[3];$('hi').value=e[4];run()
 }
 function cancel(){
+ motionStop();$('motion').hidden=true
  token++;clearTimeout(timer);worker?.terminate();series=[];scale=null
  for(const id of ['key','probe','empty','result','status'])$(id).textContent=''
  $('canvas').hidden=true;$('csv').disabled=$('png').disabled=true;$('result').className='';mark()
@@ -49,10 +50,14 @@ async function run(){
  $('status').textContent=T('Calcul…','Running…')
  timer=setTimeout(()=>{finish({error:T('Temps limite atteint. Simplifie le script.','Time limit reached. Simplify the script.')});token++},8000)
  try{
-  const robot=/^\s*robot\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
+  const robot=/^\s*(robot|learn)\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
   if(id!==token)return
-  worker=new Worker('engine.js');worker.onmessage=e=>finish(e.data);worker.onerror=e=>finish({error:e.message||T('Moteur indisponible','Engine unavailable')})
-  worker.postMessage({code,lo,hi,fr,robot})
+  if(/^learn\s/.test(code.trim())){
+   $('originLink').href='../robot-it/v4.html?lang='+(fr?'fr':'en')
+   finish(showMotion(learn(code,robot)));renderPose();return
+  }
+  worker=new Worker('engine.js?v=ilc');worker.onmessage=e=>finish(e.data);worker.onerror=e=>finish({error:e.message||T('Moteur indisponible','Engine unavailable')})
+  worker.postMessage({code,lo,hi,fr,robot,motion:trial?{t:trial.times,ref:trial.target.map(p=>p[trial.joint]),initial:trial.first.map(p=>p[trial.joint]),updated:trial.last.map(p=>p[trial.joint]),rmse:trial.history.map(p=>p[trial.joint])}:null})
  }catch(e){finish({error:e.message})}
 }
 const short=n=>Number(n.toPrecision(4)).toString()
@@ -112,4 +117,4 @@ $('lang').onclick=()=>{fr=!fr;history.replaceState(null,'','?lang='+(fr?'fr':'en
 $('go').onclick=run
 for(const id of ['code','lo','hi'])$(id).oninput=cancel
 $('code').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}}
-translate();load(0)
+

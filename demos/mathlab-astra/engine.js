@@ -1,10 +1,11 @@
 importScripts('math.js')
 const allowed=new Set('abs acos acosh asin asinh atan atan2 atanh ceil cos cosh exp floor log log10 log2 max min mod pow round sign sin sinh sqrt tan tanh det inv transpose lusolve dot cross norm mean median std sum variance trace diag complex re im conj'.split(' '))
-onmessage=({data:{code,lo,hi,fr,robot}})=>{
+onmessage=({data:{code,lo,hi,fr,robot,motion}})=>{
  const say=(a,b)=>fr?a:b
  let line=0
  try{
   const scope=new Map(),output=[],series=[]
+  if(motion)for(const [k,v] of Object.entries(motion))scope.set(k,math.matrix(v))
   const fail=m=>{throw Error(m)}
   const parse=text=>{
    const tree=math.parse(text)
