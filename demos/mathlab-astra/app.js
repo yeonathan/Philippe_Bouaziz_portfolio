@@ -103,20 +103,20 @@ function probe(f){
 }
 $('canvas').onpointermove=e=>{if(scale)probe((e.offsetX-62)/(scale.w-85))}
 window.onresize=()=>paint()
-function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Bionicphysiolab.'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Bionic Physio Lab.'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('csv').onclick=()=>{
  const rows=[series.map((s,k)=>'x'+(k+1)+',y'+(k+1)).join(',')]
  for(let n=0;n<Math.max(...series.map(s=>s.points.length));n++)rows.push(series.map(s=>(s.points[n]||['','']).join(',')).join(','))
  download('csv',new Blob([rows.join('\r\n')],{type:'text/csv'}))
 }
 $('png').onclick=()=>{$('canvas').toBlob(b=>download('png',b))}
-$('save').onclick=()=>download('txt',new Blob(['# Bionicphysiolab '+$('lo').value+' '+$('hi').value+'\n'+$('code').value],{type:'text/plain'}))
+$('save').onclick=()=>download('txt',new Blob(['# Bionic Physio Lab '+$('lo').value+' '+$('hi').value+'\n'+$('code').value],{type:'text/plain'}))
 $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
  e.target.value=''
  if(f.size>20000)return alert(T('Fichier trop volumineux','File too large'))
- const txt=await f.text(),m=txt.match(/^# (?:Bionicphysiolab|modelLab|astra) (\S+) (\S+)\r?\n/)
+ const txt=await f.text(),m=txt.match(/^# (?:Bionic Physio Lab|Bionicphysiolab|modelLab|astra) (\S+) (\S+)\r?\n/)
  if(txt.length-(m?.[0].length||0)>4000)return alert('4 000 max.')
  if(m){$('lo').value=m[1];$('hi').value=m[2]}
  $('code').value=txt.slice(m?.[0].length||0);cancel()
