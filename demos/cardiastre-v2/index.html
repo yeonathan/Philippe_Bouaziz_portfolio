@@ -5,7 +5,14 @@
 .explore{margin-left:auto;font-weight:650;font-size:15px}.labgrid{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;margin-top:22px}.labgrid>div{min-width:0}.labpanel{padding:18px;border-radius:16px;background:#202333}.labpanel label{display:block;font-weight:600;margin:12px 0}.labpanel label:first-child{margin-top:0}.labpanel label.switch{display:flex}.lead{max-width:780px;margin-top:8px}.legend .refDots{width:9px;height:9px;border-radius:50%;border:2px solid #fff0cd}#profileChart{height:270px}#pinn{background:linear-gradient(115deg,#161824,#11242d);scroll-margin-top:12px}.labfoot{margin-top:15px}.labfoot p{max-width:660px}#err{color:var(--mint)}#readings b{font-size:clamp(20px,2.4vw,32px)}.labgrid .legend{margin-top:12px}#controls{scroll-margin-top:15px}
 @media(max-width:890px){.labgrid{grid-template-columns:1fr}.explore{grid-column:1/-1;margin:8px auto 0}#readings{grid-template-columns:1fr}#readings div{display:flex;justify-content:space-between;align-items:center;gap:10px}#readings b{white-space:nowrap}header .tools{margin-left:auto}}
 #impact{scroll-margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair b{font-size:20px}.pair i{display:block;height:7px;border-radius:6px;margin-top:6px;background:var(--mint)}.pair>div:first-child i{background:#ff9995}#impact .labpanel{margin-top:12px}#impact h3{margin-top:0}
-#plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}#v65{margin-top:32px;scroll-margin-top:18px}#v65 iframe{display:block;width:100%;height:1600px;border:none;margin-top:16px}#v65 .box{margin:14px 0}#transferStatus{color:var(--mint)}#v65 .row{flex-wrap:wrap;gap:12px}#v65 button{white-space:normal}</style>
+#plot{height:310px}#evidence h2{margin-top:24px}#evidence .row{flex-wrap:wrap}#evidence select{max-width:100%}#v65{margin-top:32px;scroll-margin-top:18px}#v65 iframe{display:block;width:100%;height:1600px;border:none;margin-top:16px}#v65 .box{margin:14px 0}#transferStatus{color:var(--mint)}#v65 .row{flex-wrap:wrap;gap:12px}#v65 button{white-space:normal}#phList{display:flex;flex-wrap:wrap;gap:8px}
+#phList button[aria-pressed=true]{background:var(--mint);color:#071e24}
+#phGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+#phGrid div{background:#121927;border:1px solid var(--line);border-radius:16px;padding:16px}
+#phGrid b{color:var(--mint);display:block;margin-bottom:8px}
+#phGrid div:last-child b{color:var(--peach)}
+#drugs{scroll-margin-top:16px}
+</style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>
 <div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
@@ -25,8 +32,20 @@
 <label><output id="bpm"></output><span data-t="initial"></span><input type="range" id="freq" min="50" max="140" step="1" value="76"></label>
 <label><span data-t="effort"></span><select id="load"><option value="1" data-t="rest"></option><option value="2" data-t="eff"></option></select></label>
 <label><span data-t="meds"></span><select id="med"><option value="none" data-t="none"></option><option value="beta" data-t="beta"></option><option value="stat" data-t="stat"></option><option value="anti" data-t="anti"></option></select></label>
-<p class="box" id="explain"></p>
+<a href="#drugs" data-t="phJump"></a><p class="box" id="explain"></p>
 </aside></div>
+<article class="lower" id="drugs">
+<small data-t="phTag"></small><h2 data-t="phTitle"></h2>
+<p data-t="phIntro"></p>
+<div id="phList"></div>
+<div aria-live="polite">
+<h3 id="phName"></h3>
+<div id="phGrid"></div>
+<p class="box" id="phResult"></p>
+<a id="phSource" target="_blank" rel="noopener"></a>
+</div>
+<p data-t="notice"></p>
+</article>
 <article class="lower" id="pinn">
 <a href="#evidence" data-t="benchLink"></a>
 <div class="row"><small data-t="network"></small><a href="#controls" data-t="edit"></a></div>
@@ -233,7 +252,8 @@ function update(){
  $('res').textContent=s<=.1?T('Option disponible au-delà de 10 % dans ce modèle.','Available above 10% in this model.'):stent?T('Sténose résiduelle supposée de 10 %.','Assumed residual narrowing of 10%.'):T('La plaque limite le passage.','Plaque narrows the lumen.')
  $('rate').textContent=rate;$('section').textContent=pct(now.area);$('flow').textContent=pct(now.mean/ref.mean)
  $('lumen').textContent=T('Coupe longitudinale · ','Longitudinal view · ')+(stent?T('stent déployé','deployed stent'):s?T('plaque','plaque'):T('artère libre','open artery'))
- $('explain').textContent=txt(med+'Text')
+ pharmacology(med,base,rate)
+ $('explain').textContent=words[med+'Text']?txt(med+'Text'):T(...mechanism[med][3])+T(' Effet descriptif uniquement.',' Descriptive only.')
  $('comparison').textContent=T('Débit moyen relatif','Relative mean flow')+'   '+pct(before.mean/ref.mean)+' → '+pct(now.mean/ref.mean)
  $('interpret').textContent=T('Durée de la diastole simulée par battement','Simulated diastolic duration per beat')+' · '+[before,now].map(v=>Math.round(60000*(1-v.split)/v.rate)+' ms').join(' → ')+'. '+T('Les courbes se superposent si le débit est identique.','The curves overlap when flow is identical.')
  $('pause').textContent=playing?T('Ⅱ Pause','Ⅱ Pause'):T('▶ Animer','▶ Play')
@@ -469,5 +489,65 @@ $('sample').oninput=displayProfile
 $('widthNN').oninput=update
 $('paired').oninput=()=>{$('stent').checked=$('paired').checked;scene=-1;update()}
 window.onresize=()=>{render(0);displayProfile()}
+Object.assign(words,{
+ phJump:['Explorer les effets cellulaires ↓','Explore cellular effects ↓'],
+ phTag:['PHARMACOLOGIE · MÉCANISMES','PHARMACOLOGY · MECHANISMS'],
+ phTitle:['De la cellule au cœur','From cell to heart'],
+ phIntro:['Choisissez un exemple pour suivre son action. Seul le bêtabloquant modifie ici la fréquence simulée. Les autres mécanismes sont décrits qualitativement.','Choose an example to trace its effects. Only the beta blocker changes the simulated rate here. The other mechanisms are qualitative.']
+})
+// Each example describes one mechanism. Only beta uses the existing V2 rate factor.
+const mechanism={
+ none:[['Référence','Baseline'],
+ ['Le nœud sinusal produit des impulsions spontanées. Dans les cellules musculaires, l’entrée de calcium déclenche une libération de calcium intracellulaire.','The sinus node generates spontaneous impulses. In muscle cells, calcium entry triggers release of stored calcium.'],
+ ['Le signal se propage dans le myocarde. Les fibres se contractent puis se relâchent à mesure que le calcium libre diminue.','The impulse spreads through the myocardium. Fibers contract and then relax as free calcium falls.'],
+ ['La contraction éjecte le sang. La relaxation favorise le remplissage et la perfusion du ventricule gauche.','Contraction ejects blood. Relaxation favors filling and blood flow to the left ventricular muscle.']],
+ beta:[['Métoprolol','Metoprolol'],
+ ['Le blocage des récepteurs β₁ atténue la hausse de l’AMP cyclique et de l’entrée de calcium provoquée par l’adrénaline.','Blocking β₁ receptors blunts the adrenaline-driven rise in cyclic AMP and calcium entry.'],
+ ['Le nœud sinusal ralentit. La conduction auriculo-ventriculaire ralentit et la force de contraction peut diminuer à court terme.','The sinus node fires more slowly. Atrioventricular conduction slows and contraction can weaken acutely.'],
+ ['La demande en oxygène peut diminuer. Un ralentissement excessif peut entraîner une bradycardie symptomatique.','Oxygen demand may fall. Excessive slowing can cause symptomatic bradycardia.']],
+ vera:[['Vérapamil','Verapamil'],
+ ['Le blocage des canaux calciques de type L réduit l’entrée de Ca²⁺ dans les cellules nodales et musculaires.','L-type calcium channel blockade reduces Ca²⁺ entry in nodal and muscle cells.'],
+ ['La conduction ralentit dans le nœud auriculo-ventriculaire. Le myocarde se contracte moins fort et le muscle lisse artériel se relâche.','Conduction slows in the atrioventricular node. Myocardial force falls and arterial smooth muscle relaxes.'],
+ ['La fréquence ventriculaire peut diminuer dans certaines arythmies. Risques de bloc cardiaque et d’aggravation d’une insuffisance systolique.','Ventricular rate can fall in certain arrhythmias. Risks include heart block and worsening systolic heart failure.']],
+ dig:[['Digoxine','Digoxin'],
+ ['L’inhibition de la pompe Na⁺/K⁺ augmente le sodium intracellulaire. L’échangeur Na⁺/Ca²⁺ élimine alors moins de calcium.','Inhibiting the Na⁺/K⁺ pump raises intracellular sodium. The Na⁺/Ca²⁺ exchanger then removes less calcium.'],
+ ['Le calcium disponible augmente la force de contraction. Un effet vagal distinct ralentit la conduction auriculo-ventriculaire.','More available calcium increases contraction strength. A separate vagal effect slows atrioventricular conduction.'],
+ ['La contraction peut être plus forte malgré un rythme ventriculaire plus lent. La toxicité peut provoquer des arythmies graves.','Stronger contractions can coexist with a slower ventricular rate. Toxicity can cause serious arrhythmias.']],
+ dox:[['Doxorubicine','Doxorubicin'],
+ ['Dans les cardiomyocytes, des lésions de l’ADN liées à la topoisomérase IIβ et un stress mitochondrial peuvent endommager les cellules.','In cardiomyocytes, topoisomerase IIβ–related DNA damage and mitochondrial stress can injure cells.'],
+ ['La perte de cardiomyocytes et la fibrose peuvent modifier la structure du myocarde au fil du temps.','Loss of cardiomyocytes and fibrosis can remodel the myocardium over time.'],
+ ['Une cardiomyopathie peut apparaître pendant le traitement ou des années après. Le risque augmente avec l’exposition cumulée.','Cardiomyopathy can emerge during therapy or years later. Risk rises with cumulative exposure.']],
+ stat:[['Atorvastatine','Atorvastatin'],
+ ['Dans le foie, l’inhibition de la HMG-CoA réductase augmente les récepteurs du LDL et la captation du LDL sanguin.','In the liver, inhibiting HMG-CoA reductase increases LDL receptors and uptake of circulating LDL.'],
+ ['Une moindre exposition de la paroi artérielle au LDL favorise la stabilisation des plaques au fil du temps.','Reduced LDL exposure in the arterial wall favors plaque stabilization over time.'],
+ ['Le risque d’événements coronariens peut diminuer à long terme. Une sténose ne disparaît pas immédiatement.','Coronary event risk can fall over time. An existing narrowing does not immediately disappear.']],
+ anti:[['Clopidogrel','Clopidogrel'],
+ ['Le métabolite actif bloque irréversiblement les récepteurs P2Y₁₂ des plaquettes et réduit leur réponse à l’ADP.','The active metabolite irreversibly blocks platelet P2Y₁₂ receptors and reduces the response to ADP.'],
+ ['Les plaquettes s’agrègent moins au niveau d’une lésion artérielle ou d’un stent.','Fewer platelets aggregate at an injured arterial surface or stent.'],
+ ['Le risque de thrombose peut diminuer, mais le risque de saignement augmente.','Thrombosis risk can decrease while bleeding risk increases.']]
+}
+function pharmacology(med,base,rate){
+ const [drug,...effects]=mechanism[med]
+ const titles=[T('Cellule','Cell'),T('Tissu','Tissue'),T('Cœur et circulation','Heart and circulation')]
+ for(const [key,[label]] of Object.entries(mechanism)){
+  let b=document.getElementById('ph-'+key)
+  if(!b){
+   b=document.createElement('button');b.id='ph-'+key
+   b.onclick=()=>{$('med').value=key;scene=-1;update()}
+   $('phList').append(b)
+   if(!Array.from($('med').options).some(o=>o.value===key))$('med').add(new Option('',key))
+  }
+  b.textContent=T(...label);b.setAttribute('aria-pressed',String(med===key))
+  if(['vera','dig','dox'].includes(key))$('med').querySelector('[value='+key+']').textContent=T(...label)
+ }
+ $('phName').textContent=T(...drug)
+ $('phGrid').innerHTML=effects.map((e,i)=>'<div><b>0'+(i+1)+' · '+titles[i]+'</b>'+T(...e)+'</div>').join('')
+ $('phResult').textContent=T('Fréquence V2 à activité identique · ','V2 rate at the same activity · ')+base+' → '+rate+' bpm. '+(med==='beta'?T('Hypothèse fixe de −15 %, sans relation dose-effet.','Fixed −15% assumption without dose response.'):T('Aucun effet numérique du médicament sur le débit ou le rythme.','No numerical drug effect on flow or rate.'))+T(' La V65 ne reprend aucun médicament.',' V65 does not import medication effects.')
+ $('phSource').hidden=med==='none'
+ $('phSource').href='https://dailymed.nlm.nih.gov/dailymed/search.cfm?query='+drug[1]
+ $('phSource').textContent=T('Notices en anglais · ','Drug labels · ')+drug[1]+' ↗'
+}
+
 language(lang);if(playing)raf=requestAnimationFrame(tick)
 </script></html>
+
