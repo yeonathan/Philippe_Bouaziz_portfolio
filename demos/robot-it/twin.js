@@ -56,7 +56,7 @@ function skeleton(canvas,P,a,mode,ref){
 function twin(A,B,f,j,d,a){
  if(locale!==fr){
   locale=fr
-  const labels={vtitle:['Human & humanoid','Humain et humanoïde'],intro:['Replay 16 yoga gestures. Compare a synthetic human reference with a robot and its proposed correction.','Rejouez 16 gestes de yoga. Comparez une référence humaine synthétique au robot et à sa correction proposée.'],human:['Reference','Référence'],machine:['Robot','Robot'],prediction:['Corrected','Corrigé'],overlay:['Inspect the overlay','Voir la superposition'],apply:['Apply correction','Appliquer la correction'],profile:['02 / MOTION','02 / MOUVEMENT'],lineTitle:['Error across the movement','Erreur sur le mouvement'],pair:['Export comparison · CSV','Exporter la comparaison · CSV'],key:['Amber shows the current error and blue the proposed correction. A five-step search tests smaller angle changes across all 121 frames. The vertical line tracks playback.','Orange pour l’erreur actuelle et bleu pour la correction proposée. Cinq étapes testent des changements angulaires de plus en plus fins sur 121 images. Le trait vertical suit la lecture.']}
+  const labels={vtitle:['Human & humanoid','Humain et humanoïde'],human:['Reference','Référence'],machine:['Robot','Robot'],prediction:['Corrected','Corrigé'],overlay:['Inspect the overlay','Voir la superposition'],apply:['Apply correction','Appliquer la correction'],profile:['02 / MOTION','02 / MOUVEMENT'],lineTitle:['Error across the movement','Erreur sur le mouvement'],pair:['Export comparison · CSV','Exporter la comparaison · CSV'],key:['Amber shows the current error and blue the proposed correction. A five-step search tests smaller angle changes across all 121 frames. The vertical line tracks playback.','Orange pour l’erreur actuelle et bleu pour la correction proposée. Cinq étapes testent des changements angulaires de plus en plus fins sur 121 images. Le trait vertical suit la lecture.']}
   for(const [key,pair] of Object.entries(labels))$(key).textContent=T(...pair)
   $('human').parentElement.querySelector('canvas').setAttribute('aria-label',T('Synthetic reference','Référence synthétique'))
   $('trace').setAttribute('aria-label',T('Mean position error over five seconds','Erreur moyenne de position sur cinq secondes'))
@@ -80,4 +80,4 @@ $('pair').onclick=()=>{
  for(const f of frames)rows.push([poses[i].name[0],f,(f/24).toFixed(5),axes[+$('joint').value],$('angle').value,proposal,...series.map(s=>s[f].toFixed(4))].join(','))
  save('robot-it-v3-'+(i+1)+'.csv',rows.join('\r\n'),'text/csv')
 }
-initYoga()
+initYoga().then(()=>window.observedLanguage?.())
