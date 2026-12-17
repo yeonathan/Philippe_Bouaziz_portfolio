@@ -69,7 +69,7 @@ const name=id=>id<0?T('Rest','Repos'):T(...exercises[id][0])
 function translate(){
  $('slogan').textContent=T('Even robots need to train.','Même les robots doivent s’entraîner.')
  $('previous').textContent=T('Watch the mirror drill ↗','Voir l’exercice du miroir ↗')
- $('adjust').textContent=T('Watch the robot settle into tree pose on a wooden deck by the sea. The ring follows its knee as the balance marker moves to the center of the glass display.','Sur une terrasse en bois face à la mer, le robot prend la posture de l’arbre. Le cercle suit son genou tandis que le repère d’équilibre rejoint le centre de la cible sur la vitre.')
+ $('adjust').textContent=T('Watch the robot settle into tree pose on a beachfront deck in a simulated Tel Aviv sunset. The ring follows its knee as the balance marker moves to the center of the glass display.','Sur une terrasse en bois face à la mer dans une reconstitution de Tel Aviv au coucher du soleil, le robot prend la posture de l’arbre. Le cercle suit son genou tandis que le repère d’équilibre rejoint le centre de la cible sur la vitre.')
  $('mirror').setAttribute('aria-label',$('adjust').textContent)
  $('action').href='#choice';$('action').textContent=T('Choose a routine ↓','Choisir une séance ↓')
  document.documentElement.lang=T('en','fr');document.title='Robot-it · '+T('Workout','Entraînement')

@@ -38,6 +38,11 @@
 <small data-t="phTag"></small><h2 data-t="phTitle"></h2>
 <p data-t="phIntro"></p>
 <div id="phList"></div>
+<div class="box">
+<label><output id="phPct"></output><span data-t="narrow"></span><input id="phSten" type="range" min="0" max="90" value="65"></label>
+<label><input type="checkbox" id="phStent" style="width:auto"> <span data-t="metal"></span></label>
+<p id="phFlow" aria-live="polite"></p><small id="phLimit"></small>
+</div>
 <div aria-live="polite">
 <h3 id="phName"></h3>
 <div id="phGrid"></div>
@@ -492,7 +497,7 @@ window.onresize=()=>{render(0);displayProfile()}
 Object.assign(words,{
  phJump:['Explorer les effets cellulaires ↓','Explore cellular effects ↓'],
  phTag:['PHARMACOLOGIE · MÉCANISMES','PHARMACOLOGY · MECHANISMS'],
- phTitle:['De la cellule au cœur','From cell to heart'],
+ phTitle:['Effets des médicaments et stents','Drug effects & stents'],
  phIntro:['Choisissez un exemple pour suivre son action. Seul le bêtabloquant modifie ici la fréquence simulée. Les autres mécanismes sont décrits qualitativement.','Choose an example to trace its effects. Only the beta blocker changes the simulated rate here. The other mechanisms are qualitative.']
 })
 // Each example describes one mechanism. Only beta uses the existing V2 rate factor.
@@ -526,7 +531,19 @@ const mechanism={
  ['Les plaquettes s’agrègent moins au niveau d’une lésion artérielle ou d’un stent.','Fewer platelets aggregate at an injured arterial surface or stent.'],
  ['Le risque de thrombose peut diminuer, mais le risque de saignement augmente.','Thrombosis risk can decrease while bleeding risk increases.']]
 }
+$('phStent').oninput=()=>{$('stent').checked=$('phStent').checked;scene=-1;update()}
+$('phSten').oninput=()=>{$('sten').value=$('phSten').value;scene=-1;update()}
 function pharmacology(med,base,rate){
+ const {before,now,activity,stent}=state
+ $('phSten').value=$('sten').value
+ $('phPct').textContent=$('sten').value+' %'
+ $('phStent').checked=stent
+ $('phStent').disabled=$('stent').disabled
+ const norm=cycle(rate,0,activity).mean
+ const flow=s=>pct(cycle(rate,s,activity).mean/norm)
+ $('phFlow').textContent=T('Débit moyen relatif à fréquence et activité identiques · sans stent ','Relative mean flow at the same rate and activity · without stent ')+flow(before.s)+T(' · scénario choisi ',' · selected scenario ')+flow(now.s)+T(' · sténose résiduelle ',' · remaining narrowing ')+pct(now.s)
+ $('phLimit').textContent=T('Le stent maintient l’artère ouverte. La V2 suppose une sténose résiduelle de 10 % et désactive le stent à 10 % ou moins. Elle ne modélise ni thrombose ni resténose.','A stent holds the artery open. V2 assumes 10% residual narrowing and disables stenting at or below 10%. Thrombosis and restenosis are outside this model.')
+
  const [drug,...effects]=mechanism[med]
  const titles=[T('Cellule','Cell'),T('Tissu','Tissue'),T('Cœur et circulation','Heart and circulation')]
  for(const [key,[label]] of Object.entries(mechanism)){
