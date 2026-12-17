@@ -110,6 +110,10 @@ function run(n){
  first=false;phase=0;motionStatus()
 }
 function translate(){
+ $('slogan').textContent=T('Even robots need to train.','Même les robots doivent s’entraîner.')
+ $('adjust').textContent=T('In this animation, the robot spots a 32° difference in the mirror, levels its arms and repeats the raise.','Dans cette animation, le robot repère un écart de 32° dans le miroir, aligne ses bras et répète le mouvement.')
+ $('mirror').setAttribute('aria-label',$('adjust').textContent)
+ $('action').href='workout.html?lang='+T('en','fr');$('action').textContent=T('Start a guided workout →','Choisir une séance guidée →')
  document.documentElement.lang=T('en','fr');$('lang').textContent=T('FR','EN')
  $('back').href='../../portfolio-v2'+T('-en','')+'.html#robot-it'
  $('legacy').href='grid.html?lang='+document.documentElement.lang

@@ -17,3 +17,9 @@ Clamp step length to 0.65 radians and enforce angle limits. Hip depth uses a sca
 Run node verify.cjs. With gain 0.45, after 10 updates, errors for wave, reach and squat are approximately 0.565, 0.401 and 0.450 simulated cm. Playback speed does not affect a single update.
 
 [Earlier grid Q-learning demo](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/robot-it/grid.html)
+
+## [Guided workouts](workout.html?lang=en)
+
+Choose mobility, full body or low impact. The animated coach uses articulated joint angles and timed rest intervals. Smaller movements reduce range and slow the demonstration. The coach counts its own cycles. No camera or body tracking is used.
+
+[Even robots need to train](mirror.mp4) is a scripted mirror demonstration. The arm starts 32° below the target, moves into alignment and repeats the corrected raise. This clip illustrates feedback visually. The interactive learning lab computes its own updates separately.
