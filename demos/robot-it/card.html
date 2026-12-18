@@ -6,7 +6,7 @@
 <small>ROBOT-IT / CARDIAC</small>
 <h1 data-v="Un stent dans une artère en mouvement|A stent in a moving artery"></h1>
 <p data-v="Observez le robot suivre la cible, puis lancez dix essais. Comparez le débit avant et après l’ouverture du stent virtuel.|Watch the robot track the target, then run ten trials. Compare flow before and after the virtual stent opens."></p>
-<main><article>
+<p><a href="#learning" data-v="↓ Apprentissage du mouvement|↓ Motion learning"></a></p><main><article>
 <canvas id="scene" width="1000" height="600" role="img" aria-label="Robot-it Cardiac"></canvas>
 <section><b data-v="◎ Cible|◎ Target"></b><i data-v="● Robot|● Robot"></i><span id="phase"></span></section>
 <section><button class="primary" id="train"></button><button id="play"></button><button id="reset" data-v="Réinitialiser|Reset"></button></section>
@@ -24,6 +24,25 @@
 <canvas id="chart" role="img" aria-label="RMS"></canvas>
 <p id="note"></p>
 </aside></main>
+<details open id="learning">
+<summary style="font-size:21px;color:#78ebd4;font-weight:700" data-v="Apprentissage du mouvement|Motion learning"></summary>
+<p data-v="Le robot peut-il retrouver le geste entre deux positions observées ? Choisissez un modèle et déplacez le curseur pour comparer les deux trajectoires au même instant.|Can the robot reproduce motion between observed positions? Select a model and scrub the timeline to compare both paths at the same instant."></p>
+<main><div style="min-width:0">
+<section><b data-v="◎ Démonstration|◎ Demonstration"></b><i data-v="● Reproduction|● Reproduction"></i></section>
+<canvas id="trace" width="720" height="420" role="img"></canvas>
+<section><button id="replay" class="primary" data-v="↻ Rejouer|↻ Replay"></button><button id="pause2"></button><button id="steps"></button></section>
+<label for="scrub"><span id="stage"></span><output id="instant"></output></label>
+<input id="scrub" type="range" max="1000">
+<footer><div><span data-v="Écart instantané|Current distance"></span><strong id="gap"></strong></div><div><span data-v="Corrections|Corrections"></span><strong id="round"></strong></div></footer>
+<p data-v="Vue agrandie de la pointe du bras. Les petits points marquent les positions observées. La simulation du haut reste sur le modèle itératif complet. Les deux vues partagent la lecture et les répétitions.|Enlarged view of the arm tip. Small dots mark observed positions. The upper simulation keeps the full iterative model. Both views share playback and repetitions."></p>
+</div><aside>
+<h2 data-v="Modèles de reproduction|Motion models"></h2>
+<p data-v="Erreur RMS sur les 100 positions masquées, en unités graphiques. Une valeur basse indique un geste plus fidèle.|RMS error on the 100 hidden positions in drawing units. Lower values indicate closer reproduction."></p>
+<div id="models"></div>
+<p id="explain"></p>
+<p data-v="Chaque modèle reçoit 21 positions sur 121, espacées de 0,3 s. Les modèles linéaire et cubique utilisent ces points directement. Seul le modèle itératif évolue avec les répétitions. Le test mesure l’interpolation sur ce geste synthétique uniquement.|Each model receives 21 of 121 positions spaced 0.3 s apart. Linear and cubic models use them directly. Only the iterative model changes with repetition. This test measures interpolation within this synthetic gesture only."></p>
+</aside></main></details>
+
 <details open><summary data-v="Méthode et limites|Method and limitations"></summary>
 <p data-v="Le robot apprend une trajectoire synthétique par correction itérative. À chacun des 121 instants, il mémorise 30 % de l’écart à la démonstration pour l’essai suivant. Le battement se répète à phase identique. Changer les conditions relance l’apprentissage.|The robot learns a synthetic trajectory through iterative correction. At each of 121 time points it retains 30% of the deviation from the demonstration for the next trial. The beat repeats at the same phase. Changing conditions restarts training."></p>
 <p data-v="Le débit à pression constante suit une approximation de Poiseuille. La résistance est proportionnelle à la somme des longueurs divisées par le rayon local à la puissance quatre. Le maillage réduit géométriquement la plaque fictive là où il la recouvre. Les points illustrent le flux moyen.|At constant pressure, flow follows a Poiseuille approximation. Resistance scales with the sum of segment lengths divided by the fourth power of local radius. The mesh geometrically reduces the fictional plaque where they overlap. Dots illustrate mean flow."></p>
@@ -50,7 +69,7 @@ function score(){
  flow=[flux(0),flux(1)]
  $('bars').innerHTML=flow.map((q,j)=>'<label>'+[T('Sans stent','Without stent'),T('Avec stent','With stent')][j]+'<b>'+fmt(q*100)+' %</b></label><div style="background:#051520;border-radius:8px;margin:5px 0 12px"><div style="height:12px;border-radius:8px;background:'+ [gold,mint][j]+';width:'+q*100+'%"></div></div>').join('')
  $('note').textContent=T('Erreur initiale','Initial error')+' · '+fmt(hist[0])+' u → '+fmt(error)+' u'
- chart()
+ chart();compare()
 }
 function chart(){
  const a=$('chart'),w=a.clientWidth,g=a.getContext('2d');a.width=w*2;a.height=370;g.scale(2,2);g.font='13px system-ui'
@@ -103,7 +122,69 @@ let last=performance.now()
 function frame(now){
  if(run){t+=Math.min(80,now-last)/(left?1200:6000)
  if(t>=1){t=0;if(left){path=path.map((p,i)=>p.map((v,k)=>v+.3*(ref[i][k]-v)));score();if(!--left){t=1;run=false}buttons()}}}
- last=now;draw();requestAnimationFrame(frame)
+ last=now;draw();trace();requestAnimationFrame(frame)
 }
+let selected=0,tracks=[]
+const names=[T('Correction itérative','Iterative correction'),T('Interpolation linéaire','Linear interpolation'),T('Spline cubique','Cubic spline')]
+const descriptions=[
+ T('À chaque essai, le robot corrige 30 % de son erreur aux 21 points observés. Il relie ensuite les positions corrigées par des segments.','Each trial corrects 30% of the error at the 21 observed points. Straight segments connect the corrected positions.'),
+ T('Un segment relie chaque paire de positions observées. Le modèle suppose une vitesse constante dans chaque intervalle.','A straight line connects each pair of observations. The model assumes constant velocity in each interval.'),
+ T('La spline de Catmull-Rom estime la direction à partir des points voisins. Elle lisse les changements de direction, mais peut dépasser la cible.','The Catmull-Rom spline estimates direction from neighboring points. It smooths turns but can overshoot the target.')]
+function interpolate(source,i,cubic){
+ const j=Math.min(19,Math.floor(i/6)),u=i/6-j
+ return [0,1].map(k=>{
+ const at=n=>source[Math.max(0,Math.min(20,j+n))*6][k]
+ const a=at(-1),b=at(0),d=at(1),e=at(2)
+ return cubic?b+.5*u*(d-a+u*(2*a-5*b+4*d-e+u*(3*(b-d)+e-a))):b+(d-b)*u
+ })
+}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+function compare(){
+ tracks=names.map((name,m)=>ref.map((_,i)=>interpolate(m?ref:path,i,m===2)))
+ tracks.forEach((tr,m)=>{
+ const rms=Math.sqrt(tr.reduce((sum,p,i)=>sum+(i%6?dist(p,ref[i])**2:0),0)/100)
+ const button=$('model'+m)
+ button.textContent=names[m]+' · '+fmt(rms)+' u'
+ button.className=m===selected?'primary':''
+ button.setAttribute('aria-pressed',m===selected)
+ })
+ $('round').textContent=hist.length-1
+ $('explain').textContent=descriptions[selected]
+}
+names.forEach((_,m)=>{
+ const button=document.createElement('button')
+ button.id='model'+m
+ button.style='display:block;width:100%;margin-bottom:9px;text-align:left'
+ button.onclick=()=>{selected=m;compare();trace()}
+ $('models').append(button)
+})
+$('scrub').oninput=()=>{$('time').value=$('scrub').value;$('time').oninput()}
+$('pause2').onclick=$('play').onclick
+$('steps').onclick=()=>{selected=0;compare();$('train').click()}
+$('replay').onclick=()=>{t=0;run=true;buttons()}
+function trace(){
+ const g=$('trace').getContext('2d'),j=Math.round(t*120),tr=tracks[selected]
+ g.fillStyle='#061925';g.fillRect(0,0,720,420)
+ g.strokeStyle='#163343';g.lineWidth=1
+ for(let x=0;x<720;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,420);g.stroke()}
+ for(let y=0;y<420;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(720,y);g.stroke()}
+ const xy=([x,y])=>[40+(x-140)*1.21,200+(y-350)*2.6]
+ function mark(p,r,col,ring=false){g.beginPath();g.arc(...xy(p),r,0,7);g.strokeStyle=g.fillStyle=col;g.lineWidth=5;ring?g.stroke():g.fill()}
+ ;[ref,tr].forEach((list,k)=>{
+ g.strokeStyle=k?gold:mint;g.lineWidth=5;g.setLineDash(k?[10,8]:[])
+ for(const end of [121,j+1]){g.globalAlpha=end===121?.38:1;g.beginPath();list.slice(0,end).forEach(p=>g.lineTo(...xy(p)));g.stroke()}
+ g.globalAlpha=1;g.setLineDash([])
+ })
+ ref.forEach((p,i)=>{if(i%6===0)mark(p,5,mint)})
+ mark(ref[j],20,mint,true);mark(tr[j],11,gold)
+ $('gap').textContent=fmt(dist(tr[j],ref[j]))+' u'
+ $('instant').textContent=fmt(j/20)+' / 6 s'
+ $('stage').textContent=$('phase').textContent
+ $('scrub').value=$('time').value
+ $('pause2').textContent=$('play').textContent
+ $('steps').textContent=$('train').textContent
+ $('trace').setAttribute('aria-label',names[selected]+' · '+$('gap').textContent)
+}
+
 init();window.onresize=chart;requestAnimationFrame(frame)
 </script></html>
