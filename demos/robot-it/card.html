@@ -1,0 +1,109 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Robot-it Cardiac</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#123442,transparent 55%),#051520;color:#eefaff;font:16px/1.5 system-ui;margin:auto;max-width:1120px;padding:0 4% 60px}nav,section,footer,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:22px 0;border-bottom:1px solid #335262;margin-bottom:32px}a,output,b,small{color:#7eead9}small{font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}p,summary{color:#bdd2de}p{max-width:74ch}main{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}article,aside,details{background:#0d2433;border:1px solid #28485a;border-radius:20px;padding:18px;min-width:0}canvas{width:100%;display:block;border-radius:14px}button{background:#193849;color:white;border:1px solid #436373;padding:11px 14px;border-radius:12px;font:600 15px system-ui;cursor:pointer}button.primary{background:#76e9d2;color:#042331}h2{font-size:21px;margin:0 0 12px}section{justify-content:flex-start;margin:14px 0}input{width:100%;accent-color:#74eed6;margin:10px 0 18px}i{color:#ffb792;font-style:normal}footer div{flex:1;background:#061925;padding:10px;border-radius:12px}strong{display:block;font-size:23px}details{margin-top:16px}summary{cursor:pointer}aside p,article p{font-size:14px}#chart{height:185px} @media(max-width:800px){main{grid-template-columns:1fr}article,aside{padding:12px}footer{font-size:13px}strong{font-size:19px}}
+</style>
+<nav><a id="back">← Robot-it</a><a id="heart">Cardiastre →</a><button id="lang"></button></nav>
+<small>ROBOT-IT / CARDIAC</small>
+<h1 data-v="Un stent dans une artère en mouvement|A stent in a moving artery"></h1>
+<p data-v="Observez le robot suivre la cible, puis lancez dix essais. Comparez le débit avant et après l’ouverture du stent virtuel.|Watch the robot track the target, then run ten trials. Compare flow before and after the virtual stent opens."></p>
+<main><article>
+<canvas id="scene" width="1000" height="600" role="img" aria-label="Robot-it Cardiac"></canvas>
+<section><b data-v="◎ Cible|◎ Target"></b><i data-v="● Robot|● Robot"></i><span id="phase"></span></section>
+<section><button class="primary" id="train"></button><button id="play"></button><button id="reset" data-v="Réinitialiser|Reset"></button></section>
+<label for="time"><span data-v="Déroulé du geste|Motion timeline"></span><output id="pct"></output></label><input id="time" type="range" min="0" max="1000">
+<footer><div><span data-v="Essai|Trial"></span><strong id="trial"></strong></div><div><span data-v="Erreur RMS|RMS error"></span><strong id="err"></strong></div><div><span data-v="Couverture|Coverage"></span><strong id="cover"></strong></div></footer>
+<p data-v="La couverture indique la part de la zone jaune recouverte à la fin de l’essai. L’erreur mesure l’écart sur tout le trajet en unités graphiques (u).|Coverage is the share of the yellow region spanned at the end of the trial. Error measures deviation over the full path in drawing units (u)."></p>
+</article><aside>
+<h2 data-v="Conditions simulées|Simulated conditions"></h2>
+<label for="rate"><span data-v="Rythme cardiaque|Heart rate"></span><output id="bpm"></output></label><input id="rate" type="range" min="45" max="130" value="72">
+<label for="sten"><span data-v="Réduction du diamètre|Diameter reduction"></span><output id="depth"></output></label><input id="sten" type="range" min="10" max="75" value="50">
+<h2 data-v="Débit relatif|Relative flow"></h2>
+<div id="bars"></div>
+<p data-v="100 % correspond au tube sans rétrécissement. La barre du stent représente la fin de l’essai affiché.|100% represents the unobstructed tube. The stent bar shows the end of the current trial."></p>
+<h2 data-v="Erreur par essai (u)|Error per trial (u)"></h2>
+<canvas id="chart" role="img" aria-label="RMS"></canvas>
+<p id="note"></p>
+</aside></main>
+<details open><summary data-v="Méthode et limites|Method and limitations"></summary>
+<p data-v="Le robot apprend une trajectoire synthétique par correction itérative. À chacun des 121 instants, il mémorise 30 % de l’écart à la démonstration pour l’essai suivant. Le battement se répète à phase identique. Changer les conditions relance l’apprentissage.|The robot learns a synthetic trajectory through iterative correction. At each of 121 time points it retains 30% of the deviation from the demonstration for the next trial. The beat repeats at the same phase. Changing conditions restarts training."></p>
+<p data-v="Le débit à pression constante suit une approximation de Poiseuille. La résistance est proportionnelle à la somme des longueurs divisées par le rayon local à la puissance quatre. Le maillage réduit géométriquement la plaque fictive là où il la recouvre. Les points illustrent le flux moyen.|At constant pressure, flow follows a Poiseuille approximation. Resistance scales with the sum of segment lengths divided by the fourth power of local radius. The mesh geometrically reduces the fictional plaque where they overlap. Dots illustrate mean flow."></p>
+<p data-v="Exercice pédagogique en 2D sur données synthétiques. Aucun calcul de contrainte tissulaire, aucune validation clinique ni commande de dispositif médical. Ces résultats ne permettent pas de planifier une intervention.|Educational 2D exercise using synthetic data. No tissue stress analysis, clinical validation or medical device control. These results cannot guide an intervention."></p></details>
+<script>
+const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',T=(a,b)=>en?b:a,L=en?'en':'fr'
+document.documentElement.lang=L
+document.querySelectorAll('[data-v]').forEach(e=>e.textContent=T(...e.dataset.v.split('|')))
+$('lang').textContent=en?'FR':'EN'
+$('lang').onclick=()=>location.search='?lang='+T('en','fr')
+$('back').href='index.html?lang='+L
+$('heart').href='../cardiastre/index.html?lang='+L
+const c=$('scene').getContext('2d'),mint='#77f3dc',gold='#ffb37c',sin=Math.sin,clamp=x=>Math.min(1,Math.max(0,x)),fmt=n=>n.toLocaleString(L,{maximumFractionDigits:2})
+let t=.78,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,left=0,hist=[],path=[],ref=[],s,rate,flow
+function beat(u){return sin(12*Math.PI*u*rate/60)}
+function center(x,u){return 350+33*sin(x/175)+beat(u)*22}
+function goal(u){let z=clamp(u/.72),x=175+465*z*z*(3-2*z)+16*beat(u);return [x,center(x,u)]}
+function radius(x,offset,open,mid=path[120][0]){return 1-s*Math.exp(-((x-640-offset)**2)/4300)*(Math.abs(x-mid)<100?1-.87*open:1)}
+function flux(o){let r=0;for(let x=0;x<1000;x+=2)r+=radius(x,16*beat(1),o)**-4;return 500/r}
+function score(){
+ let error=Math.sqrt(path.reduce((sum,[x,y],j)=>sum+(x-ref[j][0])**2+(y-ref[j][1])**2,0)/121)
+ hist.push(error);$('trial').textContent=hist.length;$('err').textContent=fmt(error)+' u'
+ $('cover').textContent=Math.round(100*clamp((190-Math.abs(path[120][0]-ref[120][0]))/180))+' %'
+ flow=[flux(0),flux(1)]
+ $('bars').innerHTML=flow.map((q,j)=>'<label>'+[T('Sans stent','Without stent'),T('Avec stent','With stent')][j]+'<b>'+fmt(q*100)+' %</b></label><div style="background:#051520;border-radius:8px;margin:5px 0 12px"><div style="height:12px;border-radius:8px;background:'+ [gold,mint][j]+';width:'+q*100+'%"></div></div>').join('')
+ $('note').textContent=T('Erreur initiale','Initial error')+' · '+fmt(hist[0])+' u → '+fmt(error)+' u'
+ chart()
+}
+function chart(){
+ const a=$('chart'),w=a.clientWidth,g=a.getContext('2d');a.width=w*2;a.height=370;g.scale(2,2);g.font='13px system-ui'
+ for(let i=0;i<=4;i++){let y=152-i*34;g.fillStyle='#b9ccdb';g.fillText(i*20,3,y+4);g.fillStyle='#335063';g.fillRect(30,y,w-44,1)}
+ let n=Math.max(11,hist.length),X=i=>32+(w-49)*i/(n-1)
+ g.strokeStyle=mint;g.lineWidth=3;g.beginPath();hist.forEach((v,i)=>g.lineTo(X(i),152-v*1.7));g.stroke()
+ hist.forEach((v,i)=>{g.beginPath();g.arc(X(i),152-v*1.7,4,0,7);g.fillStyle=gold;g.fill()})
+ for(let i=0;i<n;i+=Math.ceil((n-1)/5)){g.fillStyle='#cedfee';g.fillText(i+1,X(i)-5,177)}
+}
+function init(){
+ rate=+$('rate').value;s=+$('sten').value/100;$('bpm').textContent=rate+' bpm';$('depth').textContent=$('sten').value+' %'
+ hist=[];left=0;ref=Array.from({length:121},(_,i)=>goal(i/120))
+ path=ref.map(([x,y],i)=>[x-85*i/120-16*beat(i/120),y-22*beat(i/120)+8*sin(i/12)])
+ score();buttons()
+}
+function buttons(){
+ $('play').textContent=run?'Ⅱ Pause':T('▶ Lire','▶ Play')
+ $('train').textContent=left?T('Arrêter','Stop')+' · '+left:T('Entraîner × 10','Train × 10')
+}
+$('train').onclick=()=>{if(left)left=0;else{left=10;t=0;run=true}buttons()}
+$('play').onclick=()=>{run=!run;buttons()}
+$('time').oninput=()=>{run=false;t=+$('time').value/1000;buttons()}
+$('rate').oninput=$('sten').oninput=init
+$('reset').onclick=()=>{t=0;run=false;init()}
+function line(points,color,width,fill=false){
+ c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.lineWidth=width;c.strokeStyle=c.fillStyle=color;fill?c.fill():c.stroke()
+}
+function dot(x,y,r,color,outline=false){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=c.strokeStyle=color;c.lineWidth=5;outline?c.stroke():c.fill()}
+function draw(){
+ c.fillStyle='#051623';c.fillRect(0,0,1000,600)
+ for(let i=0;i<1000;i+=50){line([[i,0],[i,600]],'#112c3b',1);line([[0,i],[1000,i]],'#112c3b',1)}
+ let j=Math.round(t*120),[x,y]=path[j],[gx,gy]=ref[j],o=16*beat(t),open=clamp((t-.75)*5),Y=a=>center(a,t)
+ const edge=(sign,type)=>Array.from({length:201},(_,i)=>{let a=i*5;return [a,Y(a)+sign*90*(type||radius(a,o,open,x))]})
+ for(let [v,col] of [[1.24,'#a74658'],[1,'#ffb858'],[0,'#501f38']])line([...edge(1,v),...edge(-1,v).reverse()],col,1,true)
+ for(let i=0;i<55;i++){let a=(i*179+t*1900*flow[0]+Math.max(0,t-.85)*1900*(flow[1]-flow[0]))%1000;dot(a,Y(a)+68*sin(i*7)*radius(a,o,open,x),6,'#ef6678')}
+ let elbow=[x*.42+120,65]
+ for(let [col,w] of [['#42617a',43],['#d5e5ee',27],['#86a4b9',6]])line([[0,145],elbow,[x-42,y-140]],col,w)
+ dot(...elbow,30,'#203c51');dot(...elbow,15,mint)
+ line([[x-42,y-140],[x,y]],'#b6dce9',9)
+ let h=13+60*open
+ for(let i=-100;i<100;i+=25)for(let k of [-1,1])line([[x+i,y-k*h],[x+i+25,y+k*h]],'#caeaf8',4)
+ for(let k of [-1,1])line([[x-100,y+k*h],[x+100,y+k*h]],'#e4faff',4)
+ dot(x,y,11,gold);dot(gx,gy,22,mint,true)
+ c.font='bold 30px monospace';c.fillStyle=mint;c.fillText(rate+' BPM',785,65)
+ line(Array.from({length:150},(_,i)=>[40+6*i,538-48*Math.pow(Math.max(0,beat(t-i/850)),12)+9*sin(i/6)]),mint,4)
+ $('time').value=Math.round(t*1000);$('pct').textContent=Math.round(t*100)+' %'
+ $('phase').textContent=t<.72?T('Suivi','Tracking'):t<.75?T('Alignement','Alignment'):T('Expansion','Expansion')
+}
+let last=performance.now()
+function frame(now){
+ if(run){t+=Math.min(80,now-last)/(left?1200:6000)
+ if(t>=1){t=0;if(left){path=path.map((p,i)=>p.map((v,k)=>v+.3*(ref[i][k]-v)));score();if(!--left){t=1;run=false}buttons()}}}
+ last=now;draw();requestAnimationFrame(frame)
+}
+init();window.onresize=chart;requestAnimationFrame(frame)
+</script></html>
