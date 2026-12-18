@@ -99,23 +99,52 @@ function draw(){
  $('speed').textContent=Math.round(3.6*Math.hypot(p.vn,p.ve));$('along').textContent=Math.round(p.dir*p.n);$('offset').textContent=Math.round(p.e)
  plot(i)
 }
+let trueScale=false
 function plot(i){
- const el=$('plot'),w=el.clientWidth,h=142
- if(el.width!==2*w){el.width=2*w;el.height=2*h}
+ const el=$('plot'),w=el.clientWidth,h=el.clientHeight
+ if(w<100||h<100)return
+ if(el.width!==2*w||el.height!==2*h){el.width=2*w;el.height=2*h}
  const ctx=el.getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
  const both=route.concat(calm),es=both.map(p=>p.e),ns=both.map(p=>p.n)
  const l=Math.min(...es),r=Math.max(...es),b=Math.min(...ns),u=Math.max(...ns)
- const scale=Math.min((w-80)/(r-l||1),100/(u-b||1))
- const x=e=>w/2+(e-(l+r)/2)*scale,y=n=>71-(n-(u+b)/2)*scale
- ctx.font='12px system-ui';ctx.fillStyle='#bad5df';ctx.fillText('N ↑',4,16)
- ctx.fillText('E →',w-29,71)
- const unit=scale>.19?100:250
- ctx.fillRect(4,120,unit*scale,2);ctx.fillText(unit+' m',4,137)
- for(const [a,col] of [[calm,'#ffcb90'],[route,'#78ebd4']]){
- ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash(a===calm?[4,4]:[]);ctx.beginPath()
- a.forEach(p=>ctx.lineTo(x(p.e),y(p.n)));ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x(a[i].e),y(a[i].n),4,0,7);ctx.fill()
+ const left=48,right=w-23,top=37,bottom=h-43
+ const sx=(right-left)/Math.max(20,r-l),sy=(bottom-top)/Math.max(20,u-b)
+ const x=e=>(left+right)/2+(e-(l+r)/2)*(trueScale?Math.min(sx,sy):sx)
+ const y=n=>(top+bottom)/2-(n-(u+b)/2)*(trueScale?Math.min(sx,sy):sy)
+ function line(a,b,c,d,col,width=1){
+  ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()
+ }
+ ctx.font='600 13px system-ui';ctx.fillStyle='#e2f5ff'
+ ctx.textAlign='left'
+ ctx.fillText(T('North ↑ (m)','Nord ↑ (m)'),8,19)
+ ctx.textAlign='right';ctx.fillText(T('East → (m)','Est → (m)'),w-8,h-5)
+ ctx.font='12px system-ui';ctx.fillStyle='#c2dae8'
+ function grid(lo,hi,scale,vertical){
+  const step=Math.max(1,Math.ceil((hi-lo)/(vertical&&w<340?3:5)))
+  const unit=10**Math.floor(Math.log10(step))
+  const tick=[1,2,2.5,5,10].map(v=>Math.ceil(v*unit)).find(v=>v>=step)
+  for(let n=Math.ceil(lo/tick)*tick;n<=hi;n+=tick){
+   const p=scale(n),color=n===0?'#7491a4':'#2b495d'
+   if(vertical){line(p,top-7,p,bottom+7,color);ctx.textAlign='center';ctx.fillText(n,p,bottom+24)}
+   else{line(left-7,p,right+7,p,color);ctx.textAlign='right';ctx.fillText(n,left-11,p+4)}
+  }
+ }
+ const dx=trueScale?(right-left)/Math.min(sx,sy):Math.max(20,r-l),dy=trueScale?(bottom-top)/Math.min(sx,sy):Math.max(20,u-b)
+ grid((l+r-dx)/2,(l+r+dx)/2,x,true)
+ grid((u+b-dy)/2,(u+b+dy)/2,y,false)
+ for(const [a,col] of [[route,'#70f6dc'],[calm,'#ffc281']]){
+  ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash(a===calm?[8,6]:[]);ctx.beginPath()
+  a.forEach(p=>ctx.lineTo(x(p.e),y(p.n)));ctx.stroke();ctx.setLineDash([])
+ }
+ for(const [a,col,size] of [[calm,'#ffc281',8],[route,'#70f6dc',5]]){
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(x(a[i].e),y(a[i].n),size,0,7);ctx.fill();ctx.strokeStyle='#041420';ctx.lineWidth=1.5;ctx.stroke()
  }
 }
+function graphText(){
+ $('scaleMode').textContent=trueScale?T('Expand paths','Élargir les tracés'):T('Equal scales','Même échelle')
+ $('graphNote').textContent=trueScale?T('Both axes use the same scale.','Les deux axes ont la même échelle.'):T('Separate scales make drift easier to see.','Échelles distinctes pour mieux voir la dérive.')
+}
+$('scaleMode').onclick=()=>{trueScale=!trueScale;graphText();draw()}
 function refresh(){
  let [n,space,w,e,k]=values
  route=track(season,w,e,k/100);calm=track(season,0,0,0)
@@ -130,6 +159,7 @@ function seasonSet(i){
  $('shape').selectedIndex=i%2?2:0;time=9;translate()
 }
 function translate(){
+ graphText()
  document.documentElement.lang=fr?'fr':'en';document.title='bird-it · '+T(...labels.title)
  $('lang').textContent=T('FR','EN');$('back').href='../../portfolio-v2'+T('-en','')+'.html#bird-it'
  $('whale').href='../astra-v4/index.html?lang='+document.documentElement.lang
