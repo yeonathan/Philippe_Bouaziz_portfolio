@@ -6,7 +6,14 @@
 <small>ROBOT-IT / CARDIAC</small>
 <h1 data-v="Un stent dans une artère en mouvement|A stent in a moving artery"></h1>
 <p data-v="Observez le robot suivre la cible, puis lancez dix essais. Comparez le débit avant et après l’ouverture du stent virtuel.|Watch the robot track the target, then run ten trials. Compare flow before and after the virtual stent opens."></p>
-<p><a href="#learning" data-v="↓ Apprentissage du mouvement|↓ Motion learning"></a></p><main><article>
+<p><a href="#hands" data-v="↓ Mains robotiques|↓ Robotic hands"></a> · <a href="#learning" data-v="↓ Apprentissage du mouvement|↓ Motion learning"></a></p><main><article>
+<h2 id="hands" data-v="Deux mains, un même geste|Two hands, one motion"></h2>
+<canvas id="arms" width="900" height="440" role="img"></canvas>
+<section style="justify-content:space-between;font-size:14px"><b id="leftArm"></b><i id="rightArm"></i></section>
+<details style="padding:0;border:0;margin:0 0 12px"><summary data-v="Comment les mains pilotent-elles le stent ?|How do the hands control the stent?"></summary>
+<p data-v="Les pinces restent à l’extérieur de l’artère. À gauche, la poignée turquoise reproduit le déplacement du porte-stent. À droite, la commande orange anime l’ouverture du maillage. Les angles affichés sont les flexions des coudes virtuels.|Both grippers stay outside the artery. The teal handle on the left reproduces the carrier motion. The orange control on the right animates mesh expansion. The angles show virtual elbow flexion."></p>
+<p data-v="Le modèle de cinématique inverse plane calcule deux angles par bras à partir de la position souhaitée de chaque poignet. La cinématique directe retrouve ensuite les positions des poignées qui animent la coupe ci-dessous. L’apprentissage corrige le trajet de la main gauche. La main droite suit une animation programmée.|Planar inverse kinematics computes two angles per arm from each desired wrist position. Forward kinematics then recovers the handle positions driving the cross-section below. Training corrects the left hand’s path. The right hand follows a scripted animation."></p>
+<p data-v="Schéma pédagogique sans forces, contact ni dispositif réel. Aucun geste chirurgical ne peut être déduit de ces commandes fictives.|Educational diagram without forces, contact or real devices. These fictional controls do not describe a surgical procedure."></p></details>
 <canvas id="scene" width="1000" height="600" role="img" aria-label="Robot-it Cardiac"></canvas>
 <section><b data-v="◎ Cible|◎ Target"></b><i data-v="● Robot|● Robot"></i><span id="phase"></span></section>
 <section><button class="primary" id="train"></button><button id="play"></button><button id="reset" data-v="Réinitialiser|Reset"></button></section>
@@ -34,7 +41,7 @@
 <label for="scrub"><span id="stage"></span><output id="instant"></output></label>
 <input id="scrub" type="range" max="1000">
 <footer><div><span data-v="Écart instantané|Current distance"></span><strong id="gap"></strong></div><div><span data-v="Corrections|Corrections"></span><strong id="round"></strong></div></footer>
-<p data-v="Vue agrandie de la pointe du bras. Les petits points marquent les positions observées. La simulation du haut reste sur le modèle itératif complet. Les deux vues partagent la lecture et les répétitions.|Enlarged view of the arm tip. Small dots mark observed positions. The upper simulation keeps the full iterative model. Both views share playback and repetitions."></p>
+<p data-v="Vue agrandie de la trajectoire du porte-stent. Les petits points marquent les positions observées. La simulation du haut reste sur le modèle itératif complet. Les deux vues partagent la lecture et les répétitions.|Enlarged view of the carrier path. Small dots mark observed positions. The upper simulation keeps the full iterative model. Both views share playback and repetitions."></p>
 </div><aside>
 <h2 data-v="Modèles de reproduction|Motion models"></h2>
 <p data-v="Erreur RMS sur les 100 positions masquées, en unités graphiques. Une valeur basse indique un geste plus fidèle.|RMS error on the 100 hidden positions in drawing units. Lower values indicate closer reproduction."></p>
@@ -98,17 +105,57 @@ function line(points,color,width,fill=false){
  c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.lineWidth=width;c.strokeStyle=c.fillStyle=color;fill?c.fill():c.stroke()
 }
 function dot(x,y,r,color,outline=false){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=c.strokeStyle=color;c.lineWidth=5;outline?c.stroke():c.fill()}
+// Equal-length planar links. Both controllers use dimensionless display coordinates.
+function solveArm(base,x,y,side){
+ const dx=x-base,dy=y-47,L=179
+ const bend=side*Math.acos(2*clamp((dx*dx+dy*dy)/(4*L*L))-1)
+ const shoulder=Math.atan2(dy,dx)-bend/2
+ const joint=[base+L*Math.cos(shoulder),47+L*Math.sin(shoulder)]
+ const wrist=[joint[0]+L*Math.cos(shoulder+bend),joint[1]+L*Math.sin(shoulder+bend)]
+ return {joint,wrist,bend:Math.round(Math.abs(bend)*180/Math.PI)}
+}
+function hands(px,py,amount){
+ const g=$('arms').getContext('2d')
+ const a=solveArm(245,95+.49*(px-140),268+.49*(py-350),-1)
+ const b=solveArm(655,666,212+105*amount,1)
+ g.fillStyle='#041523';g.fillRect(0,0,900,440)
+ g.lineCap='round';g.lineJoin='round'
+ function rod(points,w,col){
+  g.beginPath();points.forEach(p=>g.lineTo(...p));g.strokeStyle=col;g.lineWidth=w;g.stroke()
+ }
+ function disk(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ for(let x=0;x<900;x+=36)rod([[x,0],[x,440]],1,'#173344')
+ for(let y=0;y<440;y+=36)rod([[0,y],[900,y]],1,'#173344')
+ rod([[450,20],[450,420]],2,'#355065')
+ const route=ref.map(([x,y])=>[95+.49*(x-140),323+.49*(y-350)])
+ for(const points of [route,[[666,267],[666,372]]]){
+  rod(points,24,'#294859');rod(points,12,'#04121c')
+ }
+ function render(base,{joint,wrist},col){
+  const [x,y]=wrist
+  const joints=[[base,47],joint,wrist]
+  for(const [w,color] of [[58,'#122c42'],[43,'#aac3d5'],[28,'#e2eff5'],[8,'#7997ac']])rod(joints,w,color)
+  for(const [u,v] of joints){disk(u,v,34,'#355268');disk(u,v,26,'#0a1e2d');disk(u,v,14,col);disk(u,v,7,'#173448')}
+  disk(x,y+55,24,col);disk(x,y+55,13,'#153044')
+  for(const k of [-1,1]){
+   const finger=[[x+k*18,y+16],[x+k*36,y+34],[x+k*32,y+67],[x+k*21,y+72]]
+   rod(finger,19,'#345064');rod(finger,11,'#e6f4ff');disk(x+k*36,y+34,6,col)
+  }
+ }
+ render(245,a,mint);render(655,b,gold)
+ const l=T('Position','Position')+' · '+a.bend+'°',r=T('Ouverture','Expansion')+' · '+b.bend+'°'
+ $('leftArm').textContent=l;$('rightArm').textContent=r;$('arms').setAttribute('aria-label',l+' / '+r)
+ return [140+(a.wrist[0]-95)/.49,350+(a.wrist[1]-268)/.49,clamp((b.wrist[1]-212)/105)]
+}
 function draw(){
  c.fillStyle='#051623';c.fillRect(0,0,1000,600)
  for(let i=0;i<1000;i+=50){line([[i,0],[i,600]],'#112c3b',1);line([[0,i],[1000,i]],'#112c3b',1)}
- let j=Math.round(t*120),[x,y]=path[j],[gx,gy]=ref[j],o=16*beat(t),open=clamp((t-.75)*5),Y=a=>center(a,t)
+ let j=Math.round(t*120),[x,y,open]=hands(...path[j],clamp((t-.75)*5)),[gx,gy]=ref[j],o=16*beat(t),Y=a=>center(a,t)
  const edge=(sign,type)=>Array.from({length:201},(_,i)=>{let a=i*5;return [a,Y(a)+sign*90*(type||radius(a,o,open,x))]})
  for(let [v,col] of [[1.24,'#a74658'],[1,'#ffb858'],[0,'#501f38']])line([...edge(1,v),...edge(-1,v).reverse()],col,1,true)
  for(let i=0;i<55;i++){let a=(i*179+t*1900*flow[0]+Math.max(0,t-.85)*1900*(flow[1]-flow[0]))%1000;dot(a,Y(a)+68*sin(i*7)*radius(a,o,open,x),6,'#ef6678')}
- let elbow=[x*.42+120,65]
- for(let [col,w] of [['#42617a',43],['#d5e5ee',27],['#86a4b9',6]])line([[0,145],elbow,[x-42,y-140]],col,w)
- dot(...elbow,30,'#203c51');dot(...elbow,15,mint)
- line([[x-42,y-140],[x,y]],'#b6dce9',9)
+ const carrier=Array.from({length:65},(_,i)=>{const u=i/64;return [x*u,Y(x*u)+(y-Y(x))*u]})
+ for(const [w,col] of [[14,'#293e51'],[7,'#c6dae8']])line(carrier,col,w)
  let h=13+60*open
  for(let i=-100;i<100;i+=25)for(let k of [-1,1])line([[x+i,y-k*h],[x+i+25,y+k*h]],'#caeaf8',4)
  for(let k of [-1,1])line([[x-100,y+k*h],[x+100,y+k*h]],'#e4faff',4)
