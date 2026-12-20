@@ -3,15 +3,20 @@
 *{box-sizing:border-box}body{max-width:980px;margin:auto;padding:24px 4% 60px;background:radial-gradient(ellipse at 30% 0,#103844,transparent 58%),#041420;color:#effaff;font:16px/1.55 system-ui}a,b,small{color:#7debd4}nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{margin-bottom:38px}small{font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}article,details{padding:18px;border:1px solid #335360;background:#0d2433;margin:16px 0;border-radius:20px}p,summary{color:#bdd2de}button,select,.file{color:white;background:#19394c;border:1px solid #426476;cursor:pointer;font:600 15px system-ui;padding:11px;border-radius:12px}audio{width:100%;margin:12px 0}canvas{width:100%;height:220px;display:block;background:#03121c}#map{position:relative;overflow:hidden}#cursor{position:absolute;background:white;height:100%;width:2px;top:0;pointer-events:none}h2{font-size:21px;margin:6px 0}#seq button,#pairs button{margin:3px;padding:10px 12px;color:#02141c}#seq button.on{outline:2px solid white}#pairs button{background:#ffcb86}section div{flex:1;background:#061925;padding:9px;border-radius:12px;font-size:13px}strong{font-size:23px;display:block}input{width:100%;accent-color:#7debd4}summary{cursor:pointer}#source{overflow-wrap:anywhere}#seq{max-height:215px;overflow:auto}#pairs{max-height:180px;overflow:auto} @media(max-width:500px){article{padding:12px}section{gap:6px}}
 </style>
 <nav><a id="back">← bird-it</a><a id="whale">whale-it ↗</a><button id="lang"></button></nav>
-<small>BIRD-IT / LUSCINIA MEGARHYNCHOS</small>
-<h1 data-t="Le chant du rossignol|Nightingale song"></h1>
+<small>BIRD-IT / FIELD LAB</small>
+<h1 data-t="Les oiseaux autour de moi|Birds around me"></h1>
 <p data-t="Quels sons reviennent dans le même ordre ? Écoute le chant, puis touche une lettre ou une paire pour rejouer le passage.|Which sounds recur in the same order? Listen, then tap a letter or pair to replay the passage."></p>
+<article><section><button id="mic" style="background:#7debd4;color:#042331"></button><label class="file"><span data-t="Importer un son|Load audio"></span><input type="file" accept="audio/*" hidden id="file"></label><button id="demo" data-t="Extrait original|Default clip"></button></section>
+<p id="msg" role="status"></p><p data-t="Micro · 30 s maximum. Fichier audio · 15 Mo maximum. Les sons restent sur cet appareil. Évite les conversations. Cette analyse ne détermine pas l’espèce.|Mic · up to 30 s. Audio file · up to 15 MB. Audio stays on this device. Avoid conversations. This analysis does not identify species."></p>
+<div id="trim" hidden><label for="start" data-t="Début de l’extrait|Clip start"></label><input id="start" type="range" min="0" step=".1" value="0">
+<label for="length" data-t="Durée souhaitée|Target length"></label><input id="length" type="range" min="1" max="30" value="30">
+<section><b id="range"></b><button id="apply" data-t="Analyser cet extrait|Analyze clip"></button></section></div></article>
 <article><section><h2 id="source"></h2><select id="speed" aria-label="Vitesse / Speed"><option>1</option><option>0.75</option><option>0.5</option></select></section>
 <audio id="sound" controls preload="auto" src="n.mp3"></audio>
 <section><small data-t="SPECTROGRAMME|SPECTROGRAM"></small><b id="clock"></b></section>
 <div id="map"><canvas id="plot" width="1500" height="320"></canvas><div id="cursor"></div></div>
 <input type="range" min="0" max="25" step=".01" id="seek" value="0" aria-label="Temps / Time">
-<section><button id="full" data-t="Tout écouter|Play all"></button><label class="file"><span data-t="Importer un son|Load audio"></span><input type="file" accept="audio/*" hidden id="file"></label><button id="demo" data-t="Extrait original|Default clip"></button></section>
+<section><button id="full" data-t="Tout écouter|Play all"></button></section>
 <p id="status" role="status"></p></article>
 <article><section><div><strong id="count">–</strong><span data-t="Unités|Units"></span></div><div><strong id="types">–</strong><span data-t="Familles|Families"></span></div><div><strong id="rep">–</strong><span data-t="Paires répétées|Repeated pairs"></span></div></section>
 <p><label for="cut" data-t="Seuil de détection|Detection threshold"></label> <b id="db"></b></p><input id="cut" type="range" min="-40" max="-8" value="-22">
@@ -28,28 +33,87 @@ const $=id=>document.getElementById(id),a=$('sound'),colors=['#86eddb','#82baff'
 let en=location.search.includes('lang=en'),frames=[],units=[],duration=0,limit=Infinity,url='',version=0,peak=0,name='',error=false
 const T=s=>s.split('|')[+en]
 function translate(){
+ micLabel()
  document.documentElement.lang=en?'en':'fr'
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
  $('lang').textContent=en?'FR':'EN'
  $('back').href='index.html?lang='+document.documentElement.lang
  $('whale').href='../astra-v4/index.html?lang='+document.documentElement.lang
- $('source').textContent=name||T('Rossignol philomèle|Common nightingale')
- $('status').textContent=error?T('Audio illisible. Essaie un MP3.|Cannot decode. Try MP3.'):frames.length?T('Analyse locale · 30 premières secondes maximum.|Local analysis · First 30 seconds at most.'):T('Analyse en cours…|Analyzing…')
+ $('source').textContent=(name==='mic'?T('Micro|Microphone'):name||T('Rossignol philomèle|Common nightingale'))+' · '+offset.toFixed(1)+' s'
+ $('status').textContent=error?T('Audio illisible ou trop volumineux. Essaie un MP3 de moins de 15 Mo.|Cannot decode. Try MP3.'):frames.length?T('Analyse locale · extrait de 30 s maximum.|Local analysis · Up to 30 seconds per clip.'):T('Analyse en cours…|Analyzing…')
  $('key').textContent='A 1–2.5 · B 2.5–4 · C 4–6 · D 6–9 kHz'
  segment()
 }
 $('lang').onclick=()=>{en=!en;translate()}
+let buffer,offset=0,rec,timer
+function micLabel(){ $('mic').textContent=rec?T('■ Arrêter|■ Stop'):T('● Enregistrer|● Record') }
+function stop(){
+ if(!rec)return
+ clearInterval(timer)
+ if(rec.state==='recording')rec.stop()
+ rec.stream.getTracks().forEach(t=>t.stop())
+}
+window.addEventListener('pagehide',stop)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+$('mic').onclick=async()=>{
+ if(rec){stop();return}
+ let stream
+ a.pause();$('mic').disabled=true
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(document.hidden)throw Error()
+ const chunks=[],r=new MediaRecorder(stream)
+ r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+ r.onstop=()=>{
+ clearInterval(timer);stream.getTracks().forEach(t=>t.stop());rec=null;micLabel()
+ $('file').disabled=$('demo').disabled=$('apply').disabled=false
+ $('msg').textContent=''
+ load(new File(chunks,'mic',{type:r.mimeType}))
+ }
+ r.start();rec=r;micLabel()
+ $('file').disabled=$('demo').disabled=$('apply').disabled=true
+ const begin=Date.now()
+ timer=setInterval(()=>{let n=Math.floor((Date.now()-begin)/1000);$('msg').textContent='● '+n+' / 30 s';if(n>=30)stop()},200)
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());$('msg').textContent=T('Micro indisponible. Autorise le micro dans Safari ou importe un fichier.|Mic unavailable. Allow microphone access or import audio.')}
+ finally{$('mic').disabled=false}
+}
+function range(){
+ const t=+$('start').value
+ $('range').textContent=t.toFixed(1)+' – '+Math.min(buffer.duration,t+ +$('length').value).toFixed(1)+' s'
+}
+$('start').oninput=$('length').oninput=range
+$('apply').onclick=analyze
+function wav(x){
+ const buf=new ArrayBuffer(44+x.length*2),v=new DataView(buf)
+ function str(i,s){for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))}
+ str(0,'RIFF');str(8,'WAVEfmt ');str(36,'data')
+ for(let [i,n] of [[4,buf.byteLength-8],[16,16],[24,22050],[28,44100],[40,x.length*2]])v.setUint32(i,n,true)
+ for(let [i,n] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,n,true)
+ x.forEach((v0,i)=>v.setInt16(44+2*i,Math.max(-32768,Math.min(32767,v0*32767)),true))
+ return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+}
 async function load(file){
+ offset=0;buffer=null;$('trim').hidden=true;$('msg').textContent=''
+
  const id=++version;a.pause();limit=Infinity
  if(url)URL.revokeObjectURL(url)
- url=file?URL.createObjectURL(file):'';a.src=url||'n.mp3';name=file?.name||'';frames=[];units=[];duration=0;error=false;peak=0;translate()
+ a.removeAttribute('src');a.load();name=file?.name||'';frames=[];units=[];duration=0;error=false;peak=0;translate()
  try{
  if(file&&file.size>15000000)throw Error()
  const data=file?await file.arrayBuffer():await (await fetch('n.mp3')).arrayBuffer()
  const ctx=new OfflineAudioContext(1,1,22050),audio=await ctx.decodeAudioData(data)
  if(version!==id)return
- const x=audio.getChannelData(0),win=Array.from({length:441},(_,i)=>.5-.5*Math.cos(i*Math.PI/220)),coeff=Array.from({length:81},(_,i)=>2*Math.cos(2*Math.PI*(1000+100*i)/22050))
- duration=Math.min(30,audio.duration);$('seek').max=duration
+ buffer=audio;$('trim').hidden=false;$('start').max=Math.max(0,audio.duration-.25);$('start').value=0;$('length').value=30
+ range();analyze()
+ }catch(e){if(id===version){error=true;translate()}}
+}
+function analyze(){
+ a.pause();limit=Infinity;frames=[];peak=0;offset=+$('start').value
+ const first=Math.round(offset*22050),x=buffer.getChannelData(0).subarray(first,first+22050*+$('length').value)
+ if(url)URL.revokeObjectURL(url)
+ url=wav(x);a.src=url;a.playbackRate=+$('speed').value
+ const win=Array.from({length:441},(_,i)=>.5-.5*Math.cos(i*Math.PI/220)),coeff=Array.from({length:81},(_,i)=>2*Math.cos(2*Math.PI*(1000+100*i)/22050))
+ duration=x.length/22050;$('seek').max=duration
  for(let j=0;j/100+.02<=duration;j++){
  const y=new Float32Array(441),start=Math.round(j*220.5)
  for(let k=0;k<441;k++)y[k]=x[start+k]*win[k]
@@ -57,7 +121,6 @@ async function load(file){
  let m=Math.max(...row);peak=Math.max(m,peak);frames.push({row,m,hz:1000+100*row.indexOf(m)})
  }
  translate()
- }catch(e){if(id===version){error=true;translate()}}
 }
 function play(i,j=i){a.currentTime=units[i].s;limit=units[j].e;a.play()}
 function segment(){
@@ -100,12 +163,12 @@ function tick(){
  if(idx!==tick.last){$('seq').querySelector('.on')?.classList.remove('on');$('seq').children[idx]?.classList.add('on');tick.last=idx}
  requestAnimationFrame(tick)
 }
-$('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])}
+$('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''}
 $('demo').onclick=()=>load()
 $('speed').onchange=()=>a.playbackRate=+$('speed').value
 $('cut').onchange=segment
 $('seek').oninput=e=>{limit=Infinity;a.currentTime=+e.target.value}
 $('full').onclick=()=>{limit=Infinity;a.currentTime=0;a.play()}
-$('csv').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['start_s,end_s,family,median_Hz,threshold_dB\n'+units.map(u=>[u.s,u.e,u.l,u.hz,$('cut').value].join(',')).join('\n')],{type:'text/csv'}));l.download='bird-it.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}
-load();tick()
+$('csv').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['start_s,end_s,family,median_Hz,threshold_dB,clip_offset_s\n'+units.map(u=>[u.s,u.e,u.l,u.hz,$('cut').value,offset].join(',')).join('\n')],{type:'text/csv'}));l.download='bird-it.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}
+a.onplay=()=>{if(rec)a.pause()};load();tick()
 </script></html>
