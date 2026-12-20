@@ -3,11 +3,11 @@
 *{box-sizing:border-box}body{max-width:980px;margin:auto;padding:24px 4% 60px;background:radial-gradient(ellipse at 30% 0,#103844,transparent 58%),#041420;color:#effaff;font:16px/1.55 system-ui}a,b,small{color:#7debd4}nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{margin-bottom:38px}small{font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}article,details{padding:18px;border:1px solid #335360;background:#0d2433;margin:16px 0;border-radius:20px}p,summary{color:#bdd2de}button,select,.file{color:white;background:#19394c;border:1px solid #426476;cursor:pointer;font:600 15px system-ui;padding:11px;border-radius:12px}audio{width:100%;margin:12px 0}canvas{width:100%;height:220px;display:block;background:#03121c}#map{position:relative;overflow:hidden}#cursor{position:absolute;background:white;height:100%;width:2px;top:0;pointer-events:none}h2{font-size:21px;margin:6px 0}#seq button,#pairs button{margin:3px;padding:10px 12px;color:#02141c}#seq button.on{outline:2px solid white}#pairs button{background:#ffcb86}section div{flex:1;background:#061925;padding:9px;border-radius:12px;font-size:13px}strong{font-size:23px;display:block}input{width:100%;accent-color:#7debd4}summary{cursor:pointer}#source{overflow-wrap:anywhere}#seq{max-height:215px;overflow:auto}#pairs{max-height:180px;overflow:auto} @media(max-width:500px){article{padding:12px}section{gap:6px}}
 </style>
 <nav><a id="back">← bird-it</a><a id="whale">whale-it ↗</a><button id="lang"></button></nav>
-<small>BIRD-IT / FIELD LAB</small>
+<section><a href="#birdnet">BirdNET ↓</a><a href="#comparison" data-t="Champ sonore et motifs ↓|Sound field and motifs ↓"></a></section><small>BIRD-IT / FIELD LAB</small>
 <h1 data-t="Les oiseaux autour de moi|Birds around me"></h1>
 <p data-t="Quels sons reviennent dans le même ordre ? Écoute le chant, puis touche une lettre ou une paire pour rejouer le passage.|Which sounds recur in the same order? Listen, then tap a letter or pair to replay the passage."></p>
 <article><section><button id="mic" style="background:#7debd4;color:#042331"></button><label class="file"><span data-t="Importer un son|Load audio"></span><input type="file" accept="audio/*" hidden id="file"></label><button id="demo" data-t="Extrait original|Default clip"></button></section>
-<p id="msg" role="status"></p><p data-t="Micro · 30 s maximum. Fichier audio · 15 Mo maximum. Les sons restent sur cet appareil. Évite les conversations. Cette analyse ne détermine pas l’espèce.|Mic · up to 30 s. Audio file · up to 15 MB. Audio stays on this device. Avoid conversations. This analysis does not identify species."></p>
+<p id="msg" role="status"></p><p data-t="Micro · 30 s maximum. Fichier audio · 15 Mo maximum. Les sons restent sur cet appareil. Évite les conversations. Identification facultative par BirdNET.|Mic · up to 30 s. Audio file · up to 15 MB. Audio stays on this device. Avoid conversations. Optional BirdNET identification."></p>
 <div id="trim" hidden><label for="start" data-t="Début de l’extrait|Clip start"></label><input id="start" type="range" min="0" step=".1" value="0">
 <label for="length" data-t="Durée souhaitée|Target length"></label><input id="length" type="range" min="1" max="30" value="30">
 <section><b id="range"></b><button id="apply" data-t="Analyser cet extrait|Analyze clip"></button></section></div></article>
@@ -18,11 +18,24 @@
 <input type="range" min="0" max="25" step=".01" id="seek" value="0" aria-label="Temps / Time">
 <section><button id="full" data-t="Tout écouter|Play all"></button></section>
 <p id="status" role="status"></p></article>
+<article id="birdnet"><small>BIRDNET V2.4 · TF.JS</small><h2 data-t="Identifier l’oiseau|Identify the bird"></h2>
+<p data-t="Place le curseur sur le chant, puis analyse 3 secondes. Premier chargement ≈ 52 Mo. Analyse locale sans filtre géographique. Les scores ne sont pas des probabilités certifiées.|Seek to a song and analyze 3 seconds. Initial download ≈ 52 MB. Local inference without geographic filtering. Scores are not calibrated probabilities."></p>
+<button id="identify" data-t="Identifier avec BirdNET|Identify with BirdNET"></button><p id="guess" role="status" style="white-space:pre-line"></p>
+<a href="https://birdnet.cornell.edu/demo/">BirdNET · Cornell / Chemnitz</a> · <a href="https://github.com/georg95/birdnet-web">birdnet-web</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></article>
 <article><section><div><strong id="count">–</strong><span data-t="Unités|Units"></span></div><div><strong id="types">–</strong><span data-t="Familles|Families"></span></div><div><strong id="rep">–</strong><span data-t="Paires répétées|Repeated pairs"></span></div></section>
 <p><label for="cut" data-t="Seuil de détection|Detection threshold"></label> <b id="db"></b></p><input id="cut" type="range" min="-40" max="-8" value="-22">
 <h2 data-t="Séquence sonore|Sound sequence"></h2><p id="key"></p><div id="seq"></div>
 <h2 data-t="Motifs récurrents|Recurring patterns"></h2><p id="summary"></p><div id="pairs"></div><p id="selection" aria-live="polite"></p>
 <button id="csv">CSV ↓</button></article>
+<article id="comparison"><small>BIRD-IT × WHALE-IT</small>
+<h2 data-t="Deux chants, deux milieux|Two songs, two environments"></h2>
+<p data-t="Extraits de référence fixes, indépendants du micro. Compare les motifs puis déplace le récepteur dans le champ sonore.|Fixed reference clips independent of the microphone. Compare motifs, then move the receiver in the sound field."></p>
+<label for="distance" data-t="Distance source – récepteur|Source to receiver distance"></label> <b id="meters"></b><input type="range" min="1" max="100" value="35" id="distance">
+<label for="reflection" data-t="Force de l’écho|Echo strength"></label> <b id="echoVal"></b><input type="range" min="0" max="90" value="45" id="reflection">
+<div id="duo"></div><p id="shared"></p>
+<p data-t="A à D désignent quatre bandes égales dans chaque plage, du grave à l’aigu. Même lettre ≠ même fréquence. Seuil fixe −22 dB, fenêtres de 40 ms tous les 10 ms, pauses de moins de 40 ms fusionnées. Les paires sont comptées sur les originaux, avec une pause maximale de 0,8 s.|A to D denote four equal bands within each range, low to high. Matching letters are not matching frequencies. Fixed −22 dB threshold, 40 ms windows every 10 ms, gaps below 40 ms merged. Pairs use original clips with gaps up to 0.8 s."></p>
+<p data-t="Carte illustrative des niveaux relatifs. La distance atténue le son direct selon 1/r. Un trajet réfléchi de longueur 3r ajoute un écho. Volume de lecture compensé selon 1/√r. Les enregistrements ont déjà traversé leur milieu. Ces ressemblances ne prouvent aucun sens commun.|Illustrative relative level map. Direct sound decays as 1/r. A reflected path of length 3r adds an echo. Playback compensated to 1/√r. Both recordings already include propagation. Similarities do not imply shared meaning."></p>
+<a href="../astra-v4/index.html">NOAA Fisheries · Humpback · whale-it</a></article>
 <details open><summary data-t="Méthode et limites|Method and limitations"></summary>
 <p data-t="Comme dans whale-it, on découpe le son en unités et on compte les paires voisines. Ici, on mesure le pic spectral entre 1 et 9 kHz toutes les 10 ms (fenêtre de Hann de 20 ms, pas de 100 Hz). Le seuil en dB est relatif au pic de l’extrait.|As in whale-it, we segment sounds and count neighboring pairs. We measure the spectral peak from 1 to 9 kHz every 10 ms (20 ms Hann window, 100 Hz steps). The dB threshold is relative to the clip peak."></p>
 <p data-t="Les silences de moins de 40 ms sont fusionnés. Durée minimale de 30 ms. Les familles dépendent de la fréquence dominante médiane. Les paires peuvent se chevaucher et excluent les pauses de plus de 0,8 s.|Gaps under 40 ms are bridged. Minimum duration is 30 ms. Families use median dominant frequency. Pairs may overlap and exclude gaps over 0.8 s."></p>
@@ -44,7 +57,7 @@ function translate(){
  $('key').textContent='A 1–2.5 · B 2.5–4 · C 4–6 · D 6–9 kHz'
  segment()
 }
-$('lang').onclick=()=>{en=!en;translate()}
+$('lang').onclick=()=>{en=!en;translate();wording()}
 let buffer,offset=0,rec,timer
 function micLabel(){ $('mic').textContent=rec?T('■ Arrêter|■ Stop'):T('● Enregistrer|● Record') }
 function stop(){
@@ -93,6 +106,7 @@ function wav(x){
  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
 }
 async function load(file){
+ clearID()
  offset=0;buffer=null;$('trim').hidden=true;$('msg').textContent=''
 
  const id=++version;a.pause();limit=Infinity
@@ -108,6 +122,7 @@ async function load(file){
  }catch(e){if(id===version){error=true;translate()}}
 }
 function analyze(){
+ clearID()
  a.pause();limit=Infinity;frames=[];peak=0;offset=+$('start').value
  const first=Math.round(offset*22050),x=buffer.getChannelData(0).subarray(first,first+22050*+$('length').value)
  if(url)URL.revokeObjectURL(url)
@@ -170,5 +185,5 @@ $('cut').onchange=segment
 $('seek').oninput=e=>{limit=Infinity;a.currentTime=+e.target.value}
 $('full').onclick=()=>{limit=Infinity;a.currentTime=0;a.play()}
 $('csv').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['start_s,end_s,family,median_Hz,threshold_dB,clip_offset_s\n'+units.map(u=>[u.s,u.e,u.l,u.hz,$('cut').value,offset].join(',')).join('\n')],{type:'text/csv'}));l.download='bird-it.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}
-a.onplay=()=>{if(rec)a.pause()};load();tick()
-</script></html>
+a.onplay=()=>{if(rec)a.pause()};tick()
+</script><script src="../astra-v2/song.js"></script><script src="lab.js"></script><script>load()</script></html>
