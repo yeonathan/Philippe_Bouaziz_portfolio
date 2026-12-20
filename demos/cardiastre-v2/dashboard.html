@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>Cardiastre</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:20px 4% 55px;background:radial-gradient(ellipse at 75% 0,#371e36,transparent 50%),#0e1120;color:#f7f6fe;font:16px/1.5 system-ui}nav,label,header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}a,button{color:#7ee6d7;font:600 15px system-ui;text-decoration:none}button,article,aside,footer a{border:1px solid #38394d;background:#191e31;border-radius:20px;padding:20px}button{padding:10px 15px;cursor:pointer}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.05em;margin:4px 0}small{color:#ff9796;font:bold 13px monospace;letter-spacing:1.6px}img{width:28%;max-width:194px;animation:pulse .79s infinite}header{margin:18px 0}p,summary{color:#c4c9db;margin:5px 0}main{display:grid;grid-template-columns:2fr 1fr;gap:14px}article,aside{min-width:0}section div{flex:1;background:#0f1425;padding:12px;border-radius:14px;font-size:14px;color:#c4c9db}strong{display:block;color:white;font-size:clamp(20px,3vw,30px)}b,output{color:#77e9d8}i{color:#ff9796;font-style:normal}canvas{width:100%;height:230px;display:block;margin:12px 0}h2{font-size:20px;margin:0 0 14px}input{width:100%;accent-color:#ff9796;margin:10px 0 20px;height:24px}footer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}footer a{padding:15px}details{font-size:14px}summary{cursor:pointer}@keyframes pulse{20%{transform:scale(1.055)}}@media(max-width:740px){main{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}article,aside{padding:14px}section div{padding:9px;font-size:12px}body{font-size:14px}canvas{height:190px}}@media(prefers-reduced-motion:reduce){img{animation:none}}
+</style>
+<nav><a id="home">← Portfolio</a><a id="lang"></a></nav>
+<header><div><small data-t="TABLEAU DE BORD|DASHBOARD"></small><h1>Cardiastre</h1><p data-t="Simulation coronaire · Sans usage clinique|Coronary simulation · Not for clinical use"></p></div><img src="heart.svg" alt=""></header>
+<main><article><h2 data-t="Débit sur un battement|Flow over one heartbeat"></h2>
+<section><div><i data-t="Sans stent|No stent"></i><strong id="pre"></strong></div><div><b data-t="Avec stent|With stent"></b><strong id="post"></strong></div><div><span data-t="Écart|Difference"></span><strong id="gap"></strong></div></section>
+<p data-t="Débits moyens en unités relatives|Mean flows in relative units"></p>
+<canvas id="chart" role="img"></canvas>
+<section><i data-t="┄ Sans stent|┄ No stent"></i><b data-t="━ Avec stent|━ With stent"></b><span id="ms"></span></section></article>
+<aside><h2 data-t="Paramètres|Settings"></h2>
+<label for="n"><span data-t="Sténose initiale|Initial narrowing"></span><output id="nr"></output></label><input id="n" type="range" min="10" max="85" value="65">
+<label for="r"><span data-t="Fréquence|Heart rate"></span><output id="rr"></output></label><input id="r" type="range" min="45" max="150" value="76">
+<label for="a"><span data-t="Activité|Activity"></span><output id="ar"></output></label><input id="a" type="range" min="1" max="3" value="1" step=".1">
+<section><button id="reset" data-t="Réinitialiser|Reset"></button><button id="csv">CSV ↓</button></section>
+<p data-t="Le stent virtuel laisse 10 % de rétrécissement dans tous les cas.|The virtual stent always leaves 10% narrowing."></p></aside></main>
+<footer></footer><details><summary data-t="Méthode et limites|Method and limitations"></summary><p data-t="Modèle réduit 1D de Cardiastre V2, réseau contraint par la physique à 48 neurones. L’écart est la différence des débits moyens à fréquence et activité constantes. Le temps est exprimé en millisecondes. Les courbes synthétiques ne prédisent aucun résultat individuel.|Cardiastre V2 reduced 1D model with a 48-unit physics-informed network. The difference compares mean flows at equal heart rate and activity. Time is in milliseconds. Synthetic traces do not predict individual outcomes."></p></details>
+<script src="pinn.js"></script><script>
+const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',L=en?'en':'fr',T=s=>s.split('|')[+en],fmt=x=>x.toFixed(2).replace('.',en?'.':',')
+document.documentElement.lang=L
+document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
+$('home').href='../../portfolio-v2'+(en?'-en':'')+'.html#selection'
+$('lang').textContent=en?'FR':'EN'
+for(let [f,title] of [['index.html','Simulateur V2|V2 simulator'],['index.html#v65','Reconstruction V65|V65 reconstruction'],['index.html#drugs','Médicaments|Medication'],['../catalogue/index.html','Données|Datasets'],['../robot-it/card.html','Robot-it Cardiac|Robot-it Cardiac'],['../lungastra/index.html','Lungastra|Lungastra']]){
+let link=document.createElement('a');link.textContent=T(title)+' ↗';link.href=f.replace('.html','.html?lang='+L);document.querySelector('footer').append(link)}
+const cache=new Map()
+function geo(s){if(!cache.has(s))cache.set(s,geometry(s,48));return cache.get(s)}
+function update(){
+let [n,r,a]=['n','r','a'].map(k=>+$(k).value),u=cardiac(r,n/100,a,geo(n/100)),v=cardiac(r,.1,a,geo(.1)),ms=60000/r
+$('lang').href='?lang='+T('en|fr')+'&n='+n+'&r='+r+'&a='+a
+$('nr').textContent=n+' %';$('rr').textContent=r+' bpm';$('ar').textContent='× '+fmt(a)
+document.querySelector('img').style.animationDuration=ms+'ms'
+$('pre').textContent=fmt(u.mean);$('post').textContent=fmt(v.mean);$('gap').textContent='+'+fmt(v.mean-u.mean);$('ms').textContent=Math.round(ms)+' ms'
+let c=$('chart'),w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d')
+c.width=w*2;c.height=h*2;g.scale(2,2);g.font='12px system-ui';g.fillStyle='#c4c9db'
+let mx=Math.ceil(2*Math.max(...v.curve,...u.curve))/2,X=i=>40+i/240*(w-48),Y=q=>h-26-q/mx*(h-40)
+for(let i=0;i<=4;i++){let q=i*mx/4;g.fillText(fmt(q),0,Y(q)+4);g.fillStyle='#343d52';g.fillRect(40,Y(q),w-48,1);g.fillStyle='#c4c9db';g.fillText(Math.round(i*ms/4),40+(w-64)*i/4,h-4)}
+for(let b of [v,u]){g.beginPath();g.strokeStyle=b===v?'#77e9d8':'#ff9796';g.lineWidth=3;g.setLineDash(b===v?[]:[7,5]);b.curve.forEach((q,i)=>g.lineTo(X(i),Y(q)));g.stroke()}
+c.setAttribute('aria-label',document.querySelector('article').innerText)
+$('csv').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['ms,without_stent,with_stent,bpm,stenosis_pct,activity\n'+u.curve.map((q,i)=>[i*ms/240,q,v.curve[i],r,n,a].join(',')).join('\n')],{type:'text/csv'}));l.download='Cardiastre.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}
+}
+for(const k of ['n','r','a']){let val=new URLSearchParams(location.search).get(k);if(val)$(k).value=val;$(k).oninput=update}
+$('reset').onclick=()=>{for(const k of ['n','r','a'])$(k).value=$(k).defaultValue;update()}
+window.onresize=update;update()
+</script></html>
