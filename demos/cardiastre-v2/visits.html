@@ -1,0 +1,125 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardiastre · Suivi</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(circle at 85% 0,#3b2038,transparent 380px),#0d1120;color:#f5f6ff;font:16px/1.5 system-ui;margin:auto;max-width:1080px;padding:24px 4% 60px}nav,section,header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a,b,small{color:#7eead8;text-decoration:none;font-weight:650}small{letter-spacing:2px}h1{font-size:clamp(30px,5vw,46px);margin:4px 0;letter-spacing:-.05em}h2{font-size:20px;margin:0}header{margin:28px 0 15px}p{color:#bdc7dc;margin:6px 0}main{display:grid;grid-template-columns:235px 1fr;gap:16px}article,aside,button,select{background:#191f33;border:1px solid #343d55;border-radius:18px;padding:18px;min-width:0}article{margin-bottom:15px}aside{align-self:start}button,select{font:600 15px system-ui;color:inherit;padding:12px;border-radius:12px;cursor:pointer;background:#242c45}button[aria-pressed=true],#next{background:#76e4d1;color:#102334}button:disabled{opacity:.55;cursor:default}#patients{display:grid;gap:8px;margin:12px 0}#patients button{text-align:left}#flag{padding:12px 16px;background:#322336;color:#ffc1bd;border-radius:12px;margin-bottom:20px;font-size:14px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}#stats div{padding:12px;background:#101528;border-radius:12px;color:#bfcee7;font-size:14px}strong{display:block;color:white;font-size:clamp(19px,3vw,30px)}canvas{display:block;width:100%;height:220px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 4px;border-bottom:1px solid #343d55}th{font-size:13px;color:#b8c5dd}td button{padding:7px}#detail{border-left:3px solid #ff959c;padding-left:12px;margin-top:15px}#legend{color:#ffaaa8;font-size:14px}#history{overflow:auto}tr.active{background:#243148}
+@media(max-width:740px){main{grid-template-columns:1fr}#patients{grid-template-columns:repeat(3,1fr)}aside,article{padding:13px}#stats div{padding:8px;font-size:12px}#patients button{text-align:center;padding:11px 1px}body,table{font-size:14px}header{margin-top:20px}td,th{padding:9px 2px}}
+input,textarea,select{display:block;width:100%;min-width:0;max-width:100%;background:#101528;color:white;padding:11px;border:1px solid #49566b;border-radius:10px;font:16px system-ui;margin:5px 0 12px}label{min-width:0;font-size:14px;color:#cbdaee}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}form{margin-top:16px}fieldset{min-width:0;border:1px solid #414f69;border-radius:14px;margin:12px 0}article{overflow-wrap:anywhere}.go{background:#76e4d1;color:#102334}h2{margin-bottom:10px}textarea{resize:vertical}button{margin:4px 0}#list article{border-left:3px solid #76e4d1}pre{white-space:pre-wrap;font:15px/1.6 system-ui}#list{scroll-margin:20px}
+</style>
+<nav><a id="back">← Cardiastre Clinical</a><button id="lang"></button></nav>
+<header><div><small>♥ CARDIASTRE / CLINICAL</small><h1 data-t="Carnet de consultations|Visit log"></h1></div></header>
+<div id="flag" data-t="Démo publique · Cas fictifs uniquement. Ne saisis aucune donnée réelle. Tout disparaît à la fermeture ou au rechargement, sauf les PDF téléchargés. Document non signé, sans valeur de certificat ni de prescription.|Public demo · Fictional cases only. Never enter real data. Closing or reloading clears all entries except downloaded PDFs. Unsigned report, not a certificate or prescription."></div>
+<main><aside><h2 data-t="Dossiers fictifs|Sample records"></h2><div id="patients"></div><button id="new" data-t="+ Nouveau dossier|+ New record"></button></aside>
+<div style="min-width:0"><article><section><h2 id="who"></h2><a href="#list" id="count"></a></section>
+<form autocomplete="off" id="f" onsubmit="return false">
+<div class="grid" id="fields"></div>
+<div id="notes"></div>
+<h2 data-t="Médicaments pris|Current medication"></h2>
+<p data-t="Recopier la posologie fictive. Aucune dose proposée ni vérifiée.|Record the fictional regimen. No dose suggested or checked."></p>
+<div id="meds"></div><button type="button" id="add" data-t="+ Ajouter un médicament|+ Add medication"></button>
+<div id="follow"></div>
+<button class="go" type="submit" data-t="Ajouter au suivi|Save visit"></button></form></article>
+<section><h2 data-t="Historique et rapports|History and reports"></h2><button id="erase" data-t="Effacer ce dossier|Clear record"></button></section>
+<div id="list" aria-live="polite"></div></div></main>
+<script>
+const $=i=>document.getElementById(i),en=location.search.includes('lang=en'),T=s=>s.split('|')[+en],L=en?'en':'fr'
+document.documentElement.lang=L
+document.title='Cardiastre · '+T('Consultations|Visits')
+$('back').href='clinical.html?lang='+L
+$('lang').textContent=en?'FR':'EN'
+$('lang').onclick=()=>{if(confirm(T('Changer la langue efface les saisies. Continuer ?|Changing language clears entries. Continue?')))location.search='?lang='+T('en|fr')}
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t))
+const fields=[['day','Consultation|Visit date','date'],['age','Âge (ans)|Age (years)','number'],['sys','Systolique (mmHg)|Systolic (mmHg)','number'],['dia','Diastolique (mmHg)|Diastolic (mmHg)','number'],['pulse','Pouls (bpm)|Pulse (bpm)','number'],['kg','Poids (kg)|Weight (kg)','number'],['reason','Motif|Reason','text'],['obs','Observations|Observations','textarea'],['plan','Suivi prévu|Follow-up plan','textarea'],['due','Prochain rendez-vous|Next visit','date']]
+function field(parent,key,label,type,required){
+ const l=document.createElement('label'),e=document.createElement(type==='textarea'?type:'input')
+ l.textContent=T(label)+(required?' *':'')
+ if(type!=='textarea')e.type=type
+ e.required=required;e.maxLength=type==='textarea'?1200:140
+ if(key)e.id=key
+ if(type==='number'){e.min=key==='age'?0:1;e.max=key==='age'?130:999;e.step=key==='kg'?'0.1':'1'}
+ l.append(e);parent.append(l)
+}
+fields.forEach(([k,l,t],i)=>field($(i<6?'fields':i<8?'notes':'follow'),k,l,t,i<=6))
+const drug=['Médicament|Medication','Dose par prise et unité|Dose per intake and unit','Fréquence et horaires|Frequency and timing','Voie et durée|Route and duration']
+$('add').onclick=()=>{
+ let box=document.createElement('fieldset')
+ drug.forEach((name,i)=>field(box,'',name,'text',i<3))
+ let remove=document.createElement('button');remove.type='button';remove.textContent=T('Retirer|Remove');remove.onclick=()=>box.remove();box.append(remove);$('meds').append(box)
+}
+let records=[[]],index=0,dirty=false
+const code=i=>'DEMO-'+String(i+1).padStart(2,'0'),current=()=>records[index]
+function reset(){
+ $('f').reset();$('meds').replaceChildren();dirty=false
+ const now=new Date();$('day').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+$('f').oninput=()=>dirty=true
+function pick(i){
+ if(dirty&&!confirm(T('Abandonner la saisie en cours ?|Discard this draft?')))return
+ if(i===records.length)records.push([])
+ index=i;reset();render()
+}
+$('new').onclick=()=>pick(records.length)
+$('erase').onclick=()=>{if(confirm(T('Supprimer toutes les visites de ce dossier ?|Delete all visits for this record?'))){records[index]=[];reset();render()}}
+function lines(row,i){
+ let out=fields.slice(0,8).map(([k,l])=>T(l)+'  ·  '+(row[k]||'—'))
+ out.push('',T('MÉDICAMENTS DÉCLARÉS|REPORTED MEDICATION'))
+ if(!row.rx.length)out.push(T('Non renseigné|Not recorded'))
+ row.rx.forEach((a,j)=>{out.push('#'+(j+1)+'   '+a[0]);a.slice(1).forEach((v,k)=>out.push(T(drug[k+1])+'  ·  '+(v||'—')))})
+ out.push('',T('SUIVI|FOLLOW-UP'),row.plan||'—',T(fields[9][1])+'  ·  '+(row.due||'—'))
+ let prev=current()[i+1]
+ if(prev)out.push('',T('Visite précédente|Previous visit')+'  ·  '+prev.day+'   '+prev.sys+'/'+prev.dia+' mmHg   '+prev.pulse+' bpm   '+prev.kg+' kg')
+ return out
+}
+function render(){
+ $('who').textContent=code(index);$('count').textContent=T('Historique|History')+' ('+current().length+')'
+ $('patients').replaceChildren();$('list').replaceChildren()
+ records.forEach((_,i)=>{let b=document.createElement('button');b.textContent=code(i);b.setAttribute('aria-pressed',i===index);b.onclick=()=>pick(i);$('patients').append(b)})
+ current().forEach((r,i)=>{
+ let el=document.createElement('article'),top=document.createElement('section'),d=document.createElement('b'),b=document.createElement('button'),p=document.createElement('pre')
+ d.textContent=r.day+' · #'+r.num;b.textContent='↓ PDF';b.className='go';b.onclick=()=>pdf(r,i);top.append(d,b)
+ p.textContent=lines(r,i).slice(1).join('\n');el.append(top,p);$('list').append(el)
+ })
+}
+$('f').onsubmit=e=>{
+ e.preventDefault()
+ if(+$('sys').value<=+$('dia').value)return alert(T('Vérifier les deux pressions.|Check both pressures.'))
+ if($('due').value&&$('due').value<$('day').value)return alert(T('Vérifier la date de suivi.|Check follow-up date.'))
+ const r=Object.fromEntries(fields.map(([k])=>[k,$(k).value.trim()]))
+ r.rx=Array.from(document.querySelectorAll('fieldset'),box=>Array.from(box.querySelectorAll('input'),e=>e.value.trim()))
+ r.num=current().length+1;current().push(r);current().sort((a,b)=>b.day.localeCompare(a.day)||b.num-a.num)
+ reset();render();$('list').children[current().indexOf(r)].scrollIntoView()
+}
+function pdf(r,i){
+ const c=document.createElement('canvas');c.width=1240;c.height=1754
+ const g=c.getContext('2d'),imgs=[];let y
+ function page(){
+ g.fillStyle='white';g.fillRect(0,0,1240,1754);g.fillStyle='#13243c';g.fillRect(0,0,1240,185)
+ g.fillStyle='white';g.font='bold 43px sans-serif';g.fillText('Cardiastre   /   '+code(index)+'    #'+r.num,75,82)
+ g.font='28px sans-serif';g.fillText(T('Rapport fictif de consultation|Simulated visit report')+'    '+r.day,75,140)
+ g.fillStyle='#9a3143';g.font='bold 24px sans-serif';g.fillText(T('DÉMO · Non signé · Ni certificat ni ordonnance|DEMO · Unsigned · Not a certificate or prescription')+'     /     '+(imgs.length+1),75,1680)
+ g.fillStyle='#203954';g.font='30px sans-serif';y=253
+ }
+ function finish(){imgs.push(atob(c.toDataURL('image/jpeg',.92).split(',')[1]))}
+ function line(s){if(y>1590){finish();page()}g.fillText(s,75,y);y+=43}
+ page()
+ for(const s of lines(r,i).join('\n').split('\n')){
+ let buf=''
+ for(const w of s.split(/(\s+)/)){
+ if(g.measureText(buf+w).width>1080&&buf){line(buf);buf=''}
+ for(const ch of w){if(g.measureText(buf+ch).width>1080){line(buf);buf=''}buf+=ch}
+ }line(buf)}
+ finish()
+ let doc='%PDF-1.4\n',offset=[0]
+ function obj(s){offset.push(doc.length);doc+=offset.length-1+' 0 obj\n'+s+'\nendobj\n'}
+ obj('<< /Type /Catalog /Pages 2 0 R >>')
+ obj('<< /Type /Pages /Count '+imgs.length+' /Kids ['+imgs.map((_,j)=>(3+3*j)+' 0 R').join(' ')+'] >>')
+ imgs.forEach((img,j)=>{
+ let n=3+3*j,cmd='q 595 0 0 842 0 0 cm /I Do Q'
+ obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents '+(n+1)+' 0 R /Resources << /XObject << /I '+(n+2)+' 0 R >> >> >>')
+ obj('<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream')
+ obj('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'+img+'\nendstream')
+ })
+ const pos=doc.length
+ doc+='xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF'
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(doc,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));a.download='Cardiastre-'+code(index)+'-'+r.day+'-'+r.num+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),90000)
+}
+reset();render()
+</script></html>

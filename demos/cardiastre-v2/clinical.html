@@ -6,7 +6,7 @@
 <nav><a id="back"></a><a id="sim">Cardiastre V2</a><button id="lang"></button></nav>
 <header><div><small>♥ CARDIASTRE / CLINICAL</small><h1 data-t="Suivi des patients|Patient follow-up"></h1></div></header>
 <div id="flag" data-t="Démonstration pédagogique · Patients fictifs uniquement. Aucune saisie de données réelles, aucun diagnostic. Les visites simulées disparaissent au rechargement.|Educational demo · Fictional patients only. No real data entry or diagnostic use. Simulated visits reset on reload."></div>
-<main><aside><h2 data-t="Dossiers fictifs|Sample records"></h2><div id="patients"></div><button id="reset" data-t="Réinitialiser ce dossier|Reset this record"></button></aside>
+<article><h2 data-t="Carnet de consultations|Visit log"></h2><p data-t="Crée un dossier de démonstration, consigne les traitements et télécharge un PDF par visite.|Create a demo record, log medication and download a PDF for each visit."></p><a id="log" href="visits.html" style="display:inline-block;background:#76e4d1;color:#102334;padding:12px;border-radius:12px" data-t="+ Nouvelle consultation →|+ New visit →"></a></article><main><aside><h2 data-t="Dossiers fictifs|Sample records"></h2><div id="patients"></div><button id="reset" data-t="Réinitialiser ce dossier|Reset this record"></button></aside>
 <div style="min-width:0"><article><section><h2 id="who"></h2><b id="date"></b></section><p id="context"></p>
 <div id="stats"></div>
 <section><h2 data-t="Évolution|Trends"></h2><select id="measure" aria-label="Indicateur / Metric"></select></section>
@@ -26,6 +26,7 @@ const T=s=>s.split('|')[+en],cases=[
 const names=['Tension|Blood pressure','Pouls|Pulse','Poids|Weight'],units=['mmHg','bpm','kg'],code=i=>'SIM-0'+(i+1),date=i=>new Date(2026,i,8+id*3).toLocaleDateString(en?'en-GB':'fr-FR',{day:'2-digit',month:'short'}),delta=x=>(x>0?'+':'')+x
 function translate(){
  document.documentElement.lang=en?'en':'fr'
+ $('log').href='visits.html?lang='+(en?'en':'fr')
  document.title='Cardiastre · '+T('Suivi patients|Patient follow-up')
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
  $('lang').textContent=en?'FR':'EN';$('back').textContent=T('← Tableau de bord|← Dashboard')
