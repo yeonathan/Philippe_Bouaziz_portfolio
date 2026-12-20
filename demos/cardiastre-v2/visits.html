@@ -45,7 +45,7 @@ $('add').onclick=()=>{
  let remove=document.createElement('button');remove.type='button';remove.textContent=T('Retirer|Remove');remove.onclick=()=>box.remove();box.append(remove);$('meds').append(box)
 }
 let records=[[]],index=0,dirty=false
-const code=i=>'DEMO-'+String(i+1).padStart(2,'0'),current=()=>records[index]
+const code=i=>(window.parent===window?'DEMO-':'SIM-')+String(i+1).padStart(2,'0'),current=()=>records[index]
 function reset(){
  $('f').reset();$('meds').replaceChildren();dirty=false
  const now=new Date();$('day').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -120,6 +120,14 @@ function pdf(r,i){
  const pos=doc.length
  doc+='xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF'
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(doc,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));a.download='Cardiastre-'+code(index)+'-'+r.day+'-'+r.num+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),90000)
+}
+if(window.parent!==window&&new URLSearchParams(location.search).has('embed')){
+ document.head.insertAdjacentHTML('beforeend','<style>nav,header,aside{display:none}body{padding:0;background:none}main{display:block}#flag{margin:10px 0}</style>')
+ records=[[],[],[]]
+ window.allowChange=()=>!(dirty||records.some(r=>r.length))||confirm(T('Changer la langue efface le carnet. Continuer ?|Changing language clears the log. Continue?'))
+ window.switchCase=i=>{if(index!==i)pick(i);return index===i}
+ index=Number(parent.document.getElementById('who').textContent.split('-')[1])-1||0
+ new ResizeObserver(()=>frameElement.style.height=(document.body.offsetHeight+12)+'px').observe(document.body)
 }
 reset();render()
 </script></html>
