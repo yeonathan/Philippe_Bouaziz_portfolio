@@ -47,7 +47,7 @@ document.documentElement.lang=L
 document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
 $('home').href='../../portfolio-v2'+(en?'-en':'')+'.html#selection'
 $('lang').textContent=en?'FR':'EN'
-for(let [f,title] of [['index.html','Simulateur V2|V2 simulator'],['index.html#v65','Reconstruction V65|V65 reconstruction'],['index.html#drugs','Médicaments|Medication'],['../catalogue/index.html','Données|Datasets'],['../robot-it/card.html','Robot-it Cardiac|Robot-it Cardiac'],['../lungastra/index.html','Lungastra|Lungastra']]){
+for(let [f,title] of [['clinical.html','Suivi patients · Démo|Patient follow-up · Demo'],['index.html','Simulateur V2|V2 simulator'],['index.html#v65','Reconstruction V65|V65 reconstruction'],['index.html#drugs','Médicaments|Medication'],['../catalogue/index.html','Données|Datasets'],['../robot-it/card.html','Robot-it Cardiac|Robot-it Cardiac'],['../lungastra/index.html','Lungastra|Lungastra']]){
 let link=document.createElement('a');link.textContent=T(title)+' ↗';link.href=f.replace('.html','.html?lang='+L);document.querySelector('footer').append(link)}
 const cache=new Map()
 function geo(s){if(!cache.has(s))cache.set(s,geometry(s,48));return cache.get(s)}

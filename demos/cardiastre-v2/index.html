@@ -13,7 +13,7 @@
 #phGrid div:last-child b{color:var(--peach)}
 #drugs{scroll-margin-top:16px}
 </style>
-<main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a id="dash" href="dashboard.html">Le projet en résumé</a><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
+<main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a id="clinic" href="clinical.html">Suivi patients · Démo</a><a id="dash" href="dashboard.html">Le projet en résumé</a><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>
 <div class="tabs presets" id="cases"><button data-t="healthy"></button><button data-t="plaque"></button><button data-t="stented"></button><button data-t="exercise"></button><a class="explore" href="#pinn" data-t="link"></a></div>
 <div class="workspace"><article class="stage">
@@ -375,6 +375,7 @@ function language(l){
  document.title='Cardiastre V2 · '+txt('title')
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=txt(e.dataset.t))
  for(let a of ['fr','en'])$(a).setAttribute('aria-pressed',a===l)
+ $("clinic").href="clinical.html?lang="+T("fr","en");$("clinic").textContent=T("Suivi patients · Démo","Patient follow-up · Demo")
  $("dash").href="dashboard.html?lang="+T("fr","en");$("dash").textContent=T("Le projet en résumé","Project overview")
  $('back').href='../../portfolio-v2'+T('','-en')+'.html#cardiastre'
  $('heart').alt=T('Cœur et artère coronaire gauche en surbrillance','Heart with highlighted left coronary artery')

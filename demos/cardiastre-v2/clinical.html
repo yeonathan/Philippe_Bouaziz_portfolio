@@ -1,0 +1,62 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardiastre · Suivi</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(circle at 85% 0,#3b2038,transparent 380px),#0d1120;color:#f5f6ff;font:16px/1.5 system-ui;margin:auto;max-width:1080px;padding:24px 4% 60px}nav,section,header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a,b,small{color:#7eead8;text-decoration:none;font-weight:650}small{letter-spacing:2px}h1{font-size:clamp(30px,5vw,46px);margin:4px 0;letter-spacing:-.05em}h2{font-size:20px;margin:0}header{margin:28px 0 15px}p{color:#bdc7dc;margin:6px 0}main{display:grid;grid-template-columns:235px 1fr;gap:16px}article,aside,button,select{background:#191f33;border:1px solid #343d55;border-radius:18px;padding:18px;min-width:0}article{margin-bottom:15px}aside{align-self:start}button,select{font:600 15px system-ui;color:inherit;padding:12px;border-radius:12px;cursor:pointer;background:#242c45}button[aria-pressed=true],#next{background:#76e4d1;color:#102334}button:disabled{opacity:.55;cursor:default}#patients{display:grid;gap:8px;margin:12px 0}#patients button{text-align:left}#flag{padding:12px 16px;background:#322336;color:#ffc1bd;border-radius:12px;margin-bottom:20px;font-size:14px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}#stats div{padding:12px;background:#101528;border-radius:12px;color:#bfcee7;font-size:14px}strong{display:block;color:white;font-size:clamp(19px,3vw,30px)}canvas{display:block;width:100%;height:220px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 4px;border-bottom:1px solid #343d55}th{font-size:13px;color:#b8c5dd}td button{padding:7px}#detail{border-left:3px solid #ff959c;padding-left:12px;margin-top:15px}#legend{color:#ffaaa8;font-size:14px}#history{overflow:auto}tr.active{background:#243148}
+@media(max-width:740px){main{grid-template-columns:1fr}#patients{grid-template-columns:repeat(3,1fr)}aside,article{padding:13px}#stats div{padding:8px;font-size:12px}#patients button{text-align:center;padding:11px 1px}body,table{font-size:14px}header{margin-top:20px}td,th{padding:9px 2px}}
+</style>
+<nav><a id="back"></a><a id="sim">Cardiastre V2</a><button id="lang"></button></nav>
+<header><div><small>♥ CARDIASTRE / CLINICAL</small><h1 data-t="Suivi des patients|Patient follow-up"></h1></div></header>
+<div id="flag" data-t="Démonstration pédagogique · Patients fictifs uniquement. Aucune saisie de données réelles, aucun diagnostic. Les visites simulées disparaissent au rechargement.|Educational demo · Fictional patients only. No real data entry or diagnostic use. Simulated visits reset on reload."></div>
+<main><aside><h2 data-t="Dossiers fictifs|Sample records"></h2><div id="patients"></div><button id="reset" data-t="Réinitialiser ce dossier|Reset this record"></button></aside>
+<div style="min-width:0"><article><section><h2 id="who"></h2><b id="date"></b></section><p id="context"></p>
+<div id="stats"></div>
+<section><h2 data-t="Évolution|Trends"></h2><select id="measure" aria-label="Indicateur / Metric"></select></section>
+<canvas id="curve" role="img"></canvas><div id="legend"></div>
+<p id="change"></p></article>
+<article><section><h2 data-t="Consultations|Visits"></h2><button id="next"></button></section>
+<p data-t="Choisis une date pour consulter le bilan fictif.|Select a date to review the simulated visit."></p>
+<div id="history"><table><thead><tr><th>Date</th><th>mmHg</th><th>bpm</th><th>kg</th></tr></thead><tbody id="visits"></tbody></table></div>
+<div id="detail" aria-live="polite"></div></article></div></main>
+<script>
+const $=id=>document.getElementById(id)
+let en=new URLSearchParams(location.search).get('lang')==='en',id=0,counts=[4,4,4],visit=3
+const T=s=>s.split('|')[+en],cases=[
+['Suivi après stent · 64 ans|Post-stent follow-up · Age 64',[[141,87,82,81],[135,82,77,80],[137,84,76,80],[131,81,73,79],[134,80,74,79],[130,78,72,78]]],
+['Suivi de la tension · 57 ans|Blood pressure monitoring · Age 57',[[145,92,76,73],[139,89,80,72],[143,91,78,73],[146,90,81,74],[138,86,75,73],[142,88,77,73]]],
+['Réadaptation cardiaque · 71 ans|Cardiac rehabilitation · Age 71',[[126,74,87,68],[130,78,83,68],[125,72,81,69],[124,76,79,69],[128,76,80,68],[121,73,77,69]]]]
+const names=['Tension|Blood pressure','Pouls|Pulse','Poids|Weight'],units=['mmHg','bpm','kg'],code=i=>'SIM-0'+(i+1),date=i=>new Date(2026,i,8+id*3).toLocaleDateString(en?'en-GB':'fr-FR',{day:'2-digit',month:'short'}),delta=x=>(x>0?'+':'')+x
+function translate(){
+ document.documentElement.lang=en?'en':'fr'
+ document.title='Cardiastre · '+T('Suivi patients|Patient follow-up')
+ document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
+ $('lang').textContent=en?'FR':'EN';$('back').textContent=T('← Tableau de bord|← Dashboard')
+ for(let [k,u] of [['back','dashboard'],['sim','index']])$(k).href=u+'.html?lang='+document.documentElement.lang
+ let m=$('measure').value||0
+ $('measure').innerHTML=names.map((n,i)=>'<option value="'+i+'">'+T(n)+'</option>').join('')
+ $('measure').value=m;render()
+}
+function render(){
+ const rows=cases[id][1].slice(0,counts[id]),r=rows[visit],m=+$('measure').value,k=m?m+1:0
+ $('patients').innerHTML=counts.map((_,i)=>'<button aria-pressed="'+(i===id)+'" onclick="choose('+i+')">'+code(i)+'</button>').join('')
+ $('who').textContent=code(id);$('date').textContent=date(visit)+' 2026';$('context').textContent=T(cases[id][0])
+ $('stats').innerHTML=[r[0]+'/'+r[1],r[2],r[3]].map((v,i)=>'<div>'+T(names[i])+'<strong>'+v+'</strong>'+units[i]+'</div>').join('')
+ $('visits').innerHTML=rows.map((v,i)=>'<tr class="'+(i===visit?'active':'')+'"><td><button aria-pressed="'+(i===visit)+'" onclick="visit='+i+';render()">'+date(i)+'</button></td><td>'+v[0]+'/'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td></tr>').reverse().join('')
+ $('next').disabled=rows.length===6;$('next').textContent=rows.length===6?T('Scénario terminé|Scenario complete'):T('+ Simuler une visite|+ Simulate visit')
+ $('detail').textContent=date(visit)+' · '+T(['Bilan initial au repos|Baseline at rest','Suivi mensuel au repos|Monthly review at rest'][+!!visit])+' · '+T('Visite |Visit ')+(visit+1)+' / '+rows.length
+ $('change').textContent=T('Écart depuis la première visite au |Change from baseline at ')+date(visit)+' · '+delta(r[k]-rows[0][k])+(m?'':' / '+delta(r[1]-rows[0][1]))+' '+units[m]
+ $('legend').innerHTML=m?'● '+T(names[m])+' · '+units[m]:T('● Systolique   <b>┄ Diastolique</b> · mmHg|● Systolic   <b>┄ Diastolic</b> · mmHg')
+ let c=$('curve'),w=c.clientWidth,g=c.getContext('2d');c.width=2*w;c.height=440;g.scale(2,2)
+ let [lo,hi]=[[60,160],[60,100],[60,90]][m],X=i=>36+i*(w-58)/(rows.length-1),Y=v=>182-157*(v-lo)/(hi-lo)
+ g.font='12px system-ui';g.fillStyle='#c8d3ec';g.fillRect(X(visit)-.5,16,1,171)
+ for(let i=0;i<=5;i++){let v=lo+i*(hi-lo)/5;g.fillText(v,1,Y(v)+4);g.fillStyle='#35415a';g.fillRect(32,Y(v),w-40,1);g.fillStyle='#c8d3ec'}
+ g.textAlign='center';rows.forEach((v,i)=>g.fillText(date(i).split(' ')[1],X(i),205))
+ for(let a of m?[k]:[0,1]){
+ g.strokeStyle=g.fillStyle=a===1?'#7eead8':'#ff9997';g.lineWidth=3;g.setLineDash(a===1?[6,4]:[]);g.beginPath();rows.forEach((v,i)=>g.lineTo(X(i),Y(v[a])));g.stroke()
+ rows.forEach((v,i)=>{g.beginPath();g.arc(X(i),Y(v[a]),visit===i?7:4,0,7);g.fill()})}
+ c.setAttribute('aria-label',$('legend').textContent+' '+$('change').textContent)
+}
+function choose(i){id=i;visit=counts[i]-1;render()}
+$('next').onclick=()=>{if(counts[id]<6)counts[id]++;choose(id)}
+$('reset').onclick=()=>{counts[id]=4;choose(id)}
+$('measure').onchange=render;$('lang').onclick=()=>{en=!en;translate()}
+window.onresize=render;translate()
+</script></html>
