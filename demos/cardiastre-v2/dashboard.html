@@ -1,9 +1,34 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>Cardiastre</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:20px 4% 55px;background:radial-gradient(ellipse at 75% 0,#371e36,transparent 50%),#0e1120;color:#f7f6fe;font:16px/1.5 system-ui}nav,label,header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}a,button{color:#7ee6d7;font:600 15px system-ui;text-decoration:none}button,article,aside,footer a{border:1px solid #38394d;background:#191e31;border-radius:20px;padding:20px}button{padding:10px 15px;cursor:pointer}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.05em;margin:4px 0}small{color:#ff9796;font:bold 13px monospace;letter-spacing:1.6px}img{width:28%;max-width:194px;animation:pulse .79s infinite}header{margin:18px 0}p,summary{color:#c4c9db;margin:5px 0}main{display:grid;grid-template-columns:2fr 1fr;gap:14px}article,aside{min-width:0}section div{flex:1;background:#0f1425;padding:12px;border-radius:14px;font-size:14px;color:#c4c9db}strong{display:block;color:white;font-size:clamp(20px,3vw,30px)}b,output{color:#77e9d8}i{color:#ff9796;font-style:normal}canvas{width:100%;height:230px;display:block;margin:12px 0}h2{font-size:20px;margin:0 0 14px}input{width:100%;accent-color:#ff9796;margin:10px 0 20px;height:24px}footer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}footer a{padding:15px}details{font-size:14px}summary{cursor:pointer}@keyframes pulse{20%{transform:scale(1.055)}}@media(max-width:740px){main{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}article,aside{padding:14px}section div{padding:9px;font-size:12px}body{font-size:14px}canvas{height:190px}}@media(prefers-reduced-motion:reduce){img{animation:none}}
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:20px 4% 55px;background:radial-gradient(ellipse at 75% 0,#371e36,transparent 50%),#0e1120;color:#f7f6fe;font:16px/1.5 system-ui}nav,label,header,section{display:flex;align-items:center;justify-content:space-between;gap:8px}a,button{color:#7ee6d7;font:600 15px system-ui;text-decoration:none}button,article,aside,footer a{border:1px solid #38394d;background:#191e31;border-radius:20px;padding:20px}button{padding:10px 15px;cursor:pointer}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.05em;margin:4px 0}small{color:#ff9796;font:bold 13px monospace;letter-spacing:1.6px}#heart{height:auto;width:28%;max-width:194px;animation:pulse .79s infinite}header{margin:18px 0}p,summary{color:#c4c9db;margin:5px 0}main{display:grid;grid-template-columns:2fr 1fr;gap:14px}article,aside{min-width:0}section div{flex:1;background:#0f1425;padding:12px;border-radius:14px;font-size:14px;color:#c4c9db}strong{display:block;color:white;font-size:clamp(20px,3vw,30px)}b,output{color:#77e9d8}i{color:#ff9796;font-style:normal}canvas{width:100%;height:230px;display:block;margin:12px 0}h2{font-size:20px;margin:0 0 14px}input{width:100%;accent-color:#ff9796;margin:10px 0 20px;height:24px}footer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}footer a{padding:15px}details{font-size:14px}summary{cursor:pointer}@keyframes pulse{20%{transform:scale(1.055)}}@media(max-width:740px){main{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}article,aside{padding:14px}section div{padding:9px;font-size:12px}body{font-size:14px}canvas{height:190px}}@media(prefers-reduced-motion:reduce){#heart{height:auto;animation:none}}
 </style>
 <nav><a id="home">← Portfolio</a><a id="lang"></a></nav>
-<header><div><small data-t="TABLEAU DE BORD|DASHBOARD"></small><h1>Cardiastre</h1><p data-t="Simulation coronaire · Sans usage clinique|Coronary simulation · Not for clinical use"></p></div><img src="heart.svg" alt=""></header>
+<header><div><small data-t="TABLEAU DE BORD|DASHBOARD"></small><h1>Cardiastre</h1><p data-t="Simulation coronaire · Sans usage clinique|Coronary simulation · Not for clinical use"></p></div><svg id="heart" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 320">
+<defs>
+<radialGradient id="muscle" cx=".62" cy=".35" r=".7"><stop stop-color="#ff9a86"/><stop offset=".35" stop-color="#f5525e"/><stop offset=".74" stop-color="#ad2247"/><stop offset="1" stop-color="#401533"/></radialGradient>
+<linearGradient id="red"><stop stop-color="#741730"/><stop offset=".43" stop-color="#ff786b"/><stop offset="1" stop-color="#b52d4a"/></linearGradient>
+<linearGradient id="vein" x2=".95" y2=".2"><stop stop-color="#304487"/><stop offset=".44" stop-color="#9daff3"/><stop offset="1" stop-color="#4c508d"/></linearGradient>
+<path id="v" d="M170 112Q153 127 160 148C175 179 205 190 210 223Q217 262 239 274M163 151Q200 149 231 130M182 178Q205 180 246 162M205 211Q226 212 259 200M213 241Q222 232 252 239M190 191Q180 214 197 246M161 145Q128 154 96 181T72 221M130 160Q126 185 97 202T106 242M162 150Q146 177 155 206T149 256"/>
+</defs>
+<g fill="none" stroke-linecap="round">
+<path stroke="#514477" stroke-width="31" d="M82 34L88 221M64 94L233 87"/>
+<path stroke="url(#red)" stroke-width="17" d="M124 68L109 23M150 59L148 16M174 54L191 24"/>
+<path stroke="url(#red)" stroke-width="40" d="M111 128C81 27 206 13 206 94L197 156"/>
+<path stroke="#ffb399" opacity=".6" stroke-width="3" d="M100 97C103 40 170 27 194 59"/>
+<path stroke="#9e3654" stroke-width="19" d="M88 118L48 122M89 142L51 150M202 113L253 100M204 132L260 126"/>
+</g>
+<path fill="url(#muscle)" d="M80 105C52 115 45 169 66 208C86 252 146 267 212 292Q258 305 263 260C277 195 247 100 195 100Q161 92 143 122Q107 86 80 105"/>
+<path fill="#681733" opacity=".38" d="M79 222Q83 165 158 137Q121 136 120 103Q58 105 63 182Z"/>
+<path fill="url(#vein)" d="M111 151Q142 130 141 87Q147 66 172 76C200 86 212 62 242 61L248 88C198 87 180 134 165 150Q145 170 111 151"/>
+<path fill="url(#muscle)" d="M111 134C112 82 44 66 44 144Q46 194 82 164Z"/>
+<path fill="url(#red)" d="M173 138Q190 93 214 107Q237 117 221 132L198 134Z"/>
+<g fill="none" stroke-linecap="round">
+<use href="#v" stroke="#761835" stroke-width="8"/><use href="#v" stroke="#ffb29c" stroke-width="3"/>
+<path stroke="#ffdad0" opacity=".65" stroke-width="1.5" d="M218 202L238 183M229 180L240 186M194 150L206 161M199 237L181 259M154 205L171 239M147 185L123 221L130 246M107 202L89 219M77 128L63 150"/>
+<path stroke="#ffe0a2" stroke-width="5" d="M160 148C175 179 205 190 210 223Q217 262 239 274"/>
+<circle cx="194" cy="191" r="13" stroke="white" stroke-width="2"/><circle cx="194" cy="191" r="4" fill="white"/>
+</g></svg>
+</header>
 <main><article><h2 data-t="Débit sur un battement|Flow over one heartbeat"></h2>
 <section><div><i data-t="Sans stent|No stent"></i><strong id="pre"></strong></div><div><b data-t="Avec stent|With stent"></b><strong id="post"></strong></div><div><span data-t="Écart|Difference"></span><strong id="gap"></strong></div></section>
 <p data-t="Débits moyens en unités relatives|Mean flows in relative units"></p>
@@ -30,7 +55,7 @@ function update(){
 let [n,r,a]=['n','r','a'].map(k=>+$(k).value),u=cardiac(r,n/100,a,geo(n/100)),v=cardiac(r,.1,a,geo(.1)),ms=60000/r
 $('lang').href='?lang='+T('en|fr')+'&n='+n+'&r='+r+'&a='+a
 $('nr').textContent=n+' %';$('rr').textContent=r+' bpm';$('ar').textContent='× '+fmt(a)
-document.querySelector('img').style.animationDuration=ms+'ms'
+$('heart').style.animationDuration=ms+'ms'
 $('pre').textContent=fmt(u.mean);$('post').textContent=fmt(v.mean);$('gap').textContent='+'+fmt(v.mean-u.mean);$('ms').textContent=Math.round(ms)+' ms'
 let c=$('chart'),w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d')
 c.width=w*2;c.height=h*2;g.scale(2,2);g.font='12px system-ui';g.fillStyle='#c4c9db'
