@@ -31,17 +31,18 @@ $('identify').onclick=async()=>{
 }
 const examples=[]
 function patterns(x,lo,hi){
- let series=[],max=0,steps=Array.from({length:48},(_,k)=>2*Math.cos(2*Math.PI*(lo+(hi-lo)*k/48)/22050))
+ let spectra=[],series=[],max=0,steps=Array.from({length:48},(_,k)=>2*Math.cos(2*Math.PI*(lo+(hi-lo)*k/48)/22050))
  const win=Array.from({length:882},(_,i)=>.5-.5*Math.cos(i*Math.PI/441))
  for(let i=0;i<2396;i++){
- let at=Math.round(i*220.5),best=0,k=0
+ let at=Math.round(i*220.5),best=0,k=0,row=[]
  for(let j=0;j<48;j++){
  let p=0,q=0,c=steps[j]
  for(let h=0;h<882;h++){let v=(x[at+h]||0)*win[h]+c*p-q;q=p;p=v}
  let z=p*p+q*q-c*p*q
+ row.push(Math.sqrt(Math.max(0,z)))
  if(z>best){best=z;k=j}
  }
- series.push([best,k]);max=Math.max(max,best)
+ spectra.push({row,m:Math.sqrt(best)});series.push([best,k]);max=Math.max(max,best)
  }
  let out=[],group=[],last=-1,first=0
  series.forEach(([z,k],i)=>{
@@ -53,7 +54,11 @@ function patterns(x,lo,hi){
  })
  let pairs={}
  out.forEach((v,i)=>{if(i&&v.start-out[i-1].end<=80){let key=out[i-1].label+v.label;pairs[key]=(pairs[key]||0)+1}})
- return {out,pairs}
+ const ranges={}
+ out.forEach((v,i)=>{
+ if(i&&v.start-out[i-1].end<=80)(ranges[out[i-1].label+v.label]??=[]).push([out[i-1].start/100,v.end/100+.04])
+ })
+ return {out,pairs,spectra,ranges}
 }
 function display(){
  $('meters').textContent=$('distance').value+' m';$('echoVal').textContent=$('reflection').value+' %'
@@ -74,6 +79,7 @@ function display(){
 function wording(){
  for(let [i,e] of examples.entries()){
  const {box,out,pairs}=e
+ cloudPlot(box.querySelector('.space'),e.spectra,i?100:1000,(i?1200:8000)/48,24,Object.entries(e.ranges).filter(([,v])=>v.length>1))
  box.querySelector('h2').textContent=i?T('Baleine à bosse · eau|Humpback whale · water')+' · 100–1 300 Hz':T('Rossignol · air|Nightingale · air')+' · 1–9 kHz'
  box.querySelector('p').textContent=out.length+T(' unités · Paires répétées | units · Repeated pairs ')+(Object.entries(pairs).filter(x=>x[1]>1).map(x=>x.join(' × ')).join('  ')||'—')
  box.querySelector('span').textContent=T('Après propagation simulée|After simulated propagation')
@@ -87,12 +93,84 @@ async function compare(){
  let audio=await new OfflineAudioContext(1,1,22050).decodeAudioData(data)
  let x=audio.getChannelData(0).slice(0,24*22050),stats=patterns(x,i?100:1000,i?1300:9000)
  let box=document.createElement('article')
- box.innerHTML='<h2></h2>Original · 24 s<audio controls></audio><div style="overflow-wrap:anywhere;letter-spacing:3px"></div><p></p><canvas width="660" height="170" style="height:auto"></canvas><b></b><br><span></span><audio controls></audio>'
+ box.innerHTML='<h2></h2>Original · 24 s<audio controls></audio><div style="overflow-wrap:anywhere;letter-spacing:3px"></div><p></p><aside class="space"></aside><canvas width="660" height="170" style="height:auto"></canvas><b></b><br><span></span><audio controls></audio>'
  box.querySelector('audio').src=wav(x)
  for(const u of stats.out){let l=document.createElement('strong');l.style='display:inline;font-size:16px;color:'+colors['ABCD'.indexOf(u.label)];l.textContent=u.label;box.querySelector('div').append(l)}
- $('duo').append(box);examples.push({...stats,x,box,speed:i?1500:343,ctx:box.querySelector('canvas').getContext('2d'),player:box.querySelectorAll('audio')[1]});wording()
+ $('duo').append(box);examples.push({...stats,x,box,speed:i?1500:343,ctx:box.querySelector('canvas:last-of-type').getContext('2d'),player:box.querySelectorAll('audio')[1]});wording()
  }
 }
 $('distance').oninput=$('reflection').oninput=display
 document.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)document.querySelectorAll('audio').forEach(p=>{if(p!==e.target)p.pause()})},true)
 compare().catch(()=>$('shared').textContent=T('Extrait indisponible|Clip unavailable'))
+
+function cloudPlot(host,frames3,low,step,seconds,groups){
+ host.replaceChildren()
+ if(!frames3.length)return
+ const canvas=document.createElement('canvas'),g=canvas.getContext('2d')
+ canvas.width=1080;canvas.height=800
+ canvas.style='height:auto;border-radius:14px;touch-action:pan-y'
+ const slider=document.createElement('input')
+ slider.type='range';slider.min=15;slider.max=67;slider.value=36
+ slider.setAttribute('aria-label',T('Rotation|Rotate'))
+ const label=document.createElement('label'),bar=document.createElement('div')
+ label.append(T('Rotation|Rotate'),slider)
+ bar.style='display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px'
+ host.append(canvas,label,bar)
+ const max=Math.max(...frames3.map(f=>f.m)),n=frames3[0].row.length-1
+ const rows=frames3.map(({row},i)=>{
+ let sum=0,moment=0,points=[]
+ row.forEach((v,k)=>{
+ sum+=v;moment+=v*k
+ if(v>max*.01)points.push([k/n,1+Math.log10(v/max)/2])
+ })
+ return {t:i/100,z:sum?moment/sum/n:0,points}
+ })
+ let selected=null
+ function draw(){
+ const angle=slider.value*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
+ function xyz(t,z,f){return [170+290*(1-c)+655*c*t+380*s*(1-z),518+141*s*t+115*c*(z-.5)-380*f]}
+ g.fillStyle='#040b14';g.fillRect(0,0,1080,800)
+ function line(p,q,color){
+ g.strokeStyle=color;g.lineWidth=2;g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke()
+ }
+ function text3(str,x,y,align='center'){
+ g.textAlign=align;g.fillStyle='#cbdfeb';g.font='40px system-ui';g.fillText(str,x,y)
+ }
+ for(let j=0;j<=5;j++){
+ line(xyz(j/5,0,0),xyz(j/5,1,0),'#264254')
+ line(xyz(0,j/5,0),xyz(1,j/5,0),'#264254')
+ }
+ const [x,y]=xyz(0,1,0)
+ line([x,y],[x,y-380],'#80a7af')
+ text3(T('FRÉQUENCE|FREQUENCY')+' · Hz',34,48,'left')
+ for(let j=0;j<=3;j++)text3(Math.round(low+n*step*j/3),x-14,y-380*j/3+10,'right')
+ text3(T('TEMPS|TIME')+'   0 → '+Number(seconds.toFixed(1))+' s',1040,759,'right')
+ text3(T('CENTROÏDE|CENTROID')+' ↙',32,759,'left')
+ g.globalCompositeOperation='lighter'
+ for(const {t,z,points} of rows){
+ const gold=selected?.some(([l,r])=>t>=l&&t<=r)
+ if(gold)line(xyz(t/seconds,0,0),xyz(t/seconds,1,0),'#ffc76614')
+ for(const [f,v] of points){
+ const [px,py]=xyz(t/seconds,z,f)
+ g.fillStyle=gold?'#ffb434':v>.68?'#dbff9a':'#42e4c4'
+ g.globalAlpha=selected && !gold ? .055 : v*v*.9
+ const size=3+v*5
+ g.fillRect(px,py,size,size)
+ if(v>.55&&(!selected||gold)){g.globalAlpha=v*.045;g.fillRect(px-6,py-6,17,17)}
+ }
+ }
+ g.globalAlpha=1;g.globalCompositeOperation='source-over'
+ canvas.setAttribute('aria-label',T('Temps, fréquence et centroïde spectral|Time, frequency and spectral centroid')+' · '+groups.map(([k,r])=>k+' × '+r.length).join(', '))
+ }
+ for(const [key,ranges] of [[T('Tout|All'),null],...groups]){
+ const btn=document.createElement('button')
+ btn.textContent=key+(ranges?' × '+ranges.length:'')
+ btn.onclick=()=>{
+ selected=ranges
+ for(const b of bar.children){b.style.color=b===btn?'#ffd18c':'white';b.setAttribute('aria-pressed',String(b===btn))}
+ draw()
+ }
+ bar.append(btn)
+ }
+ slider.oninput=draw;bar.firstChild.click()
+}

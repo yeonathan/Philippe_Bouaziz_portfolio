@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:980px;margin:auto;padding:24px 4% 60px;background:radial-gradient(ellipse at 30% 0,#103844,transparent 58%),#041420;color:#effaff;font:16px/1.55 system-ui}a,b,small{color:#7debd4}nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{margin-bottom:38px}small{font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}article,details{padding:18px;border:1px solid #335360;background:#0d2433;margin:16px 0;border-radius:20px}p,summary{color:#bdd2de}button,select,.file{color:white;background:#19394c;border:1px solid #426476;cursor:pointer;font:600 15px system-ui;padding:11px;border-radius:12px}audio{width:100%;margin:12px 0}canvas{width:100%;height:220px;display:block;background:#03121c}#map{position:relative;overflow:hidden}#cursor{position:absolute;background:white;height:100%;width:2px;top:0;pointer-events:none}h2{font-size:21px;margin:6px 0}#seq button,#pairs button{margin:3px;padding:10px 12px;color:#02141c}#seq button.on{outline:2px solid white}#pairs button{background:#ffcb86}section div{flex:1;background:#061925;padding:9px;border-radius:12px;font-size:13px}strong{font-size:23px;display:block}input{width:100%;accent-color:#7debd4}summary{cursor:pointer}#source{overflow-wrap:anywhere}#seq{max-height:215px;overflow:auto}#pairs{max-height:180px;overflow:auto} @media(max-width:500px){article{padding:12px}section{gap:6px}}
 </style>
 <nav><a id="back">← bird-it</a><a id="whale">whale-it ↗</a><button id="lang"></button></nav>
-<section><a href="#birdnet">BirdNET ↓</a><a href="#comparison" data-t="Champ sonore et motifs ↓|Sound field and motifs ↓"></a></section><small>BIRD-IT / FIELD LAB</small>
+<section><a href="#cloud">3D ↓</a><a href="#birdnet">BirdNET ↓</a><a href="#comparison" data-t="Champ sonore et motifs ↓|Sound field and motifs ↓"></a></section><small>BIRD-IT / FIELD LAB</small>
 <h1 data-t="Les oiseaux autour de moi|Birds around me"></h1>
 <p data-t="Quels sons reviennent dans le même ordre ? Écoute le chant, puis touche une lettre ou une paire pour rejouer le passage.|Which sounds recur in the same order? Listen, then tap a letter or pair to replay the passage."></p>
 <article><section><button id="mic" style="background:#7debd4;color:#042331"></button><label class="file"><span data-t="Importer un son|Load audio"></span><input type="file" accept="audio/*" hidden id="file"></label><button id="demo" data-t="Extrait original|Default clip"></button></section>
@@ -18,6 +18,10 @@
 <input type="range" min="0" max="25" step=".01" id="seek" value="0" aria-label="Temps / Time">
 <section><button id="full" data-t="Tout écouter|Play all"></button></section>
 <p id="status" role="status"></p></article>
+<article id="cloud"><small data-t="EMPREINTE SONORE · 3D|SOUND SIGNATURE · 3D"></small>
+<h2 data-t="Les motifs du chant|Song patterns"></h2><div id="field3"></div>
+<p data-t="Chaque point représente une fréquence à un instant donné. Plus il brille, plus son amplitude est forte. La profondeur indique le centroïde spectral, la fréquence moyenne pondérée par les amplitudes dans la bande étudiée. C’est un indice du timbre.|Each point represents a frequency at one instant. Brighter points have greater amplitude. Depth shows the spectral centroid, the amplitude-weighted mean frequency in the selected band. It captures one aspect of timbre."></p>
+<p data-t="Sélectionne une paire pour éclairer toutes ses répétitions en or. Les lettres indiquent des bandes de fréquence. Deux paires identiques peuvent avoir des contours différents.|Select a pair to light up its repetitions in gold. Letters represent frequency bands. Matching pairs can have different contours."></p></article>
 <article id="birdnet"><small>BIRDNET V2.4 · TF.JS</small><h2 data-t="Identifier l’oiseau|Identify the bird"></h2>
 <p data-t="Place le curseur sur le chant, puis analyse 3 secondes. Premier chargement ≈ 52 Mo. Analyse locale sans filtre géographique. Les scores ne sont pas des probabilités certifiées.|Seek to a song and analyze 3 seconds. Initial download ≈ 52 MB. Local inference without geographic filtering. Scores are not calibrated probabilities."></p>
 <button id="identify" data-t="Identifier avec BirdNET|Identify with BirdNET"></button><p id="guess" role="status" style="white-space:pre-line"></p>
@@ -168,6 +172,7 @@ function segment(){
  $('summary').textContent=list.length?T('Chaque appui joue l’occurrence suivante.|Tap again for the next occurrence.'):T('Aucune paire répétée. Ajuste le seuil.|No repeated pairs. Adjust threshold.')
  for(let [key,ix] of list){let n=0,b=document.createElement('button');b.textContent=key+' × '+ix.length;b.onclick=()=>{let i=ix[n];play(i,i+1);$('selection').textContent=key+' · '+(n+1)+'/'+ix.length+' · '+units[i].s+' s';n=(n+1)%ix.length};$('pairs').append(b)}
  $('csv').disabled=!units.length
+ cloudPlot($('field3'),frames,1000,100,duration,list.map(([key,ix])=>[key,ix.map(i=>[units[i].s,units[i+1].e])]))
 }
 function tick(){
  let t=a.currentTime
@@ -186,4 +191,4 @@ $('seek').oninput=e=>{limit=Infinity;a.currentTime=+e.target.value}
 $('full').onclick=()=>{limit=Infinity;a.currentTime=0;a.play()}
 $('csv').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['start_s,end_s,family,median_Hz,threshold_dB,clip_offset_s\n'+units.map(u=>[u.s,u.e,u.l,u.hz,$('cut').value,offset].join(',')).join('\n')],{type:'text/csv'}));l.download='bird-it.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}
 a.onplay=()=>{if(rec)a.pause()};tick()
-</script><script src="../astra-v2/song.js"></script><script src="lab.js"></script><script>load()</script></html>
+</script><script src="../astra-v2/song.js"></script><script src="lab.js?v=3d"></script><script>load()</script></html>
