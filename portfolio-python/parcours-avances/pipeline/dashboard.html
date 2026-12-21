@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuckDB · dbt</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 4% 70px;max-width:960px;background:#f4f7fc;color:#112641;font:16px/1.55 system-ui}nav,footer,.line{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}a{color:#164cdf;font-weight:650}header,article{padding:clamp(16px,3vw,32px);border-radius:20px;margin:20px 0}header{background:linear-gradient(120deg,#0c2040,#0e4750);color:white}small{font:bold 13px monospace;letter-spacing:1.6px;color:#89f1d1}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin:16px 0}h2{margin:0;font-size:21px}article{background:white;border:1px solid #d5deef}section{display:flex;gap:18px;flex-wrap:wrap}section div{flex:1;min-width:115px}strong{display:block;font-size:26px;color:#92f6db}progress{width:100%;height:20px;accent-color:#1751d6}table{border-collapse:collapse;width:100%;font-size:clamp(13px,3vw,16px)}td,th{text-align:right;border-bottom:1px solid #dfe6f5;padding:12px 2px}td:first-child,th:first-child{text-align:left}button{cursor:pointer;border-radius:10px;background:white;color:#1248ce;padding:10px;border:1px solid #becdea;font:inherit}button[aria-pressed=true]{background:#174cd6;color:white}footer{justify-content:flex-start}
+</style>
+<nav><a id="home">← Portfolio</a><button id="lang"></button></nav><main></main>
+<script>
+const en=location.search.includes('lang=en'),T=s=>s.split('|')[+en],locale=en?'en-IE':'fr-FR'
+document.documentElement.lang=en?'en':'fr'
+document.getElementById('home').href='../../../portfolio-v2'+(en?'-en':'')+'.html#pipeline'
+const lang=document.getElementById('lang'),main=document.querySelector('main')
+lang.textContent=en?'FR':'EN';lang.onclick=()=>location.search=en?'?lang=fr':'?lang=en'
+const money=c=>(c/100).toLocaleString(locale,{style:'currency',currency:'EUR'})
+async function load(){
+ const {lots,tests,relance,mois}=await(await fetch('resultats/audit.json')).json()
+ const sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0)
+ const total=sum(mois,'centimes'),excluded=sum(lots,'centimes_ignores')
+ const title=T('Pipeline de ventes|Sales pipeline')
+ document.title=title+' · DuckDB'
+ main.innerHTML=`<header><small>CSV → DUCKDB → DBT</small><h1>${title}</h1>
+ <p>${T('Exécution de référence · ventes fictives|Reference run · synthetic sales')}</p>
+ <section><div>${T('Chiffre d’affaires|Revenue')}<strong>${money(total)}</strong></div><div>${T('Ventes uniques|Unique sales')}<strong>${sum(mois,'ventes')}</strong></div><div>${T('Ajouts au rejeu|Replay inserts')}<strong>${relance}</strong></div></section></header>
+ <article><h2>${T('Quel est le coût du doublon ?|How much does the duplicate matter?')}</h2>
+ <p>${T('T03 figure dans les deux lots. Compare la somme brute et les ventes dédoublonnées.|T03 appears in both batches. Compare raw and deduplicated revenue.')}</p>
+ <button id="raw">${T('CSV bruts|Raw CSV')}</button> <button id="clean">DuckDB</button>
+ <h2 id="value" aria-live="polite" style="margin-top:18px"></h2>
+ <progress id="bar" aria-label="EUR" max="${total+excluded}"></progress>
+ <p>${money(excluded)} ${T('de double comptage évité.|in double counting avoided.')}</p></article>
+ <article><h2>${T('Journal des lots|Batch log')}</h2>
+ <table><thead><tr>${T('Lot,Lues,Ajoutées,Ignorées|Batch,Read,Inserted,Skipped').split(',').map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody></tbody></table>
+ <p>${T('Un identifiant identique avec un montant différent annule tout le lot concerné. Les lots précédemment validés restent chargés.|A matching ID with a different amount rolls back the entire affected batch. Earlier committed batches remain loaded.')}</p></article>
+ <article><h2>${T('Ventes par mois|Monthly sales')}</h2>
+ ${mois.map(m=>'<p class="line"><span>'+new Date(m.mois+'T00:00:00Z').toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'})+' · '+m.ventes+T(' ventes| sales')+'</span><b>'+money(m.centimes)+'</b></p><progress aria-label="EUR" max="'+total+'" value="'+m.centimes+'"></progress>').join('')}
+ <p>✓ ${tests} ${T('tests dbt réussis · volumes et montants vérifiés au centime par mois.|dbt tests passed · monthly counts and revenue reconciled to the cent.')}</p></article>
+ <footer><a href="resultats/ventes_mensuelles.csv">CSV ↓</a><a href="resultats/audit.json">Audit JSON</a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/blob/main/portfolio-python/parcours-avances/README.md#pipeline">GitHub ↗</a></footer>`
+ for(const l of lots){
+ const row=main.querySelector('tbody').insertRow()
+ for(const k of ['lot','lues','ajoutees','ignorees'])row.insertCell().textContent=l[k]
+ }
+ const buttons=main.querySelectorAll('button')
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+ const v=i?total:total+excluded
+ document.getElementById('value').textContent=money(v);document.getElementById('bar').value=v
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn))
+ })
+ buttons[1].click()
+}
+load().catch(()=>main.textContent=T('Audit indisponible. Vérifie le fichier resultats/audit.json.|Audit unavailable. Check resultats/audit.json.'))
+</script></html>

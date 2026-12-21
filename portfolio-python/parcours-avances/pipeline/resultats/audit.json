@@ -1,0 +1,32 @@
+{
+  "lots": [
+    {
+      "lot": "lot-01.csv",
+      "lues": 3,
+      "ajoutees": 3,
+      "ignorees": 0,
+      "centimes_ignores": 0
+    },
+    {
+      "lot": "lot-02.csv",
+      "lues": 3,
+      "ajoutees": 2,
+      "ignorees": 1,
+      "centimes_ignores": 3400
+    }
+  ],
+  "tests": 5,
+  "relance": 0,
+  "mois": [
+    {
+      "mois": "2025-01-01",
+      "ventes": 2,
+      "centimes": 3790
+    },
+    {
+      "mois": "2025-02-01",
+      "ventes": 3,
+      "centimes": 5720
+    }
+  ]
+}

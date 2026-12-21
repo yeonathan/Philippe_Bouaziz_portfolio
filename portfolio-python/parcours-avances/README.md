@@ -25,15 +25,40 @@ Ouvre les notebooks avec `jupyter lab`, puis sélectionne **Run → Run All Cell
 
 ## Data engineering · Pipeline de ventes
 
-Deux lots CSV contiennent une transaction commune. Une ingestion transactionnelle par identifiant charge les nouvelles ventes dans DuckDB. dbt produit l’agrégat mensuel et exécute cinq tests de qualité. Le premier passage charge **cinq ventes pour 95,10 €**. Le rejeu ajoute **zéro ligne**. Un identifiant déjà chargé avec un contenu divergent fait échouer le lot entier.
+**Comment éviter de compter deux fois une vente lors d’une livraison CSV ?** La transaction `T03` de 34 € apparaît dans les deux lots fictifs. Additionner les six lignes donnerait 129,10 €. DuckDB conserve cinq ventes distinctes pour **95,10 €**.
+
+[Ouvrir le tableau de bord interactif](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-python/parcours-avances/pipeline/dashboard.html?lang=fr) · [Audit par lot](pipeline/resultats/audit.json) · [Tests Python](pipeline/test_pipeline.py)
+
+| Passage sur base initialement vide | Lues | Ajoutées | Ignorées |
+|---|---:|---:|---:|
+| Premier lot | 3 | 3 | 0 |
+| Deuxième lot | 3 | 2 | 1 |
+| Rejeu des deux lots | 6 | 0 | 6 |
+
+**Du CSV au chiffre d’affaires**
+
+1. Python vérifie les colonnes, les champs obligatoires, les dates et les montants positifs ou nuls à deux décimales maximum.
+2. DuckDB enregistre les centimes entiers dans une transaction par lot. Une vente identique est ignorée. Un identifiant au contenu différent annule le lot entier sans toucher aux lots déjà validés.
+3. dbt agrège les ventes par mois en décimal et exécute cinq contrôles de présence et d’unicité. Python rapproche ensuite les quantités et les montants de chaque mois avec la table brute avant export.
+
+| Mois | Ventes | Chiffre d’affaires |
+|---|---:|---:|
+| Janvier 2025 | 2 | 37,90 € |
+| Février 2025 | 3 | 57,20 € |
+
+Le tableau de bord lit l’audit du premier chargement publié. Le bouton « CSV bruts » montre l’effet du doublon sur ce jeu d’exemple. Les calculs DuckDB et dbt s’exécutent localement avec les commandes ci-dessous.
 
 [Script](pipeline/run.py) · [Notebook exécuté](pipeline/projet.ipynb) · [Modèle SQL dbt](pipeline/dbt/models/ventes_mensuelles.sql) · [Lots CSV](pipeline/donnees/) · [Agrégats CSV](pipeline/resultats/ventes_mensuelles.csv) · [Résultats JSON](pipeline/resultats/resultats.json)
 
 ![Cinq transactions nouvelles lors du premier passage et aucune lors de la relance](pipeline/resultats/graphique.png)
 
 ```bash
-python pipeline/run.py
+python pipeline/test_pipeline.py -v
+python pipeline/run.py --sortie pipeline/executions/demo
+python pipeline/run.py --sortie pipeline/executions/demo
 ```
+
+Utilise un répertoire neuf pour reproduire le premier chargement. Au second lancement, les deux lots ajoutent zéro ligne. Consulte `audit.json`, `resultats.json` et `dbt.log` dans le répertoire de sortie. En cas d’échec, les exports antérieurs peuvent subsister. Vérifie le code de sortie avant de les exploiter.
 
 <a name="mlops"></a>
 
