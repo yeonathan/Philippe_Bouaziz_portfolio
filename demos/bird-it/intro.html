@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NovoraliXα · Les signaux du vivant</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px 5% 72px;background:radial-gradient(ellipse 760px 640px at 90% 0,#124656,transparent),#041420;color:#effaff;font:17px/1.6 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#80ead6;text-underline-offset:5px;font-weight:600}header{margin-bottom:54px}small{font:700 14px monospace;letter-spacing:2px;color:#ffcf86}h1,h2{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(36px,6vw,66px);margin:14px 0;max-width:760px}h2{font-size:clamp(24px,4vw,34px);margin:8px 0}p{color:#c3d6e0;max-width:70ch}article,aside{border:1px solid #335360;background:#0d2433;padding:clamp(16px,3vw,30px);border-radius:20px;margin-top:24px}button{background:#153449;color:white;border:1px solid #416075;border-radius:12px;font:600 16px system-ui;padding:11px 15px;cursor:pointer}button[aria-pressed=true]{color:#041420;background:#80ead6}canvas{width:100%;display:block;margin:20px 0;background:#041420;border-radius:12px}nav{justify-content:flex-start;gap:8px}section{border-left:1px solid #335360;padding:15px 0 30px 26px;position:relative}section:before{content:'';position:absolute;left:-6px;top:24px;width:11px;height:11px;border-radius:50%;background:#7debd4;box-shadow:0 0 16px #75ebde88}main{margin:40px 0 0 6px}section a,aside a{display:inline-block;margin:4px 20px 4px 0}footer{margin-top:24px}
+</style>
+<header><a href="index.html">← Bird-it</a><b>NovoraliXα</b><button id="lang">EN</button></header>
+<small data-t="INTRODUCTION / SIX PROJETS|INTRODUCTION / SIX PROJECTS"></small>
+<h1 data-t="Du chant des oiseaux au battement du cœur|From birdsong to the heartbeat"></h1>
+<p data-t="Un rossignol répète une phrase. Un hydrophone capte deux fois le même appel. Un cœur produit deux bruits par cycle. Comment savoir ce qui se répète, et pourquoi ?|A nightingale repeats a phrase. A hydrophone picks up the same call twice. A heart produces two sounds per cycle. How can we tell what repeats, and why?"></p>
+<article><small data-t="EXPÉRIENCE / TRACÉS SYNTHÉTIQUES|EXPERIMENT / SYNTHETIC TRACES"></small>
+<h2 data-t="Deux sons, trois explications|Two sounds, three explanations"></h2>
+<canvas id="wave" width="1000" height="230" aria-hidden="true"></canvas>
+<nav id="choices"></nav><p id="note" aria-live="polite"></p>
+<a href="nhi.html#organs" data-t="Faire varier la distance et le rythme →|Change distance and heart rate →"></a></article>
+<main>
+<section><small>01 / BIRD-IT × WHALE-IT</small>
+<h2 data-t="Distinguer le chant de son écho|Separate a song from its echo"></h2>
+<p data-t="Dans Bird-it, écoute une paire de notes du rossignol et repère ses répétitions en 3D. Dans Whale-it, éloigne le récepteur sans changer l’enregistrement de la baleine. Le retard de l’écho change. Avant de compter les répétitions, il faut donc examiner le trajet du son.|In Bird-it, listen to a pair of nightingale notes and locate repetitions in 3D. In Whale-it, move the receiver away while keeping the whale recording fixed. The echo delay changes. Before counting repetitions, consider how the sound traveled."></p>
+<a href="song.html#cloud">Bird-it →</a><a href="../astra-v4/index.html">Whale-it →</a></section>
+<section><small>02 / NHI LAB</small>
+<h2 data-t="Tester ce que le passé permet de prédire|Test what the past can predict"></h2>
+<p data-t="Masque la fin du chant. Le modèle de Markov estime quelle famille de sons pourrait suivre la dernière unité entendue. Révèle la suite pour vérifier sa prédiction. Une régularité peut aider à anticiper un son sans en révéler le sens.|Hide the end of a song. A Markov model estimates which sound family might follow the last unit heard. Reveal the next unit to check the prediction. Regularity can help anticipate a sound without revealing its meaning."></p>
+<a href="nhi.html">NHI Lab →</a><a href="nhi.html#research" data-t="Comparer les études →|Compare studies →"></a></section>
+<section><small>03 / CARDIASTRE × LUNGASTRA</small>
+<h2 data-t="Relier un signal à un mécanisme|Connect a signal to a mechanism"></h2>
+<p data-t="Le cœur et les poumons donnent un autre repère pour découper un signal. Dans Cardiastre, suis les variations du débit coronaire pendant un battement. Dans Lungastra, compare inspiration et expiration. Pour interpréter une variation, commence par situer la mesure dans le cycle.|The heart and lungs provide another way to segment signals. Follow changes in coronary flow during a heartbeat in Cardiastre. Compare inhalation and exhalation in Lungastra. To interpret a change, first locate it within the cycle."></p>
+<p data-t="La méthode commune consiste à repérer les phases et à mesurer leurs durées. Chaque organe exige ses propres données et une validation indépendante.|The shared method is to identify phases and measure their duration. Each organ requires its own data and independent validation."></p>
+<a href="../cardiastre-v2/index.html">Cardiastre →</a><a href="../lungastra/index.html">Lungastra →</a></section>
+<section><small>04 / ROBOT-IT</small>
+<h2 data-t="Apprendre en répétant|Learn through repetition"></h2>
+<p data-t="Un oiseau chanteur peut ajuster sa production en s’écoutant. Robot-it illustre une boucle comparable pour le mouvement. Observe comment le robot compare son geste à une démonstration et corrige l’écart à l’essai suivant. Cette analogie sert à étudier le rôle du retour sensoriel dans l’apprentissage.|A songbird can adjust its song by listening to itself. Robot-it illustrates a similar feedback loop for movement. Watch how the robot compares its gesture with a demonstration and corrects the difference on its next attempt. This analogy helps explore sensory feedback in learning."></p>
+<a href="../robot-it/index.html">Robot-it →</a></section></main>
+<aside><small data-t="HYPOTHÈSE À TESTER|RESEARCH QUESTION"></small>
+<h2 data-t="L’écoute modifie-t-elle le rythme cardiorespiratoire ?|Does listening change heart and breathing rates?"></h2>
+<p data-t="Pour étudier l’effet de l’écoute elle-même, on pourrait comparer chez une même personne le silence, le chant d’oiseau, le chant de baleine et le bruit urbain. Il faudrait varier leur ordre au hasard, harmoniser le volume des extraits et mesurer la respiration et la variabilité cardiaque avant, pendant et après chaque écoute.|To study listening itself, we could compare silence, birdsong, whale song and urban noise in the same person. Randomize the order, match clip loudness and measure breathing and heart rate variability before, during and after each condition."></p>
+<p data-t="Cette expérience reste à mener. Une réponse ponctuelle ne suffit pas à démontrer un bénéfice thérapeutique durable.|This experiment has yet to be conducted. A short-term response alone cannot establish lasting therapeutic benefit."></p>
+<a href="https://doi.org/10.1073/pnas.2013097118">Buxton et al. (2021) ↗</a><a href="https://doi.org/10.1038/417351a">Brainard & Doupe (2002) ↗</a></aside>
+<footer><a href="nhi.html" data-t="Entrer dans NHI Lab →|Open NHI Lab →"></a></footer>
+<script>
+const en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],lang=en?'en':'fr'
+document.documentElement.lang=lang
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t))
+document.title='NovoraliXα · '+document.querySelector('h1').textContent
+document.querySelectorAll('a').forEach(a=>{let u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('lang',lang);a.href=u}})
+const button=document.querySelector('#lang')
+button.textContent=en?'FR':'EN';button.onclick=()=>location.search='?lang='+(en?'fr':'en')
+const choices=document.querySelector('nav'),g=document.querySelector('canvas').getContext('2d')
+T('Rossignol,Écho,Cœur|Nightingale,Echo,Heart').split(',').forEach((name,i)=>{
+ const b=document.createElement('button');choices.append(b);b.textContent=name
+ b.onclick=()=>{
+ for(const item of choices.children)item.setAttribute('aria-pressed',item===b)
+ document.querySelector('#note').textContent=T([
+ 'Deux émissions successives. La seconde note monte un peu plus haut que la première.|Two successive emissions. The second note rises slightly higher than the first.',
+ 'Un seul appel. Une réflexion en produit une copie retardée et atténuée.|A single call. A reflection produces a delayed, quieter copy.',
+ 'Deux événements mécaniques du même cycle. S1 et S2 accompagnent la fermeture de groupes de valves différents.|Two mechanical events in the same cycle. S1 and S2 accompany the closure of different groups of valves.'
+ ][i])
+ g.clearRect(0,0,1000,230);g.fillStyle='#284556';g.fillRect(0,114,1000,2)
+ for(let j=0;j<2;j++){
+ g.strokeStyle=j?'#ffd18c':'#80ead6';g.beginPath();g.lineWidth=3
+ for(let x=0;x<=400;x++){
+ const t=x/400,f=i===0?8+15*t+j*7:i===1?14:7+j*3
+ const y=Math.sin(6.283*t*f)*(i===2?Math.exp(-t*(6+j*3))*Math.min(1,t*20):Math.sin(Math.PI*t)**2)*(j&&i===1?.43:1)
+ g.lineTo(50+j*500+x,115-101*y)
+ }g.stroke()
+ }
+ }
+})
+choices.firstChild.click()
+</script></html>

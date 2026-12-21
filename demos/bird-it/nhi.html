@@ -5,7 +5,7 @@
 <header><a id="back">← Bird-it</a><a id="mic"></a><button id="lang"></button></header>
 <small>NOVORALIXα / BIRD-IT × WHALE-IT</small>
 <h1>NHI Lab</h1><p data-l="Intelligence non humaine · Peut-on anticiper la suite d’un chant à partir de ses répétitions ?|Non-human intelligence · Can we anticipate what comes next in a song from its repetitions?"></p>
-<div class="jump"><a href="#organs" data-l="Échos et organes ↓|Echoes and organs ↓"></a><a href="#research" data-l="Tableau des études ↓|Study comparison ↓"></a></div><nav id="tabs"></nav>
+<div class="jump"><a id="overview" href="intro.html" data-l="Introduction aux six projets ↗|Explore all six projects ↗"></a><a href="#organs" data-l="Échos et organes ↓|Echoes and organs ↓"></a><a href="#research" data-l="Tableau des études ↓|Study comparison ↓"></a></div><nav id="tabs"></nav>
 <article><div class="row"><select id="animal" aria-label="Espèce / Species"></select><small>24 S</small></div>
 <audio id="sound" controls></audio><div id="state" role="status"></div>
 <main hidden>
@@ -61,5 +61,6 @@
 <li data-l="Tester un autoencodeur sur des échos simulés dont on connaît le signal initial, puis confronter les motifs aux vidéos de terrain avec un modèle multimodal.|Test an autoencoder on simulated echoes with known source signals, then relate patterns to field videos with a multimodal model."></li></ul></details>
 <footer class="row"><a href="https://www.earthspecies.org/">Earth Species Project</a> · <a href="https://www.projectceti.org/">Project CETI</a> · <a href="https://xeno-canto.org/">Xeno-canto</a></footer>
 <script>
+document.getElementById('overview').href='intro.html'+location.search
 const $=id=>document.getElementById(id),en=location.search.includes('lang=en'),T=s=>s.split('|')[+en]
 </script><script src="../astra-v2/song.js"></script><script src="lab.js?v=nhi1"></script><script src="nhi.js"></script><script src="study.js"></script></html>

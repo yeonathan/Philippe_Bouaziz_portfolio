@@ -4,7 +4,7 @@
 @media(max-width:820px){main{grid-template-columns:1fr}nav strong{width:100%}header{margin:22px 0 14px}.inner,aside,details{padding:14px}button,select{font-size:14px;padding:10px}nav{font-size:14px}.stats div{padding:7px;font-size:12px}.stats b{font-size:18px}.tag{font-size:10px}.tabs button{padding:10px 6px}.tools button:last-child{margin-left:0}}
 </style>
 <nav><strong>≋ bird-it</strong><a id="back">Portfolio</a><a id="whale">whale-it</a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/bird-it">GitHub</a><button id="lang"></button></nav>
-<div class="tabs"><button id="real"></button><button id="simulation"></button><a id="songLink" href="song.html" style="color:#78ebd4;font-weight:bold">Songs · Mic & clips →</a><a id="nhi" style="color:#ffcf86;font-weight:bold" href="nhi.html">NHI Lab ↗</a></div>
+<div class="tabs"><button id="real"></button><button id="simulation"></button><a id="songLink" href="song.html" style="color:#78ebd4;font-weight:bold">Songs · Mic & clips →</a><a id="overview" href="intro.html" style="color:#7debd4;font-weight:bold">NovoraliXα ↗</a><a id="nhi" style="color:#ffcf86;font-weight:bold" href="nhi.html">NHI Lab ↗</a></div>
 <div id="field">
 <header><small>H_GRONINGEN / GPS · 2015</small><h1 id="gpsTitle"></h1><p id="gpsIntro"></p></header>
 <main><article>
@@ -34,6 +34,6 @@
 <details open><summary data-t="why"></summary><p data-t="experiment"></p><p data-t="mechanics"></p><p data-t="limits"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/bird-it#readme" data-t="method"></a></details>
 <footer data-t="foot"></footer>
 </div><script src="flight.js"></script><script src="app.js?v=axes2"></script><script src="tracks.js"></script><script src="atlas.js"></script><script>if(location.hash==="#flight-chart"){mode(false);requestAnimationFrame(()=>document.getElementById("flight-chart").scrollIntoView())}</script><script>
-function songLinkUpdate(){document.getElementById('nhi').href='nhi.html?lang='+document.documentElement.lang;const a=document.getElementById('songLink');a.href='song.html?lang='+document.documentElement.lang;a.textContent=document.documentElement.lang==='fr'?'Chants · Micro et extraits →':'Songs · Mic & clips →'}
+function songLinkUpdate(){document.getElementById('overview').href='intro.html?lang='+document.documentElement.lang;document.getElementById('nhi').href='nhi.html?lang='+document.documentElement.lang;const a=document.getElementById('songLink');a.href='song.html?lang='+document.documentElement.lang;a.textContent=document.documentElement.lang==='fr'?'Chants · Micro et extraits →':'Songs · Mic & clips →'}
 songLinkUpdate();document.getElementById('lang').addEventListener('click',songLinkUpdate)
 </script></html>
