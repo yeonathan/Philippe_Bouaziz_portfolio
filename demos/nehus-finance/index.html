@@ -1,0 +1,114 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEHUS SILVER · Finance</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:24px 4% 50px;background:radial-gradient(ellipse at 85% 0,#173a60,transparent 580px),#071324;color:#eff6ff;font:16px/1.5 system-ui}a{color:#9ed3ff}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}small{display:block;color:#7ce4ce;letter-spacing:2px;font:bold 13px monospace;margin-top:34px}p{color:#c1d1e5}nav a,button{color:white;background:#132b45;border:1px solid #375172;border-radius:10px;padding:10px 12px;font:600 14px system-ui;text-decoration:none;cursor:pointer}nav a[aria-current],button{background:#a1dbff;color:#0b1b32}article{background:#0f2137;border:1px solid #304964;padding:clamp(16px,3vw,30px);border-radius:20px;margin:20px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0}section div{background:#08182a;border-radius:12px;padding:14px;color:#b8cde3}b{display:block;color:#89efda;font-size:23px}label{display:block;margin:15px 0}input{display:block;width:100%;accent-color:#8be9d7;height:26px}output{color:#7ce4ce;font-weight:bold}svg{width:100%;display:block}summary{cursor:pointer}footer{color:#a5b9d4;font-size:14px}
+</style>
+<header><a id="back">← Portfolio</a><a id="v3"></a><button id="lang"></button></header><small>NEHUS SILVER / FINANCE</small><h1></h1><p id="intro"></p><nav></nav><article><div id="inputs"></div><div id="results" aria-live="polite"></div></article><footer></footer>
+<script>
+const modules=[["dashboard", "Tableau de bord financier", "Financial Dashboard"], ["analyst", "Analyste financier IA", "AI Financial Analyst"], ["cash", "Prévisions de trésorerie", "Cash Flow Intelligence"], ["risk", "Analyse des risques", "Risk Intelligence"], ["portfolio", "Optimisation de portefeuille", "Portfolio Optimization"], ["twin", "Jumeau numérique financier", "Financial Digital Twin"], ["strategy", "Laboratoire de stratégies", "Strategy Lab"]]
+const $=s=>document.querySelector(s),en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],lang=en?'en':'fr'
+document.documentElement.lang=lang
+$('#back').href='../../portfolio-v2'+(en?'-en':'')+'.html#nehus-silver'
+$('#v3').href='../nexus-v3/index.html?v=3.2&lang='+lang
+$('#v3').textContent=T('IA documentaire ↗|Document AI ↗')
+$('#lang').textContent=en?'FR':'EN'
+$('#lang').onclick=()=>location.search=en?'?lang=fr':'?lang=en'
+const fmt=x=>x.toLocaleString(en?'en-GB':'fr-CH',{maximumFractionDigits:1}),money=x=>fmt(Math.round(x))+' CHF'
+const controls=[
+ ['sales','Ventes mensuelles|Monthly sales',100,350,200,'kCHF'],
+ ['cost','Charges mensuelles|Monthly expenses',80,300,165,'kCHF'],
+ ['cash','Trésorerie initiale|Opening cash',0,600,315,'kCHF'],
+ ['delay','Part des ventes encaissée un mois plus tard|Sales collected one month later',0,100,30,'%'],
+ ['invest','Investissement immédiat|Upfront investment',0,500,100,'kCHF'],
+ ['reserve','Réserve minimale|Minimum reserve',0,300,100,'kCHF'],
+ ['aversion','Aversion au risque|Risk aversion',1,20,6,''],
+ ['shock','Baisse des ventes|Sales decline',0,60,15,'%'],
+ ['inflation','Hausse des charges|Cost increase',0,40,5,'%'],
+ ['rate','Hausse du taux annuel|Annual rate increase',0,8,2,'pts'],
+ ['saving','Réduction des charges|Expense reduction',0,30,8,'%']]
+const values=Object.fromEntries(controls.map(x=>[x[0],x[4]]))
+const fields=[[0,1,2],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4,5],[6],[7,8,9,2],[7,8,9,10,4]]
+const names=['Comparer ventes et charges|Compare sales and expenses','Quel facteur pèse le plus sur la trésorerie du premier mois ?|What puts the most pressure on first-month cash?','Projection sur douze mois|Twelve-month projection','La réserve est-elle suffisante ?|Is the cash buffer sufficient?','Comparer deux allocations fictives|Compare two hypothetical allocations','Tester un choc économique|Stress-test the business','Comparer trois décisions sous le même choc|Compare three decisions under the same shock']
+let index
+function projection(v,stress=false){
+ const sales=v.sales*(stress?1-v.shock/100:1),cost=v.cost*(stress?1+v.inflation/100:1)
+ const interest=stress?500*v.rate/1200:0
+ return Array.from({length:12},(_,i)=>1000*(v.cash-v.invest+(i+1)*(sales-cost-interest)-sales*v.delay/100))
+}
+function chart(y){
+ const lo=Math.min(0,...y),hi=Math.max(1,...y),Y=n=>155-140*(n-lo)/(hi-lo)
+ return '<svg viewBox="0 0 600 175" aria-hidden="true"><path stroke="#728ba6" d="M10 '+Y(0)+'H590"/><polyline stroke="#7ee7cf" stroke-width="4" fill="none" points="'+y.map((n,i)=>(10+580*i/11)+','+Y(n)).join(' ')+'"/></svg><div class="row"><span>M1 · '+money(y[0])+'</span><span>M12 · '+money(y[11])+'</span></div>'
+}
+function optimize(k){
+ // Simulated annual returns and covariance, two long-only assets.
+ const stats=w=>[.02+.06*w,Math.sqrt((.04*(1-w))**2+(.18*w)**2+2*w*(1-w)*.04*.18*.2)]
+ const score=w=>{const [r,s]=stats(w);return r-k*s*s/2}
+ let seed=1729,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const swarm=Array.from({length:16},()=>{let x=rand();return {x,v:0,p:x}})
+ let best=0
+ for(let n=0;n<40;n++)for(const a of swarm){
+ if(score(a.x)>score(a.p))a.p=a.x
+ if(score(a.p)>score(best))best=a.p
+ a.v=.55*a.v+1.4*rand()*(a.p-a.x)+1.4*rand()*(best-a.x)
+ a.x=Math.max(0,Math.min(1,a.x+a.v))
+ }
+ return [best,...stats(best),...stats(.5)]
+}
+function calculate(){
+ const v=values,y=projection(v),z=projection(v,true),low=Math.min(...y),gross=1000*(v.sales-v.cost)
+ let html=''
+ const cards=(...items)=>html+='<section>'+items.map(([s,n])=>'<div>'+T(s)+'<b>'+n+'</b></div>').join('')+'</section>'
+ const note=s=>html+='<p>'+T(s)+'</p>'
+ if(index===0){
+ cards(['CA annualisé|Annualized sales',money(v.sales*12000)],['EBITDA simplifié|Simplified EBITDA',money(gross*12)],['Marge EBITDA|EBITDA margin',fmt(100-v.cost*100/v.sales)+' %'],['Trésorerie|Cash',money(v.cash*1000)])
+ note('Les ventes et les charges sont constantes sur douze mois. Les charges excluent intérêts, impôts et amortissements.|Sales and expenses stay constant for twelve months. Expenses exclude interest, taxes, depreciation and amortization.')
+ }else if(index===1){
+ const x=[Math.max(0,-gross),v.sales*v.delay*10,v.invest*1000]
+ const labels=['Déficit d’exploitation|Operating shortfall','Encaissement différé|Delayed receipts','Investissement|Investment']
+ const scale=Math.max(1,...x),query=x.map(n=>n/scale)
+ const samples=[[1,0,0],[0,1,0],[0,0,1]]
+ const dist=samples.map(p=>p.reduce((s,n,i)=>s+(n-query[i])**2,0))
+ const match=dist.map((d,i)=>d===Math.min(...dist)?T(labels[i]):'').filter(Boolean)
+ cards(...labels.map((l,i)=>[l,money(x[i])]))
+ note('Facteur dominant|Leading factor');html+='<b>'+(Math.max(...x)?match.join(' / '):'—')+'</b>'
+ note('Classification par plus proche voisin sur trois profils types fictifs. Elle désigne le poste le plus élevé. Ce calcul local ne lit pas les documents de la V3.|Nearest-neighbor classification against three fictional prototypes. It identifies the largest item. This local calculation does not read V3 documents.')
+ html+='<p>'+money(v.cash*1000)+' + ('+money(gross)+') − '+money(x[1])+' − '+money(x[2])+' = '+money(y[0])+'</p>'
+ }else if(index===2||index===3){
+ const first=y.findIndex(n=>n<v.reserve*1000)
+ if(index===2)cards(['Point bas mensuel|Lowest month-end',money(low)],['Solde final|Closing cash',money(y[11])])
+ else cards(['Premier mois sous le seuil|First month below reserve',first<0?T('Aucun|None'):'M'+(first+1)],['Manque maximal|Peak shortfall',money(Math.max(0,v.reserve*1000-low))])
+ html+=chart(y)
+ }else if(index===4){
+ const [w,r,s,r0,s0]=optimize(v.aversion)
+ cards(['Obligations|Bonds',fmt(100-w*100)+' %'],['Actions|Equities',fmt(w*100)+' %'],['Rendement / volatilité|Return / volatility',fmt(r*100)+'% / '+fmt(s*100)+'%'],['50/50 · référence|50/50 · benchmark',fmt(r0*100)+'% / '+fmt(s0*100)+'%'])
+ note('Un essaim de 16 particules cherche pendant 40 itérations à maximiser le rendement moins la moitié de la variance pondérée par l’aversion au risque. Hypothèses annuelles fictives pour les obligations et les actions, respectivement 2 % et 8 % de rendement, 4 % et 18 % de volatilité, corrélation de 0,2.|A swarm of 16 particles runs 40 iterations to maximize return minus half the variance weighted by risk aversion. Assumed annual bond and equity returns are 2% and 8%, with volatility of 4% and 18% and correlation of 0.2.')
+ }else{
+ if(index===5){cards(['Sans choc à 12 mois|12 months without shock',money(y[11])],['Avec choc|With shock',money(z[11])]);html+=chart(z)}
+ else{
+ const cut=projection({...v,cost:v.cost*(1-v.saving/100)},true)
+ cards(['Maintien du plan|Current plan',money(z[11])],['Économies|Expense cuts',money(cut[11])],['Report de l’investissement|Deferred investment',money(z[11]+1000*v.invest)])
+ note('Soldes à douze mois. Le report décale la dépense au-delà de l’année. Le modèle ignore les gains futurs de l’investissement et les coûts de restructuration.|Twelve-month balances. Deferral moves spending beyond this year. Future investment gains and restructuring costs are excluded.')
+ }
+ note('Le choc dure douze mois. La hausse du taux touche une dette à taux variable de 500 000 CHF. Seul le surcoût des intérêts est inclus.|The shock lasts twelve months. Higher rates affect CHF 500,000 of floating-rate debt. Only incremental interest is included.')
+ }
+ if([1,2,3,5,6].includes(index))note('Hypothèses communes · |Shared assumptions · '+''),html+='<p>'+T('Trésorerie initiale|Initial cash')+' '+money(v.cash*1000)+' · '+T('Ventes / charges mensuelles|Monthly sales / costs')+' '+money(v.sales*1000)+' / '+money(v.cost*1000)+' · '+T('Investissement|Investment')+' '+money(v.invest*1000)+' · '+T('Encaissement à M+1|Collected next month')+' '+v.delay+' % · '+T('Aucune créance initiale. Hors impôts.|No opening receivables. Taxes excluded.')+'</p>'
+ $('#results').innerHTML=html
+}
+function render(){
+ index=Math.max(0,modules.findIndex(m=>m[0]===location.hash.slice(1)))
+ $('h1').textContent=modules[index][en?2:1];document.title='NEHUS SILVER · '+$('h1').textContent
+ $('#intro').textContent=T('PME fictive · CHF · Simulation pédagogique sans conseil financier.|Fictional SME · CHF · Educational simulation, no financial advice.')
+ $('nav').innerHTML=modules.map(([id,f,e],i)=>'<a href="#'+id+'" '+(i===index?'aria-current="page"':'')+'>'+(en?e:f)+'</a>').join('')
+ $('#inputs').innerHTML='<h2>'+T(names[index])+'</h2>'
+ for(const i of fields[index]){
+ const [key,label,min,max,d,unit]=controls[i],l=document.createElement('label')
+ l.innerHTML=T(label)+' · <output>'+values[key]+' '+unit+'</output><input type="range" min="'+min+'" max="'+max+'" value="'+values[key]+'">'
+ l.lastChild.oninput=e=>{values[key]=e.target.valueAsNumber;l.querySelector('output').textContent=values[key]+' '+unit;calculate()}
+ $('#inputs').append(l)
+ }
+ const reset=document.createElement('button');reset.textContent=T('Réinitialiser les hypothèses|Reset assumptions');reset.onclick=()=>{controls.forEach(c=>values[c[0]]=c[4]);render()}
+ $('#inputs').append(reset)
+ $('footer').textContent=T('Les réglages sont partagés entre les volets jusqu’au rechargement. 1 kCHF = 1 000 CHF. Aucune donnée personnelle requise.|Settings carry across tabs until reload. 1 kCHF = 1,000 CHF. No personal information required.')
+ calculate();scrollTo(0,0)
+}
+onhashchange=render;render()
+</script></html>
