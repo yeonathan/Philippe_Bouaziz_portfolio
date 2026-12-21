@@ -3,12 +3,18 @@ const poses=[
  [['Chaise','Chair'],1,[24,70,82],['Fléchir les genoux, maintenir la chaise puis se redresser. Observe le retard du genou.','Bend the knees, hold chair pose and rise. Watch the knee lag.']],
  [['Demi-flexion','Half lift'],2,[4,12,82],['Incliner le buste en gardant les genoux souples. Observe la hanche pendant le maintien.','Hinge forward with soft knees. Watch the hip during the hold.']],
  [['Pince debout','Forward fold'],2,[6,18,124],['Augmenter la flexion de hanche puis revenir à la verticale. Compare les angles au retour.','Deepen the hip bend and return upright. Compare angles on the way back.']],
- [['Enchaînement','Flow'],1,null,['Passer de la chaise à la pince, relever le buste à mi-hauteur puis revenir debout. Repère les changements de direction.','Move from chair into a fold, lift halfway and stand up. Look for changes in direction.']]
+ [['Enchaînement','Flow'],1,null,['Passer de la chaise à la pince, relever le buste à mi-hauteur puis revenir debout. Repère les changements de direction.','Move from chair into a fold, lift halfway and stand up. Look for changes in direction.']],
+ [['Guirlande','Garland'],1,[39,115,104],['Descendre en flexion profonde, stabiliser le bassin puis remonter. Observe le genou au point bas.','Sink into a deep squat, steady the pelvis and rise. Watch the knee at the lowest point.']],
+ [['Extension debout','Standing backbend'],2,[5,4,-16],['Incliner légèrement le buste vers l’arrière puis revenir à la verticale. Le modèle représente l’extension à la hanche.','Lean slightly backward and return upright. The model represents extension at the hip.']],
+ [['Montagne mobile','Mountain sway'],0,null,['Déplacer le corps vers l’avant puis vers l’arrière depuis les chevilles. Compare les deux changements d’appui.','Sway forward and back from the ankles. Compare the two weight shifts.'],[[0,[0,0,0]],[2,[8,2,1]],[4,[0,0,0]],[6,[-5,2,1]],[8,[0,0,0]]]],
+ [['Chaise dynamique','Dynamic chair'],1,null,['Réaliser deux flexions successives. La seconde est plus profonde. Compare les deux pics de flexion du genou.','Perform two chair dips, going deeper on the second. Compare the two knee flexion peaks.'],[[0,[0,0,0]],[2,[18,44,53]],[3.5,[6,12,13]],[5.5,[28,82,90]],[8,[0,0,0]]]],
+ [['Poupée de chiffon','Ragdoll'],1,null,['Garder le buste replié et fléchir doucement les genoux avant de remonter. Observe la coordination entre hanche et genou.','Keep the torso folded and gently bend the knees before rising. Watch how hip and knee movements combine.'],[[0,[0,0,0]],[2,[5,15,116]],[4,[18,48,135]],[6,[5,15,116]],[8,[0,0,0]]]],
+ [['Demi-salutation','Half sun salutation'],2,null,['Depuis la montagne, passer par la pince, relever le dos à mi-hauteur, replonger puis se redresser. Suis les deux pics de flexion de hanche.','From mountain, fold forward, lift halfway, fold again and stand. Follow the two hip flexion peaks.'],[[0,[0,0,0]],[2,[6,18,124]],[4,[4,12,82]],[6,[6,18,124]],[8,[0,0,0]]]]
 ]
 function yogaFrame(id,t){
  const upright=[0,0,0],goal=poses[id][2]
- const frames=goal?[[0,upright],[3,goal],[5,goal],[8,upright]]:
- [[0,upright],[2,poses[0][2]],[4,poses[2][2]],[6,poses[1][2]],[8,upright]]
+ const frames=poses[id][4]??(goal?[[0,upright],[3,goal],[5,goal],[8,upright]]:
+ [[0,upright],[2,poses[0][2]],[4,poses[2][2]],[6,poses[1][2]],[8,upright]])
  const i=frames.findIndex(([s],j)=>j>0&&s>=t)
  const [a,x]=frames[i-1],[b,y]=frames[i],w=(1-Math.cos(Math.PI*(t-a)/(b-a)))/2
  return x.map((v,j)=>v+w*(y[j]-v))
@@ -147,7 +153,7 @@ const visual=()=>{
   $('yModules').replaceChildren(...poses.map(([name,joint],i)=>button(T(...name),()=>{
    const b=list.find(b=>b.type==='source')
    b.args.source=i+2;b.args.joint=joint
-   $('seek').value=100
+   $('seek').value=poses[i][4]?Math.round(poses[i][4][1][0]*25):100
    simulate()
   })))
   $('editMotion').textContent=T('Modifier les blocs ↓','Edit blocks ↓')
