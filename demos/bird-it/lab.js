@@ -3,7 +3,7 @@ function clearID(){
  runId++;$('guess').textContent=''
  if($('identify').disabled){engine?.terminate();engine=null;$('identify').disabled=false}
 }
-$('identify').onclick=async()=>{
+if($('identify')) $('identify').onclick=async()=>{
  if(!buffer||duration<3){$('guess').textContent=T('Sélectionne au moins 3 secondes.|Select at least 3 seconds.');return}
  a.pause()
  const stamp=++runId,t=Math.min(duration-3,a.currentTime),time=(offset+t).toFixed(2)+' – '+(offset+t+3).toFixed(2)+' s'
@@ -99,9 +99,9 @@ async function compare(){
  $('duo').append(box);examples.push({...stats,x,box,speed:i?1500:343,ctx:box.querySelector('canvas:last-of-type').getContext('2d'),player:box.querySelectorAll('audio')[1]});wording()
  }
 }
-$('distance').oninput=$('reflection').oninput=display
+if($('distance')) $('distance').oninput=$('reflection').oninput=display
 document.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)document.querySelectorAll('audio').forEach(p=>{if(p!==e.target)p.pause()})},true)
-compare().catch(()=>$('shared').textContent=T('Extrait indisponible|Clip unavailable'))
+if($('duo')) compare().catch(()=>$('shared').textContent=T('Extrait indisponible|Clip unavailable'))
 
 function cloudPlot(host,frames3,low,step,seconds,groups){
  host.replaceChildren()

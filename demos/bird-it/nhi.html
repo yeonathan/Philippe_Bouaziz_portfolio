@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NHI Lab · Bird-it</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:24px 4% 70px;background:radial-gradient(ellipse at 75% 0,#154653,transparent 500px),#041420;color:#effaff;font:16px/1.55 system-ui}header,nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between;margin-bottom:42px}a,b,small{color:#7debd4}small{font:bold 13px monospace;letter-spacing:2px}h1{font-size:clamp(46px,8vw,78px);letter-spacing:-.06em;line-height:1;margin:10px 0}h2{font-size:23px;line-height:1.2;margin:8px 0}p,summary{color:#c4d7e2}button,select{cursor:pointer;background:#153449;color:white;padding:11px;border:1px solid #406074;border-radius:12px;font:600 15px system-ui;max-width:100%}button[aria-pressed=true],nav button.active{background:#7debd4;color:#041420}article,details{margin-top:16px;border:1px solid #355160;background:#0d2433;padding:clamp(12px,3vw,26px);border-radius:20px}audio,input,canvas{width:100%;accent-color:#7debd4}audio{margin:14px 0}#trace{background:#041420;border-radius:12px}#seq button{padding:9px;min-width:36px;color:#061925}output{color:#ffd192}meter{width:58%;height:24px;vertical-align:middle}summary{cursor:pointer}nav button{flex:auto}#stats{line-height:2}label{display:block;margin:10px 0}footer{margin-top:24px}
+</style>
+<header><a id="back">← Bird-it</a><a id="mic"></a><button id="lang"></button></header>
+<small>NOVORALIXα / BIRD-IT × WHALE-IT</small>
+<h1>NHI Lab</h1><p data-l="Intelligence non humaine · Peut-on anticiper la suite d’un chant à partir de ses répétitions ?|Non-human intelligence · Can we anticipate what comes next in a song from its repetitions?"></p>
+<nav id="tabs"></nav>
+<article><div class="row"><select id="animal" aria-label="Espèce / Species"></select><small>24 S</small></div>
+<audio id="sound" controls></audio><div id="state" role="status"></div>
+<main hidden>
+<section><h2 data-l="Du son au signal|From sound to signal"></h2>
+<canvas id="trace" width="1000" height="250" aria-label="Spectrogramme / Spectrogram"></canvas>
+<p id="band"></p><p data-l="Le temps avance de gauche à droite. Les aigus sont en haut. Les zones claires indiquent les composantes les plus fortes. Le micro enregistre à la fois la source, les échos et le bruit ambiant.|Time runs left to right with high frequencies at the top. Bright regions show stronger components. A microphone captures the source, echoes and ambient noise together."></p>
+<a id="field" data-l="Simuler la propagation et les échos →|Simulate propagation and echoes →"></a></section>
+<section hidden><h2 data-l="Un alphabet acoustique|An acoustic alphabet"></h2>
+<p data-l="Chaque lettre représente un quart de la plage de fréquences, de A (grave) à D (aigu). Touche une lettre pour écouter cette unité, puis une paire sous le graphique pour repérer ses répétitions.|Each letter represents a quarter of the frequency band, from A (low) to D (high). Tap a letter to play that unit, then a pair below the plot to highlight its repetitions."></p>
+<div id="seq" class="row"></div><output id="stamp"></output><div id="space"></div>
+<p data-l="Le nuage montre le temps, la fréquence et le centroïde spectral, une moyenne des fréquences pondérée par leur amplitude. Les lettres sont définies par une règle acoustique.|The cloud shows time, frequency and spectral centroid, an amplitude-weighted mean frequency. Letters follow an acoustic rule."></p></section>
+<section hidden><h2 data-l="Quelle unité vient ensuite ?|Which unit comes next?"></h2>
+<p data-l="Choisis où couper la séquence. Le modèle de Markov compte les lettres qui ont déjà suivi la dernière lettre visible, même après une pause. Il ajoute une observation fictive par lettre pour éviter les probabilités nulles.|Choose a cutoff. The Markov model counts letters previously following the last visible letter, even across pauses. It adds one pseudocount per letter to avoid zero probabilities."></p>
+<label><span data-l="Unités révélées|Units revealed"></span> <b id="num"></b><input type="range" id="cut" min="1"></label>
+<div id="prefix" style="overflow-wrap:anywhere;letter-spacing:4px"></div><div id="bars"></div>
+<button id="reveal" data-l="Révéler la suite|Reveal next unit"></button> <output id="answer"></output></section>
+<section hidden><h2 data-l="Deux chants, deux échelles|Two songs, two scales"></h2><div id="stats"></div>
+<p data-l="L’entropie de Shannon mesure la diversité des lettres, de 0 à 2 bits ici. Une paire relie deux unités séparées de 0,8 seconde au maximum. AA indique deux sons relativement graves dans chaque bande. Ces résultats décrivent seulement ces deux extraits.|Shannon entropy measures letter diversity, from 0 to 2 bits here. Pairs span gaps of at most 0.8 seconds. AA means two relatively low sounds within each band. Results describe only these two clips."></p></section>
+<section hidden><h2 data-l="Que faudrait-il observer ?|What would we need to observe?"></h2>
+<select id="question" aria-label="Hypothèse / Hypothesis"></select><p id="hyp"></p>
+<p data-l="Ces extraits ne comportent aucune annotation comportementale synchronisée. Une répétition ne suffit pas à traduire un chant. Il faudrait tester chaque hypothèse sur d’autres individus et sites.|These clips lack synchronized behavioral labels. Repetition alone cannot translate a song. Each hypothesis needs testing on other individuals and sites."></p></section>
+</main></article>
+<details><summary data-l="Méthode et pistes de recherche en IA|Methods and AI research directions"></summary>
+<p data-l="Calcul local sur les enregistrements de Bird-it et de whale-it (baleine à bosse, NOAA Fisheries). Fenêtres de Hann de 40 ms tous les 10 ms, 48 fréquences, seuil de −22 dB par rapport au maximum. Une unité regroupe au moins trois fenêtres actives avec des pauses de moins de 40 ms. Sa lettre dépend de la médiane des fréquences dominantes.|Local processing of Bird-it and whale-it recordings (humpback whale, NOAA Fisheries). 40 ms Hann windows every 10 ms, 48 frequencies, threshold 22 dB below peak. Each unit groups at least three active frames with gaps under 40 ms. Its letter depends on the median dominant frequency."></p>
+<p data-l="BirdNET est accessible dans l’outil micro pour identifier les oiseaux. Ici, le modèle prédictif est une chaîne de Markov d’ordre 1. Les approches suivantes restent à expérimenter sur un corpus plus large.|BirdNET is available in the microphone tool for bird identification. This page uses a first-order Markov chain for prediction. The following approaches remain to be tested on a larger corpus."></p>
+<ul><li data-l="Adapter HuBERT ou wav2vec 2.0 aux chants, regrouper les sons proches avec HDBSCAN et visualiser les groupes avec UMAP.|Adapt HuBERT or wav2vec 2.0 to songs, cluster similar sounds with HDBSCAN and visualize clusters with UMAP."></li>
+<li data-l="Comparer un Transformer au modèle de Markov sur des individus exclus de l’entraînement.|Compare a Transformer with the Markov model on individuals held out from training."></li>
+<li data-l="Tester un autoencodeur sur des échos simulés dont on connaît le signal initial, puis confronter les motifs aux vidéos de terrain avec un modèle multimodal.|Test an autoencoder on simulated echoes with known source signals, then relate patterns to field videos with a multimodal model."></li></ul></details>
+<footer class="row"><a href="https://www.earthspecies.org/">Earth Species Project</a> · <a href="https://www.projectceti.org/">Project CETI</a> · <a href="https://xeno-canto.org/">Xeno-canto</a></footer>
+<script>
+const $=id=>document.getElementById(id),en=location.search.includes('lang=en'),T=s=>s.split('|')[+en]
+</script><script src="../astra-v2/song.js"></script><script src="lab.js?v=nhi1"></script><script src="nhi.js"></script></html>

@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:980px;margin:auto;padding:24px 4% 60px;background:radial-gradient(ellipse at 30% 0,#103844,transparent 58%),#041420;color:#effaff;font:16px/1.55 system-ui}a,b,small{color:#7debd4}nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{margin-bottom:38px}small{font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.05em;margin:12px 0}article,details{padding:18px;border:1px solid #335360;background:#0d2433;margin:16px 0;border-radius:20px}p,summary{color:#bdd2de}button,select,.file{color:white;background:#19394c;border:1px solid #426476;cursor:pointer;font:600 15px system-ui;padding:11px;border-radius:12px}audio{width:100%;margin:12px 0}canvas{width:100%;height:220px;display:block;background:#03121c}#map{position:relative;overflow:hidden}#cursor{position:absolute;background:white;height:100%;width:2px;top:0;pointer-events:none}h2{font-size:21px;margin:6px 0}#seq button,#pairs button{margin:3px;padding:10px 12px;color:#02141c}#seq button.on{outline:2px solid white}#pairs button{background:#ffcb86}section div{flex:1;background:#061925;padding:9px;border-radius:12px;font-size:13px}strong{font-size:23px;display:block}input{width:100%;accent-color:#7debd4}summary{cursor:pointer}#source{overflow-wrap:anywhere}#seq{max-height:215px;overflow:auto}#pairs{max-height:180px;overflow:auto} @media(max-width:500px){article{padding:12px}section{gap:6px}}
 </style>
 <nav><a id="back">← bird-it</a><a id="whale">whale-it ↗</a><button id="lang"></button></nav>
-<section><a href="#cloud">3D ↓</a><a href="#birdnet">BirdNET ↓</a><a href="#comparison" data-t="Champ sonore et motifs ↓|Sound field and motifs ↓"></a></section><small>BIRD-IT / FIELD LAB</small>
+<section><a id="nhi" href="nhi.html">NHI Lab ↗</a><a href="#cloud">3D ↓</a><a href="#birdnet">BirdNET ↓</a><a href="#comparison" data-t="Champ sonore et motifs ↓|Sound field and motifs ↓"></a></section><small>BIRD-IT / FIELD LAB</small>
 <h1 data-t="Les oiseaux autour de moi|Birds around me"></h1>
 <p data-t="Quels sons reviennent dans le même ordre ? Écoute le chant, puis touche une lettre ou une paire pour rejouer le passage.|Which sounds recur in the same order? Listen, then tap a letter or pair to replay the passage."></p>
 <article><section><button id="mic" style="background:#7debd4;color:#042331"></button><label class="file"><span data-t="Importer un son|Load audio"></span><input type="file" accept="audio/*" hidden id="file"></label><button id="demo" data-t="Extrait original|Default clip"></button></section>
@@ -54,6 +54,7 @@ function translate(){
  document.documentElement.lang=en?'en':'fr'
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
  $('lang').textContent=en?'FR':'EN'
+ $('nhi').href='nhi.html?lang='+document.documentElement.lang
  $('back').href='index.html?lang='+document.documentElement.lang
  $('whale').href='../astra-v4/index.html?lang='+document.documentElement.lang
  $('source').textContent=(name==='mic'?T('Micro|Microphone'):name||T('Rossignol philomèle|Common nightingale'))+' · '+offset.toFixed(1)+' s'
