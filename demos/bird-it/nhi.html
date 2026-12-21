@@ -5,7 +5,7 @@
 <header><a id="back">← Bird-it</a><a id="mic"></a><button id="lang"></button></header>
 <small>NOVORALIXα / BIRD-IT × WHALE-IT</small>
 <h1>NHI Lab</h1><p data-l="Intelligence non humaine · Peut-on anticiper la suite d’un chant à partir de ses répétitions ?|Non-human intelligence · Can we anticipate what comes next in a song from its repetitions?"></p>
-<nav id="tabs"></nav>
+<div class="jump"><a href="#organs" data-l="Échos et organes ↓|Echoes and organs ↓"></a><a href="#research" data-l="Tableau des études ↓|Study comparison ↓"></a></div><nav id="tabs"></nav>
 <article><div class="row"><select id="animal" aria-label="Espèce / Species"></select><small>24 S</small></div>
 <audio id="sound" controls></audio><div id="state" role="status"></div>
 <main hidden>
@@ -28,6 +28,31 @@
 <select id="question" aria-label="Hypothèse / Hypothesis"></select><p id="hyp"></p>
 <p data-l="Ces extraits ne comportent aucune annotation comportementale synchronisée. Une répétition ne suffit pas à traduire un chant. Il faudrait tester chaque hypothèse sur d’autres individus et sites.|These clips lack synchronized behavioral labels. Repetition alone cannot translate a song. Each hypothesis needs testing on other individuals and sites."></p></section>
 </main></article>
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}.jump a{color:#ffd192}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid #335360}th{color:#7debd4}#signals{background:#041420;border-radius:14px}article{scroll-margin:12px}output{font-weight:bold}
+@media(max-width:720px){table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(100%)}td{border:0;padding:5px 0}tr{padding:14px 0;border-bottom:1px solid #335360}td:before{content:attr(data-label);color:#aac2cd;display:block;font-size:13px}td:first-child{font-weight:bold}}
+</style>
+<article id="organs"><small>BIRD-IT × WHALE-IT × CARDIASTRE</small>
+<h2 data-l="De l’écho marin au battement du cœur|From ocean echoes to heartbeats"></h2>
+<p data-l="Quand deux sons se suivent, entend-on deux événements ou deux trajets du même son ? Cette question guide aussi l’étude des organes. Il faut distinguer ce que produit la source, ce que transforme le milieu et ce que capte le capteur.|When two sounds follow one another, are they two events or two paths of the same sound? The same question matters for organs. We need to separate what the source produces, how the medium changes it and what the sensor records."></p>
+<h3 data-l="Deux horloges indépendantes|Two independent clocks"></h3>
+<p data-l="Modifie la distance puis la fréquence cardiaque. Les tracés sont synthétiques et partagent la même échelle de temps.|Change distance, then heart rate. Both synthetic traces share the same time scale."></p>
+<canvas id="signals" width="900" height="450" aria-label="Écho et cycle cardiaque / Echo and cardiac cycle"></canvas>
+<label><span data-l="Distance au réflecteur|Reflector distance"></span> · <b id="lengthVal"></b><input id="path" type="range" min="150" max="1500" step="15" value="600"></label>
+<span data-l="Délai de l’écho|Echo delay"></span> · <output id="echoTime"></output>
+<label><span data-l="Fréquence cardiaque|Heart rate"></span> · <b id="rateVal"></b><input id="rate" type="range" min="45" max="120" value="75"></label>
+<span data-l="Intervalle S1–S1|S1–S1 interval"></span> · <output id="beatTime"></output>
+<p data-l="Au départ, les deux intervalles valent 800 ms. Cette égalité est choisie pour l’expérience. Elle ne démontre aucun lien biologique.|Both intervals start at 800 ms by design. Equal timing does not demonstrate a biological link."></p>
+<p data-l="Dans l’eau, une réflexion idéalisée revient après Δt = 2d/c, avec c ≈ 1 500 m/s et un récepteur à la source. Un hydrophone distant reçoit des trajets différents. Le chant de la baleine à bosse utilisé ici ne constitue pas une expérience d’écholocalisation.|In water an ideal reflection returns after Δt = 2d/c, with c ≈ 1,500 m/s and a receiver at the source. A distant hydrophone receives different paths. Our humpback recording is not an echolocation experiment."></p>
+<p data-l="En échocardiographie, la sonde émet des ultrasons et mesure les retours pour situer les structures. Dans les tissus mous, on suppose souvent c ≈ 1 540 m/s. Une interface à 5 cm donne un aller-retour d’environ 65 microsecondes.|In echocardiography a probe emits ultrasound and times reflections to locate structures. Soft tissue imaging often assumes c ≈ 1,540 m/s. An interface 5 cm deep gives a round trip of about 65 microseconds."></p>
+<p data-l="À l’auscultation, S1 et S2 accompagnent respectivement la fermeture des valves auriculo-ventriculaires et celle des valves aortique et pulmonaire. S2 est un nouvel événement mécanique. Deux S1 successifs délimitent un cycle de 60 000 / bpm millisecondes à rythme constant. Pour ce dessin seulement, S2 est placé à 36 % du cycle.|During auscultation, S1 and S2 accompany closure of the atrioventricular and semilunar valves respectively. S2 is a separate mechanical event. Successive S1 sounds define a cycle lasting 60,000 / bpm milliseconds at steady rate. S2 is drawn at 36% of the cycle for illustration only."></p>
+<h3 data-l="Une expérience pour Cardiastre|An experiment for Cardiastre"></h3>
+<p data-l="Peut-on mieux distinguer S2 d’une réflexion parasite ? Ajouter des échos connus à des phonocardiogrammes annotés, puis comparer un détecteur de pics et un modèle semi-markovien avec et sans correction des échos. Séparer les patients entre entraînement et test. Mesurer le score F1 des événements à ±50 ms et les faux S2 par minute, selon le bruit et le capteur.|Can we better distinguish S2 from an unwanted reflection? Add known echoes to annotated heart sounds, then compare a peak detector and a semi-Markov model with and without echo correction. Keep patients separate across training and testing. Measure event F1 within ±50 ms and false S2 events per minute by noise level and sensor."></p>
+<p data-l="Protocole proposé, sans résultat clinique. Le même raisonnement peut aider à séparer les phases respiratoires des bruits de contact sur un enregistrement pulmonaire. Chaque organe exige ses propres données de validation.|Proposed protocol with no clinical results. Similar reasoning could help separate breathing phases from contact noise in lung recordings. Each organ needs its own validation data."></p>
+<a href="https://physionet.org/content/circor-heart-sound/1.0.3/">PhysioNet · CirCor DigiScope ↗</a></article>
+<article id="research"><small>ML / DEEP LEARNING</small><h2 data-l="Comment les équipes étudient les signaux|How research teams study signals"></h2>
+<p data-l="Les liens ouvrent les études originales. Les tâches et les données diffèrent, ce qui empêche de classer ces modèles sur un score unique. Le laboratoire utilise ici ses propres règles acoustiques et un modèle de Markov simple.|Links open the original studies. Different tasks and datasets preclude ranking these models by one score. This lab uses its own acoustic rules and a simple Markov model."></p>
+<table><thead><tr><th>Source</th><th>Signal</th><th data-l="Stratégie|Strategy"></th><th data-l="Résultat et limite|Outcome and limit"></th></tr></thead><tbody id="papers"></tbody></table></article>
 <details><summary data-l="Méthode et pistes de recherche en IA|Methods and AI research directions"></summary>
 <p data-l="Calcul local sur les enregistrements de Bird-it et de whale-it (baleine à bosse, NOAA Fisheries). Fenêtres de Hann de 40 ms tous les 10 ms, 48 fréquences, seuil de −22 dB par rapport au maximum. Une unité regroupe au moins trois fenêtres actives avec des pauses de moins de 40 ms. Sa lettre dépend de la médiane des fréquences dominantes.|Local processing of Bird-it and whale-it recordings (humpback whale, NOAA Fisheries). 40 ms Hann windows every 10 ms, 48 frequencies, threshold 22 dB below peak. Each unit groups at least three active frames with gaps under 40 ms. Its letter depends on the median dominant frequency."></p>
 <p data-l="BirdNET est accessible dans l’outil micro pour identifier les oiseaux. Ici, le modèle prédictif est une chaîne de Markov d’ordre 1. Les approches suivantes restent à expérimenter sur un corpus plus large.|BirdNET is available in the microphone tool for bird identification. This page uses a first-order Markov chain for prediction. The following approaches remain to be tested on a larger corpus."></p>
@@ -37,4 +62,4 @@
 <footer class="row"><a href="https://www.earthspecies.org/">Earth Species Project</a> · <a href="https://www.projectceti.org/">Project CETI</a> · <a href="https://xeno-canto.org/">Xeno-canto</a></footer>
 <script>
 const $=id=>document.getElementById(id),en=location.search.includes('lang=en'),T=s=>s.split('|')[+en]
-</script><script src="../astra-v2/song.js"></script><script src="lab.js?v=nhi1"></script><script src="nhi.js"></script></html>
+</script><script src="../astra-v2/song.js"></script><script src="lab.js?v=nhi1"></script><script src="nhi.js"></script><script src="study.js"></script></html>

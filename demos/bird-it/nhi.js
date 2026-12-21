@@ -84,5 +84,6 @@ async function init(){
  $('stats').innerHTML+='<b>'+names[i]+'</b><br>'+seq.length+T(' unités| units')+' · '+entropy.toFixed(2)+' bits<br>'+Object.entries(stats.pairs).filter(([,n])=>n>1).map(([k,n])=>k+' × '+n).join(' · ')+'<hr>'
  }
  selectClip();$('state').textContent='';document.querySelector('main').hidden=false
+ if(['#organs','#research'].includes(location.hash))document.querySelector(location.hash).scrollIntoView()
 }
 init().catch(()=>{$('state').textContent=T('Audio indisponible. Recharge la page.|Audio unavailable. Reload the page.')})
