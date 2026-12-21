@@ -6,6 +6,18 @@
 <small>BIRD-IT × LUNGASTRA × CARDIASTRE</small>
 <h1 data-t="Chant, souffle et cœur|Birdsong, breath & heartbeat"></h1>
 <p data-t="Le chant du rossignol peut-il influencer le lien entre respiration et rythme cardiaque ? Écoute le chant et explore ce mécanisme sur un modèle. Seul le son est enregistré. Les courbes physiologiques sont simulées, indépendamment du chant.|Can nightingale song affect the relationship between breathing and heart rate? Listen and explore the mechanism in a model. Only the sound is recorded. Physiological traces are simulated independently of the song."></p>
+<article id="therapy"><small data-t="APPROCHE THÉRAPEUTIQUE À L’ÉTUDE|THERAPEUTIC APPROACH UNDER STUDY"></small>
+<h2 data-t="Le chant peut-il accompagner la respiration ?|Can birdsong support breathing practice?"></h2>
+<p data-t="L’hypothèse est qu’un son agréable facilite la détente et l’attention au souffle. Si la respiration change, les intervalles entre battements peuvent aussi varier. Le cœur ne bat pas nécessairement au rythme des notes.|The hypothesis is that a pleasant sound may help relaxation and attention to breathing. If breathing changes, the time between beats may change too. The heart need not follow the rhythm of the notes."></p>
+<h3 data-t="Comparer deux écoutes|Compare two listening conditions"></h3>
+<p data-t="Choisis une écoute, puis essaie l’autre à volume confortable. Respire naturellement, sans chercher à suivre la courbe. Observe si ton attention au souffle ou ta sensation de détente change. Arrête en cas d’inconfort.|Choose one condition, then try the other at a comfortable volume. Breathe naturally without trying to match the trace. Notice any change in your attention to breathing or sense of relaxation. Stop if uncomfortable."></p>
+<header><button id="listen" data-t="Avec le rossignol|With birdsong"></button><button id="quiet" data-t="Sans le chant|Without birdsong"></button><button id="stop" data-t="Arrêter|Stop"></button></header>
+<p id="condition" role="status"></p>
+<p data-t="Les deux essais utilisent les mêmes courbes simulées. Seul le son change. Cette écoute ne mesure ni ton pouls ni un effet thérapeutique. Elle ne remplace pas un suivi médical.|Both trials use the same simulated curves. Only the sound changes. This exercise measures neither your pulse nor a therapeutic effect. It cannot replace medical care."></p>
+<details><summary data-t="Comment isoler l’effet du chant ?|How could we isolate the effect of birdsong?"></summary>
+<p data-t="Comparer quatre conditions dans un ordre aléatoire en croisant chant ou silence avec respiration spontanée ou guidée. Mesurer simultanément le souffle et les intervalles entre battements par ECG. À respiration comparable, un écart persistant justifierait de tester aussi un autre son agréable pour savoir si l’effet est propre au chant.|Compare four conditions in random order by combining birdsong or silence with spontaneous or guided breathing. Record respiration and ECG beat intervals together. If a difference persists at comparable breathing rates and depths, test another pleasant sound to assess whether the effect is specific to birdsong."></p>
+<p data-t="Une baisse de l’anxiété ressentie, une modulation cardiaque plus marquée et un bénéfice clinique durable sont trois résultats distincts. L’étude de Stobbe et al. porte sur le premier. Les deux autres demandent des mesures spécifiques.|Lower self-reported anxiety, stronger cardiac modulation and lasting clinical benefit are separate outcomes. Stobbe et al. studied the first. The other two require separate measurements."></p>
+<a href="https://doi.org/10.1038/s41598-022-20841-0">Stobbe et al. (2022) ↗</a></details></article>
 <article><header><small data-t="ROSSIGNOL PHILOMÈLE|COMMON NIGHTINGALE"></small><output id="time">0 s</output></header>
 <audio id="song" controls src="n.mp3"></audio>
 <figure>
@@ -76,4 +88,15 @@ async function waveform(){
  g.beginPath();peaks.forEach((v,x)=>{g.moveTo(x,70-v*scale);g.lineTo(x,70+v*scale)});g.stroke();plot()
 }
 waveform().catch(()=>$('info').textContent=T('Amplitude audio indisponible.|Audio waveform unavailable.'))
+function state(){
+ $('condition').textContent=(a.muted?T('Sans chant|Without birdsong'):T('Rossignol|Nightingale'))+' · '+(a.ended?T('Terminé|Finished'):a.paused?T('En pause|Paused'):T('En cours|Playing'))
+}
+async function trial(muted){
+ a.muted=muted;a.currentTime=0
+ try{await a.play();state()}catch{$('condition').textContent=T('Utilise le lecteur ci-dessous.|Use the player below.')}
+}
+$('listen').onclick=()=>trial(false)
+$('quiet').onclick=()=>trial(true)
+$('stop').onclick=()=>{a.pause();a.currentTime=0;state()}
+for(const event of ['play','pause','volumechange','ended'])a.addEventListener(event,state)
 </script></html>

@@ -5,6 +5,7 @@
 </style>
 <nav><strong>≋ bird-it</strong><a id="back">Portfolio</a><a id="whale">whale-it</a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/bird-it">GitHub</a><button id="lang"></button></nav>
 <div class="tabs"><button id="real"></button><button id="simulation"></button><a id="songLink" href="song.html" style="color:#78ebd4;font-weight:bold">Songs · Mic & clips →</a><a id="rsaLink" href="pulse.html" style="color:#91caff;font-weight:bold">Birdsong, breath & heartbeat →</a><a id="overview" href="intro.html" style="color:#7debd4;font-weight:bold">NovoraliXα ↗</a><a id="nhi" style="color:#ffcf86;font-weight:bold" href="nhi.html">NHI Lab ↗</a></div>
+<div style="border:1px solid #335360;background:#0d2433;padding:16px;border-radius:16px;margin:16px 0"><a style="color:#91caff;font-weight:700" id="therapyLink" href="pulse.html#therapy"></a><p style="margin:6px 0 0;color:#c3d6e0" id="therapyText"></p></div>
 <div id="field">
 <header><small>H_GRONINGEN / GPS · 2015</small><h1 id="gpsTitle"></h1><p id="gpsIntro"></p></header>
 <main><article>
@@ -34,6 +35,11 @@
 <details open><summary data-t="why"></summary><p data-t="experiment"></p><p data-t="mechanics"></p><p data-t="limits"></p><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/bird-it#readme" data-t="method"></a></details>
 <footer data-t="foot"></footer>
 </div><script src="flight.js"></script><script src="app.js?v=axes2"></script><script src="tracks.js"></script><script src="atlas.js"></script><script>if(location.hash==="#flight-chart"){mode(false);requestAnimationFrame(()=>document.getElementById("flight-chart").scrollIntoView())}</script><script>
-function songLinkUpdate(){const pulse=document.getElementById('rsaLink');pulse.href='pulse.html?lang='+document.documentElement.lang;pulse.textContent=document.documentElement.lang==='fr'?'Chant, souffle et cœur →':'Birdsong, breath & heartbeat →';document.getElementById('overview').href='intro.html?lang='+document.documentElement.lang;document.getElementById('nhi').href='nhi.html?lang='+document.documentElement.lang;const a=document.getElementById('songLink');a.href='song.html?lang='+document.documentElement.lang;a.textContent=document.documentElement.lang==='fr'?'Chants · Micro et extraits →':'Songs · Mic & clips →'}
+function songLinkUpdate(){
+const language=document.documentElement.lang,isFrench=language==='fr',link=document.getElementById('therapyLink')
+link.href='pulse.html?lang='+language+'#therapy'
+link.textContent=isFrench?'Chant des oiseaux et synchronisation cardiorespiratoire →':'Birdsong and cardiorespiratory synchronization →'
+document.getElementById('therapyText').textContent=isFrench?'Approche thérapeutique à l’étude. Compare une écoute avec et sans chant pour explorer le lien entre détente, respiration et rythme cardiaque.':'Therapeutic approach under study. Compare listening with and without birdsong to explore relaxation, breathing and heart rate.'
+const pulse=document.getElementById('rsaLink');pulse.href='pulse.html?lang='+document.documentElement.lang;pulse.textContent=document.documentElement.lang==='fr'?'Chant, souffle et cœur →':'Birdsong, breath & heartbeat →';document.getElementById('overview').href='intro.html?lang='+document.documentElement.lang;document.getElementById('nhi').href='nhi.html?lang='+document.documentElement.lang;const a=document.getElementById('songLink');a.href='song.html?lang='+document.documentElement.lang;a.textContent=document.documentElement.lang==='fr'?'Chants · Micro et extraits →':'Songs · Mic & clips →'}
 songLinkUpdate();document.getElementById('lang').addEventListener('click',songLinkUpdate)
 </script></html>
