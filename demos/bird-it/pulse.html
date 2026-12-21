@@ -1,0 +1,79 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bird-it</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:22px 4% 64px;background:radial-gradient(ellipse at 75% 0,#124352,transparent 500px),#041420;color:#effaff;font:16px/1.55 system-ui}nav,label,header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}a,b,output{color:#80ead6}a{text-underline-offset:4px}small{color:#ffcf86;font:bold 13px monospace;letter-spacing:1.6px}nav{margin-bottom:36px}h1{font-size:clamp(35px,6vw,58px);letter-spacing:-.05em;line-height:1.06;margin:14px 0}h2{font-size:22px;margin:0}p{color:#c6d6e2}article{background:#0d2433;padding:clamp(13px,3vw,26px);border:1px solid #335360;border-radius:20px;margin:18px 0}audio,input,canvas{display:block;width:100%;accent-color:#7debd4}audio{margin:12px 0}input{margin:4px 0 16px;height:26px}button{background:#17384b;color:white;border:1px solid #487186;border-radius:12px;padding:12px;cursor:pointer;font:600 15px system-ui}figure{position:relative;margin:0;background:#041420;border-radius:12px;overflow:hidden;padding:0 0 10px}figcaption{padding:10px 12px 0;font-weight:600;font-size:14px}canvas{height:67px}i{position:absolute;top:0;bottom:0;width:2px;background:#fff9;pointer-events:none}footer{justify-content:flex-start;gap:14px}
+</style>
+<nav><a href="index.html">← Bird-it</a><a href="nhi.html">NHI Lab</a><button id="lang">EN</button></nav>
+<small>BIRD-IT × LUNGASTRA × CARDIASTRE</small>
+<h1 data-t="Chant, souffle et cœur|Birdsong, breath & heartbeat"></h1>
+<p data-t="Le chant du rossignol peut-il influencer le lien entre respiration et rythme cardiaque ? Écoute le chant et explore ce mécanisme sur un modèle. Seul le son est enregistré. Les courbes physiologiques sont simulées, indépendamment du chant.|Can nightingale song affect the relationship between breathing and heart rate? Listen and explore the mechanism in a model. Only the sound is recorded. Physiological traces are simulated independently of the song."></p>
+<article><header><small data-t="ROSSIGNOL PHILOMÈLE|COMMON NIGHTINGALE"></small><output id="time">0 s</output></header>
+<audio id="song" controls src="n.mp3"></audio>
+<figure>
+<figcaption style="color:#ffd18c" data-t="Chant · amplitude enregistrée|Song · recorded amplitude"></figcaption><canvas width="1200" height="140"></canvas>
+<figcaption style="color:#7debd4" data-t="Respiration · volume relatif|Breathing · relative volume"></figcaption><canvas width="1200" height="140"></canvas>
+<figcaption style="color:#ff9999" data-t="Battements · intervalles simulés|Beats · simulated intervals"></figcaption><canvas width="1200" height="140"></canvas>
+<figcaption style="color:#a7c7ff" data-t="Fréquence cardiaque · 60 à 84 bpm|Heart rate · 60 to 84 bpm"></figcaption><canvas width="1200" height="140"></canvas><i></i></figure>
+<header><span>0 s</span><span id="phase"></span><span id="end"></span></header>
+<p id="info" role="status"></p>
+<label for="rate"><span data-t="Respirations par minute|Breaths per minute"></span><b id="r"></b></label><input id="rate" type="range" min="6" max="20" value="12">
+<label for="depth"><span data-t="Modulation respiratoire|Respiratory modulation"></span><b id="d"></b></label><input id="depth" type="range" min="0" max="12" value="6">
+<header><button id="off" data-t="Sans modulation|No modulation"></button><button id="reset" data-t="Réinitialiser|Reset"></button></header>
+<p data-t="Choisis « Sans modulation ». La respiration continue mais les battements deviennent réguliers. Augmente ensuite la modulation pour les voir se rapprocher à l’inspiration et s’espacer à l’expiration.|Choose “No modulation”. Breathing continues but beats become evenly spaced. Increase modulation to see beats move closer together during inhalation and farther apart during exhalation."></p></article>
+<article><h2 data-t="Pourquoi le cœur change-t-il de rythme ?|Why does heart rate change?"></h2>
+<p data-t="L’arythmie sinusale respiratoire est une variation naturelle du rythme cardiaque au cours du souffle. Le nerf vague participe à cette régulation. Plusieurs battements surviennent pendant une respiration.|Respiratory sinus arrhythmia is a natural variation in heart rate over a breath. The vagus nerve contributes to this regulation. Several beats occur within one breath."></p>
+<p data-t="Le modèle impose une variation sinusoïdale autour de 72 bpm. Le curseur règle son amplitude. Chaque trait rose représente un battement calculé en cumulant la fréquence au fil du temps. Aucun capteur ne mesure ton cœur.|The model imposes a sinusoidal variation around 72 bpm. The slider sets its amplitude. Each pink line represents a beat calculated by integrating the rate over time. No sensor measures your heart."></p>
+<h2 data-t="Comment tester l’effet du chant ?|How could we test birdsong effects?"></h2>
+<p data-t="Il faudrait enregistrer simultanément l’ECG et la respiration pendant plusieurs écoutes dans un ordre aléatoire, avec chant, bruit témoin de volume comparable et silence. Comparer chez chaque personne les intervalles entre battements selon la phase et la profondeur du souffle. Une variation ponctuelle ne démontre pas un effet thérapeutique.|Record ECG and breathing together during repeated randomized sessions with birdsong, a control sound of similar loudness and silence. Compare beat intervals within each person by breathing phase and depth. A short-term change cannot establish therapeutic benefit."></p>
+<footer><a href="https://doi.org/10.3389/fpsyg.2014.00756" data-t="Variabilité cardiaque ↗|Heart rate variability ↗"></a><a href="https://doi.org/10.1038/s41598-022-20841-0" data-t="Chant et anxiété ↗|Birdsong and anxiety ↗"></a><a href="intro.html">NovoraliXα →</a></footer></article>
+<script>
+const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],a=$('song')
+document.documentElement.lang=en?'en':'fr'
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t))
+document.title=document.querySelector('h1').textContent+' · Bird-it'
+document.querySelectorAll('a[href$=".html"]').forEach(e=>e.href+='?lang='+document.documentElement.lang)
+$('lang').textContent=en?'FR':'EN';$('lang').onclick=()=>location.search=en?'?lang=fr':'?lang=en'
+const contexts=[...document.querySelectorAll('canvas')].map((c,i)=>{let g=c.getContext('2d');g.strokeStyle=['#ffd18c','#7debd4','#ff9999','#a7c7ff'][i];g.lineWidth=3;return g})
+let seconds=25
+const angle=t=>2*Math.PI*t*Number($('rate').value)/60
+const bpm=t=>72+Number($('depth').value)*Math.sin(angle(t))
+function cursor(){
+ const t=a.currentTime
+ document.querySelector('i').style.left=Math.min(100,t/seconds*100)+'%'
+ $('time').textContent=t.toFixed(1)+' s'
+ $('phase').textContent=(Math.sin(angle(t))>=0?T('Inspiration|Inhale'):T('Expiration|Exhale'))+' · '+bpm(t).toFixed(1)+' bpm'
+}
+function plot(){
+ $('r').textContent=$('rate').value;$('d').textContent='± '+$('depth').value+' bpm'
+ $('end').textContent=seconds.toFixed(1)+' s'
+ const [,resp,beats,heart]=contexts
+ for(const g of [resp,beats,heart]){g.clearRect(0,0,1200,140);g.beginPath()}
+ let count=0
+ for(let x=0;x<=1200;x++){
+ const t=x*seconds/1200
+ resp.lineTo(x,70+54*Math.cos(angle(t)));heart.lineTo(x,70-5*bpm(t)+360)
+ if(x)count+=bpm(t-seconds/2400)*seconds/72000
+ if(!x||count>=1){beats.moveTo(x,120);beats.lineTo(x,16);count%=1}
+ }
+ for(const g of [resp,beats,heart])g.stroke()
+ cursor()
+}
+$('rate').oninput=$('depth').oninput=plot
+$('off').onclick=()=>{$('depth').value=0;plot()}
+$('reset').onclick=()=>{$('rate').value=12;$('depth').value=6;plot()}
+a.ontimeupdate=a.onseeked=cursor
+plot()
+async function waveform(){
+ const data=await(await fetch('n.mp3')).arrayBuffer()
+ const buf=await new OfflineAudioContext(1,1,22050).decodeAudioData(data)
+ seconds=buf.duration
+ const samples=buf.getChannelData(0),g=contexts[0],step=samples.length/1200,peaks=[]
+ for(let i=0;i<1200;i++){
+ let peak=0
+ for(let j=Math.floor(i*step);j<Math.floor((i+1)*step);j++)peak=Math.max(peak,Math.abs(samples[j]))
+ peaks.push(peak)
+ }
+ const scale=66/(Math.max(...peaks)||1)
+ g.beginPath();peaks.forEach((v,x)=>{g.moveTo(x,70-v*scale);g.lineTo(x,70+v*scale)});g.stroke();plot()
+}
+waveform().catch(()=>$('info').textContent=T('Amplitude audio indisponible.|Audio waveform unavailable.'))
+</script></html>
