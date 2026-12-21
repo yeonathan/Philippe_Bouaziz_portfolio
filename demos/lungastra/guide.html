@@ -1,0 +1,78 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lungastra</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 90% 0,#392338,transparent 580px),#0b101b;color:#f8f6fa;font:16px/1.55 system-ui;max-width:940px;margin:auto;padding:24px 4% 60px}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a,b,small,output{color:#76e5d0}a{font-weight:600}small{letter-spacing:2px;font-weight:bold}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.05em;margin:24px 0 12px}h2{line-height:1.2;margin:8px 0;font-size:24px}p{color:#c7cbd9}article{background:#191f30;border:1px solid #343749;border-radius:20px;margin:18px 0;padding:clamp(14px,3vw,26px)}input,select,button,textarea,nav a{font:inherit;color:inherit;border:1px solid #4c5067;border-radius:12px;background:#23273a;padding:10px;max-width:100%}nav a{font-size:14px;text-decoration:none;flex:auto;text-align:center}button,select{cursor:pointer}button,nav a[aria-current]{background:#76e5d0;color:#091729;font-weight:700}input,textarea,select{display:block;width:100%;margin:5px 0 12px;accent-color:#76e5d0}label{flex:1 1 190px}canvas{width:100%;height:180px;background:#0c1220;border-radius:12px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0}.metrics div{background:#0f1525;padding:12px;border-radius:12px}.metrics b{display:block;font-size:20px}.report{overflow-wrap:anywhere;white-space:pre-wrap;border-top:1px solid #495067;padding-top:14px}.rose{color:#ffa69a}img{width:130px;max-width:32%}
+@media print{body,article,p,small,b{color:black;background:white;border:none;padding:0}nav,header,form,button,.screen{display:none}.report{break-inside:avoid}}
+</style>
+<header><a id="back">← Portfolio</a><a id="sim"></a><button id="language"></button></header><h1>Lungastra</h1><nav></nav><main></main>
+<script src="model.js"></script><script>
+const $=id=>document.getElementById(id),main=document.querySelector('main'),nav=document.querySelector('nav')
+let en=location.search.includes('lang=en'),records=[['2026-01-10',16,2.4,3.2,'',''],['2026-02-10',15,2.5,3.2,'','']]
+const T=s=>s.split('|')[+en],keys=['overview','data','treatment','visits']
+const titles=['Le projet en résumé|Project overview','Catalogue des données|Data catalogue','Effets des médicaments et traitements respiratoires|Medication and respiratory treatment effects','Carnet de consultations|Consultation log']
+function draw(i){
+ const rate=+$('rate').value,r=+$('res').value,change=i===2?+$('change').value:0
+ const before=cycle(r,.06,rate),after=cycle(r*(1-change/100),.06,rate)
+ for(const id of ['rate','res','change'])if($(id))$(id+'V').textContent=$(id).value
+ const g=$('curve').getContext('2d')
+ g.clearRect(0,0,900,300)
+ g.font='24px system-ui';g.fillStyle='#c7cbd9'
+ for(let v=0;v<=600;v+=150){const y=252-v*.38;g.fillText(v,8,y+7);g.fillStyle='#353c52';g.fillRect(71,y,800,1);g.fillStyle='#c7cbd9'}
+ g.fillText('0 s',70,288);g.fillText((60/rate).toFixed(1)+' s',800,288)
+ for(const [m,c,d] of [[before,'#ffa69a',[12,8]],[after,'#76e5d0',[]]]){
+ g.strokeStyle=c;g.lineWidth=5;g.setLineDash(d);g.beginPath();m.volume.forEach((v,j)=>g.lineTo(71+800*j/299,252-380*v));g.stroke()
+ }
+ const metrics=[[T('Volume courant|Tidal volume'),Math.round(after.vt*1000)+' mL'],[T('Ventilation minute|Minute ventilation'),(after.vt*rate).toFixed(2)+' L/min'],['τ',(after.tau).toFixed(2)+' s']]
+ $('numbers').innerHTML=metrics.map(([label,value])=>'<div>'+label+'<b>'+value+'</b></div>').join('')
+ if(i===2)$('diff').textContent=T('Volume courant simulé|Simulated tidal volume')+' · '+Math.round(before.vt*1000)+' → '+Math.round(after.vt*1000)+' mL'
+}
+function slider(id,label,min,max,value){
+ return '<label>'+T(label)+' · <output id="'+id+'V"></output><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" value="'+value+'"></label>'
+}
+function simulation(i){
+ main.insertAdjacentHTML('beforeend','<article><div class="row"><div style="flex:1"><small>'+T('SIMULATION|SIMULATION')+'</small><h2>'+T(titles[i])+'</h2></div><img alt="" src="lungs.svg"></div><p>'+T(i===0?'Comment une obstruction modifie-t-elle la respiration ? Fais varier la résistance des bronches à effort constant. Dans le simulateur complet, essaie ensuite de retrouver la résistance et la souplesse du poumon à partir du volume.|How does obstruction change breathing? Vary airway resistance at fixed effort. In the full simulator, try recovering resistance and lung compliance from volume.':'Un bronchodilatateur peut relâcher les muscles des bronches. Explore une baisse hypothétique de résistance. Le curseur ne représente aucune dose ni efficacité clinique.|A bronchodilator can relax airway muscles. Explore a hypothetical drop in resistance. The slider represents neither a dose nor clinical efficacy.')+'</p>'+
+ slider('rate','Respirations/min|Breaths/min',8,30,15)+slider('res','Résistance initiale (cmH₂O·s/L)|Initial resistance (cmH₂O·s/L)',3,30,i?20:10)+(i?slider('change','Baisse simulée de résistance (%)|Simulated resistance reduction (%)',0,60,30):'')+'<div id="numbers" class="metrics"></div><p>'+T('Volume (mL) sur un cycle|Volume (mL) over one breath')+'</p><canvas id="curve" width="900" height="300"></canvas>'+(i?'<div><span class="rose">'+T('┄ Avant|┄ Before')+'</span> · <b>'+T('━ Après|━ After')+'</b></div><p id="diff"></p>':'')+'<p>'+T('Poumon simplifié à un compartiment. Compliance fixe de 60 mL/cmH₂O, pression maximale de 10 cmH₂O. La constante τ = R × C décrit la vitesse de remplissage et de vidange. Les échanges gazeux ne sont pas modélisés.|Single-compartment model. Fixed compliance of 60 mL/cmH₂O and peak pressure of 10 cmH₂O. The time constant τ = R × C describes filling and emptying. Gas exchange is not modeled.')+'</p><a href="'+$('sim').href+'">'+$('sim').textContent+' →</a></article>')
+ main.querySelectorAll('input').forEach(e=>e.oninput=()=>draw(i));draw(i)
+ if(i)main.insertAdjacentHTML('beforeend','<article><h2>'+T('Autres mécanismes|Other mechanisms')+'</h2><p>'+T('Les corticoïdes inhalés ciblent l’inflammation des voies aériennes au fil du temps. L’oxygénothérapie augmente la fraction d’oxygène inspirée. Ces effets ne sont pas représentés par une baisse immédiate de résistance. Aucun conseil de prescription.|Inhaled corticosteroids target airway inflammation over time. Oxygen therapy increases the inspired oxygen fraction. An immediate resistance reduction cannot represent these effects. No prescribing guidance.')+'</p></article>')
+}
+function catalogue(){
+ main.innerHTML='<article><h2>'+T(titles[1])+'</h2><p>'+T('Trois sources PhysioNet à explorer. Le simulateur utilise uniquement des signaux synthétiques. Ces données externes ne valident pas ses prédictions.|Explore three PhysioNet sources. The simulator uses synthetic signals only. These external data do not validate its predictions.')+'</p><select id="filter" aria-label="Filtre / Filter">'+['Tout|All','Respiration|Breathing','Sommeil|Sleep','Imagerie|Imaging'].map(s=>'<option>'+T(s)+'</option>').join('')+'</select></article><div id="list"></div>'
+ const data=[['bidmc','BIDMC PPG and Respiration','Signaux de respiration et de pouls pour évaluer une estimation de fréquence respiratoire. Accès ouvert.|Respiration and pulse waveforms for evaluating respiratory rate estimation. Open access.'],['apnea-ecg','Apnea-ECG','ECG nocturnes avec annotations d’apnée. Signaux respiratoires disponibles pour certains enregistrements. Accès ouvert.|Overnight ECG with apnea annotations. Respiratory signals available for a subset. Open access.'],['vindr-cxr','VinDr-CXR','Radiographies thoraciques annotées par des radiologues. Accès contrôlé avec accréditation et accord d’utilisation.|Chest X-rays annotated by radiologists. Credentialing and a data use agreement required.']]
+ $('filter').onchange=()=>$('list').innerHTML=data.filter((_,j)=>!$('filter').selectedIndex||$('filter').selectedIndex===j+1).map(([id,name,info])=>'<article><small>PHYSIONET · V1.0.0</small><h2>'+name+'</h2><p>'+T(info)+'</p><a href="https://physionet.org/content/'+id+'/1.0.0/">'+T('Consulter la source ↗|View source ↗')+'</a></article>').join('')
+ $('filter').onchange()
+}
+function visits(){
+ const fields=['Date|Date','Respirations/min|Breaths/min','VEMS (L)|FEV₁ (L)','CVF (L)|FVC (L)','Médicament et posologie|Medication and dosage','Symptômes et suivi|Symptoms and follow-up'].map(T)
+ main.innerHTML='<article><h2>'+T(titles[3])+'</h2><p>'+T('Dossier fictif A01 · Deux visites exemples. Utilise uniquement des données inventées. Les changements restent en mémoire jusqu’au rechargement. Rapport pédagogique sans valeur médicale.|Fictional record A01 · Two sample visits. Enter fictional data only. Changes remain in memory until reload. Educational report with no clinical validity.')+'</p><form autocomplete="off"><div class="row">'+fields.map((s,j)=>'<label>'+s+(j===0?'<input type="date" required>':j<4?'<input type="number" required min="'+(j===1?1:.01)+'" max="'+(j===1?100:15)+'" step="'+(j===1?1:.01)+'">':'<textarea maxlength="300"></textarea>')+'</label>').join('')+'</div><button>'+T('Ajouter la visite|Add visit')+'</button><p role="alert" id="error"></p></form><button id="print">'+T('Imprimer / Enregistrer en PDF|Print / Save as PDF')+'</button><p>'+T('VEMS · volume expiré en une seconde. CVF · capacité vitale forcée. Le rapport VEMS/CVF est affiché sans interprétation diagnostique.|FEV₁ · forced expiratory volume in one second. FVC · forced vital capacity. The FEV₁/FVC ratio is displayed without diagnostic interpretation.')+'</p><div id="report"></div></article>'
+ function report(){
+ $('report').replaceChildren()
+ records.sort((a,b)=>b[0].localeCompare(a[0]))
+ for(const [j,v] of records.entries()){
+ const p=document.createElement('p');p.className='report'
+ p.textContent=v[0]+' · '+v[1]+' /min\n'+fields[2]+' · '+v[2]+'   '+fields[3]+' · '+v[3]+'\n'+T('VEMS/CVF|FEV₁/FVC')+' · '+(100*v[2]/v[3]).toFixed(1)+' %\n'+fields[4]+' · '+(v[4]||'—')+'\n'+fields[5]+' · '+(v[5]||'—')
+ const del=document.createElement('button');del.textContent=T('Retirer|Remove');del.onclick=()=>{records.splice(j,1);report()}
+ $('report').append(p,del)
+ }
+ }
+ $('print').onclick=()=>window.print()
+ main.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const v=Array.from(main.querySelectorAll('input,textarea'),f=>f.type==='number'?f.valueAsNumber:f.value)
+ if(v[2]>v[3]){$('error').textContent=T('Le VEMS dépasse la CVF. Vérifie la saisie.|FEV₁ exceeds FVC. Check the values.');return}
+ records.push(v);e.target.reset();$('error').textContent='';report()
+ }
+ report()
+}
+function render(){
+ const i=Math.max(0,keys.indexOf(location.hash.slice(1))),lang=en?'en':'fr'
+ document.documentElement.lang=lang;document.title='Lungastra · '+T(titles[i])
+ $('back').href='../../portfolio-v2'+(en?'-en':'')+'.html#lungastra'
+ $('sim').href='index.html?lang='+lang;$('sim').textContent=T('Explorer Lungastra|Explore Lungastra')
+ $('language').textContent=en?'FR':'EN'
+ nav.innerHTML=keys.map((k,j)=>'<a href="#'+k+'" '+(i===j?'aria-current="page"':'')+'>'+T(titles[j])+'</a>').join('')
+ main.innerHTML=''
+ if(i===1)catalogue();else if(i===3)visits();else simulation(i)
+ scrollTo(0,0)
+}
+$('language').onclick=()=>{en=!en;history.replaceState(null,'','?lang='+(en?'en':'fr')+location.hash);render()}
+onhashchange=render;render()
+</script></html>
