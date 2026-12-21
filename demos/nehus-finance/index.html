@@ -1,8 +1,8 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEHUS SILVER · Finance</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:24px 4% 50px;background:radial-gradient(ellipse at 85% 0,#173a60,transparent 580px),#071324;color:#eff6ff;font:16px/1.5 system-ui}a{color:#9ed3ff}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}small{display:block;color:#7ce4ce;letter-spacing:2px;font:bold 13px monospace;margin-top:34px}p{color:#c1d1e5}nav a,button{color:white;background:#132b45;border:1px solid #375172;border-radius:10px;padding:10px 12px;font:600 14px system-ui;text-decoration:none;cursor:pointer}nav a[aria-current],button{background:#a1dbff;color:#0b1b32}article{background:#0f2137;border:1px solid #304964;padding:clamp(16px,3vw,30px);border-radius:20px;margin:20px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0}section div{background:#08182a;border-radius:12px;padding:14px;color:#b8cde3}b{display:block;color:#89efda;font-size:23px}label{display:block;margin:15px 0}input{display:block;width:100%;accent-color:#8be9d7;height:26px}output{color:#7ce4ce;font-weight:bold}svg{width:100%;display:block}summary{cursor:pointer}footer{color:#a5b9d4;font-size:14px}
-</style>
-<header><a id="back">← Portfolio</a><a id="v3"></a><button id="lang"></button></header><small>NEHUS SILVER / FINANCE</small><h1></h1><p id="intro"></p><nav></nav><article><div id="inputs"></div><div id="results" aria-live="polite"></div></article><footer></footer>
+#nature small:first-child{margin-top:0}#nature svg{border-radius:14px}#nature a{text-underline-offset:4px}</style>
+<header><a id="back">← Portfolio</a><a id="v3"></a><button id="lang"></button></header><small>NEHUS SILVER / FINANCE</small><h1></h1><p id="intro"></p><nav></nav><article><div id="inputs"></div><div id="results" aria-live="polite"></div></article><article id="nature" hidden></article><footer></footer>
 <script>
 const modules=[["dashboard", "Tableau de bord financier", "Financial Dashboard"], ["analyst", "Analyste financier IA", "AI Financial Analyst"], ["cash", "Prévisions de trésorerie", "Cash Flow Intelligence"], ["risk", "Analyse des risques", "Risk Intelligence"], ["portfolio", "Optimisation de portefeuille", "Portfolio Optimization"], ["twin", "Jumeau numérique financier", "Financial Digital Twin"], ["strategy", "Laboratoire de stratégies", "Strategy Lab"]]
 const $=s=>document.querySelector(s),en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],lang=en?'en':'fr'
@@ -38,6 +38,7 @@ function chart(y){
  const lo=Math.min(0,...y),hi=Math.max(1,...y),Y=n=>155-140*(n-lo)/(hi-lo)
  return '<svg viewBox="0 0 600 175" aria-hidden="true"><path stroke="#728ba6" d="M10 '+Y(0)+'H590"/><polyline stroke="#7ee7cf" stroke-width="4" fill="none" points="'+y.map((n,i)=>(10+580*i/11)+','+Y(n)).join(' ')+'"/></svg><div class="row"><span>M1 · '+money(y[0])+'</span><span>M12 · '+money(y[11])+'</span></div>'
 }
+let trace=[]
 function optimize(k){
  // Simulated annual returns and covariance, two long-only assets.
  const stats=w=>[.02+.06*w,Math.sqrt((.04*(1-w))**2+(.18*w)**2+2*w*(1-w)*.04*.18*.2)]
@@ -45,11 +46,14 @@ function optimize(k){
  let seed=1729,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  const swarm=Array.from({length:16},()=>{let x=rand();return {x,v:0,p:x}})
  let best=0
- for(let n=0;n<40;n++)for(const a of swarm){
+ trace=[swarm.map(a=>a.x)]
+ for(let n=0;n<40;n++){for(const a of swarm){
  if(score(a.x)>score(a.p))a.p=a.x
  if(score(a.p)>score(best))best=a.p
  a.v=.55*a.v+1.4*rand()*(a.p-a.x)+1.4*rand()*(best-a.x)
  a.x=Math.max(0,Math.min(1,a.x+a.v))
+ }
+ trace.push(swarm.map(a=>a.x))
  }
  return [best,...stats(best),...stats(.5)]
 }
@@ -93,6 +97,67 @@ function calculate(){
  if([1,2,3,5,6].includes(index))note('Hypothèses communes · |Shared assumptions · '+''),html+='<p>'+T('Trésorerie initiale|Initial cash')+' '+money(v.cash*1000)+' · '+T('Ventes / charges mensuelles|Monthly sales / costs')+' '+money(v.sales*1000)+' / '+money(v.cost*1000)+' · '+T('Investissement|Investment')+' '+money(v.invest*1000)+' · '+T('Encaissement à M+1|Collected next month')+' '+v.delay+' % · '+T('Aucune créance initiale. Hors impôts.|No opening receivables. Taxes excluded.')+'</p>'
  $('#results').innerHTML=html
 }
+const bio={
+ 2:['Circulation sanguine et trésorerie|Blood circulation and cash flow','Le cœur propulse le sang et les veines le ramènent vers le cœur. En trésorerie, le calendrier des entrées et des sorties compte aussi. Augmente la part encaissée en retard et observe le solde du premier mois. Le calcul additionne les flux financiers sans simuler la physiologie.|The heart pumps blood and veins carry it back. In cash management, the timing of inflows and outflows also matters. Increase delayed receipts and watch the first month’s balance. The calculation sums financial flows without modeling physiology.',[
+ ['Magder (2016)','Volume sanguin et retour veineux|Blood volume and venous return','10.1186/s13054-016-1438-7'],
+ ['Opler et al. (1999)','Réserves de trésorerie des entreprises|Corporate cash holdings','10.1016/S0304-405X(99)00003-3']]],
+ 3:['Défenses immunitaires et seuil d’alerte|Immune defenses and warning thresholds','Certaines cellules immunitaires reconnaissent des signaux de danger. Cette idée a inspiré des méthodes de détection informatique. Ici, une règle simple signale le premier mois où la trésorerie passe sous la réserve choisie. Essaie de relever le seuil.|Some immune cells recognize danger signals. This idea has inspired computational detection methods. Here, a simple rule flags the first month when cash falls below the selected reserve. Try raising the threshold.',[
+ ['Janeway & Medzhitov (2002)','Reconnaissance immunitaire innée|Innate immune recognition','10.1146/annurev.immunol.20.083001.084359'],
+ ['Forrest et al. (1994)','Reconnaissance du soi en informatique|Self–nonself discrimination in a computer','10.1109/RISP.1994.296580'],
+ ['Opler et al. (1999)','Réserves de trésorerie|Corporate cash holdings','10.1016/S0304-405X(99)00003-3']]],
+ 4:['Du vol collectif au portefeuille|From flocking to portfolio allocation','Les oiseaux ajustent leur trajectoire en observant leurs voisins. Dans cet essaim numérique, chaque point représente une allocation. Sa position évolue selon sa meilleure solution passée et la meilleure du groupe. Modifie l’aversion au risque pour déplacer la cible.|Birds adjust their flight by observing neighbors. In this digital swarm, each dot represents an allocation. It moves using its own best past solution and the best found by the group. Change risk aversion to shift the target.',[
+ ['Ballerini et al. (2008)','Interactions entre étourneaux|Interactions among starlings','10.1073/pnas.0711437105'],
+ ['Kennedy & Eberhart (1995)','Optimisation par essaim particulaire|Particle swarm optimization','10.1109/ICNN.1995.488968'],
+ ['Markowitz (1952)','Sélection de portefeuille|Portfolio selection','10.1111/j.1540-6261.1952.tb01525.x']]],
+ 6:['Diversité et résilience des prairies|Grassland diversity and resilience','Dans une prairie, les espèces réagissent différemment aux variations du milieu. Une étude sur dix ans a relié diversité et stabilité de la production végétale. Pour la PME, compare trois décisions face au même choc. Le modèle calcule chaque solde séparément et ne mesure pas la biodiversité.|Grassland species respond differently to environmental changes. A ten-year study linked diversity to stability in plant production. For the SME, compare three responses to the same shock. The model calculates each balance separately and does not measure biodiversity.',[
+ ['Tilman et al. (2006)','Diversité et stabilité des écosystèmes|Biodiversity and ecosystem stability','10.1038/nature04742'],
+ ['March (1991)','Exploration et exploitation dans les organisations|Exploration and exploitation in organizations','10.1287/orsc.2.1.71']]]
+}
+function nature(){
+ const panel=$('#nature')
+ panel.hidden=!bio[index]
+ if(panel.hidden)return
+ const [title,body,refs]=bio[index]
+ let art='',alt=''
+ const circle=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+ if(index===4){
+ alt=T('Vol d’étourneaux au-dessus des montagnes|Starlings over mountains')
+ art=circle(455,94,59,'#ffda9d')+'<path fill="#37567c" d="M0 175L110 96 185 154 300 115 404 163 541 107 640 177V260H0Z"/><path fill="#162941" d="M0 130Q170 246 330 173T640 150V260H0Z"/><path fill="#09192d" d="M0 220Q377 143 640 216V260H0Z"/>'
+ for(let i=0;i<34;i++){
+ const x=46+i*16,y=104+36*Math.sin(i*.21)+27*Math.sin(i*4)
+ art+='<path transform="translate('+x+' '+y+') scale('+(0.46+i%5*.19)+')" fill="#061325" d="M-17 -7Q-6 -8 0 0Q9 -9 17 -7Q4 -3 0 5Q-5 -2 -17 -7"/>'
+ }
+ }else if(index===2){
+ alt=T('Deux trajets stylisés autour du cœur. Le rouge indique le départ et le bleu le retour.|Two stylized paths around the heart. Red indicates outflow and blue indicates return.')
+ art='<g fill="none" stroke-width="9"><path stroke="#ff958b" d="M320 120C315 5 552 5 545 130M320 120C315 5 88 5 95 130"/><path stroke="#70baff" d="M545 130C552 252 320 245 320 136M95 130C88 252 320 245 320 136"/></g><path fill="#ff776f" d="M320 199C175 101 278 43 320 97C364 43 465 101 320 199"/><path fill="#fff" d="M0 132H277L299 114L315 156L334 84L352 132H640V136H349L334 103L316 171L297 121L278 136H0Z"/>'
+ for(let j=0;j<2;j++)for(let i=0;i<12;i++)art+=circle((j?432:208)+112*Math.cos(i*Math.PI/6),130+92*Math.sin(i*Math.PI/6),5,'#ffefdb')
+ }else if(index===3){
+ alt=T('Une cellule immunitaire face à une particule étrangère|An immune cell facing a foreign particle')
+ art=circle(233,130,94,'#62ddcd44')+circle(233,130,83,'#75e2ce')+circle(210,121,46,'#176a86')+circle(246,155,31,'#197997')
+ for(let i=0;i<30;i++)art+=circle(233+80*Math.cos(i*.21),130+80*Math.sin(i*.21),9,'#75e2ce')
+ for(let i=0;i<12;i++){const x=Math.cos(i*Math.PI/6),y=Math.sin(i*Math.PI/6);art+='<path stroke="#ffb48b" stroke-width="6" d="M445 130l'+56*x+' '+56*y+'"/>'+circle(445+56*x,130+56*y,7,'#ffb48b')}
+ art+=circle(445,130,38,'#ff986c')+circle(435,120,8,'#a44b56')+circle(450,145,12,'#a44b56')
+ }else{
+ alt=T('Une prairie où plusieurs espèces fleurissent à des hauteurs différentes|A meadow with flowers at different heights')
+ art=circle(472,77,48,'#ffdfac')+'<path fill="#285d64" d="M0 155Q140 99 325 149T640 115V260H0Z"/>'
+ for(let i=0;i<96;i++){
+ const x=i*127%645,y=64+(i*53)%163
+ art+='<path stroke="#60b5a1" stroke-width="3" fill="none" d="M'+x+' 260Q'+(x-20)+' 195 '+x+' '+y+'"/>'
+ if(i%3)for(let j=0;j<5;j++)art+=circle(x+6*Math.sin(j*1.257),y+6*Math.cos(j*1.257),5,['#ffc473','#eeeaff','#bcb0ff'][i%5%3])
+ }
+ }
+ panel.innerHTML='<small>'+T(index===4?'ALGORITHME BIO-INSPIRÉ|BIO-INSPIRED ALGORITHM':'ANALOGIE AVEC LE VIVANT|NATURE ANALOGY')+'</small><h2>'+T(title)+'</h2><svg role="img" aria-label="'+alt+'" viewBox="0 0 640 260"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#144375"/><stop offset="1" stop-color="'+([4,6].includes(index)?'#ffb98c':'#071729')+'"/></linearGradient></defs><rect width="640" height="260" fill="url(#sky)"/>'+art+'</svg><p>'+T(body)+'</p>'+(index===4?'<label>'+T('Itération de l’essaim|Swarm iteration')+' · <output id="stepnum"></output><input id="step" type="range" min="0" max="40" value="5"></label><svg id="dots" viewBox="0 0 600 112" aria-hidden="true"></svg><div class="row"><span>0 %</span><span>'+T('Part en actions|Equity weight')+'</span><span>100 %</span></div><p id="spread"></p>':'')+'<small>'+T('RÉFÉRENCES|REFERENCES')+'</small>'+refs.map(([name,l,d])=>'<p><a href="https://doi.org/'+d+'">'+name+' ↗</a> · '+T(l)+'</p>').join('')
+ if(index===4){
+ $('#step').oninput=()=>{
+ const n=+$('#step').value,x=trace[n]
+ $('#stepnum').textContent=n+' / 40'
+ $('#dots').innerHTML=x.map((v,i)=>circle(10+580*v,12+29*(i%4),7,'#85ffddaa')).join('')
+ $('#spread').textContent=T('Les 16 allocations vont de |The 16 allocations range from ')+fmt(Math.min(...x)*100)+T(' % à |% to ')+fmt(Math.max(...x)*100)+' %'
+ }
+ $('#step').oninput()
+ }
+}
+
 function render(){
  index=Math.max(0,modules.findIndex(m=>m[0]===location.hash.slice(1)))
  $('h1').textContent=modules[index][en?2:1];document.title='NEHUS SILVER · '+$('h1').textContent
@@ -102,13 +167,13 @@ function render(){
  for(const i of fields[index]){
  const [key,label,min,max,d,unit]=controls[i],l=document.createElement('label')
  l.innerHTML=T(label)+' · <output>'+values[key]+' '+unit+'</output><input type="range" min="'+min+'" max="'+max+'" value="'+values[key]+'">'
- l.lastChild.oninput=e=>{values[key]=e.target.valueAsNumber;l.querySelector('output').textContent=values[key]+' '+unit;calculate()}
+ l.lastChild.oninput=e=>{values[key]=e.target.valueAsNumber;l.querySelector('output').textContent=values[key]+' '+unit;calculate();if(index===4)$('#step').oninput()}
  $('#inputs').append(l)
  }
  const reset=document.createElement('button');reset.textContent=T('Réinitialiser les hypothèses|Reset assumptions');reset.onclick=()=>{controls.forEach(c=>values[c[0]]=c[4]);render()}
  $('#inputs').append(reset)
  $('footer').textContent=T('Les réglages sont partagés entre les volets jusqu’au rechargement. 1 kCHF = 1 000 CHF. Aucune donnée personnelle requise.|Settings carry across tabs until reload. 1 kCHF = 1,000 CHF. No personal information required.')
- calculate();scrollTo(0,0)
+ calculate();nature();scrollTo(0,0)
 }
 onhashchange=render;render()
 </script></html>
