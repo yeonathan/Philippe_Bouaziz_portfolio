@@ -50,14 +50,14 @@ async function run(plan=null){
  $('status').textContent=T('Calcul…','Running…')
  timer=setTimeout(()=>{finish({error:T('Temps limite atteint. Simplifie le script.','Time limit reached. Simplify the script.')});token++},8000)
  try{
-  const robot=plan?.source===1?null:plan?.filters||/^\s*(robot|learn)\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
+  const robot=plan?.source>0?null:plan?.filters||/^\s*(robot|learn)\s/m.test(code)?(await (await fetch('../robot-it/runs.json')).json()).runs[0]:null
   if(id!==token)return
   if(plan?.filters){
-   const rows=plan.source===1?Array.from({length:201}):robot[0].frames
+   const rows=plan.source>0?Array.from({length:201}):robot[0].frames
    const cmd=['learn',['ankle','knee','hip'][plan.joint],plan.gain,plan.count,plan.tau].join(' ')
    const t=learn(cmd,[{frames:transformTargets(rows,plan)}])
    finish(showMotion(t));renderPose()
-   $('description').textContent=$('selectJoint').selectedOptions[0].textContent+' · '+(plan.source===1?T('Sinusoïde','Sine'):'OpenCap')+' · '+plan.filters.length+T(' filtre(s)',' filter(s)')+' · x = s, y = °'
+   $('description').textContent=$('selectJoint').selectedOptions[0].textContent+' · '+plan.title+' · '+plan.filters.length+T(' filtre(s)',' filter(s)')+' · x = s, y = °'
    return true
   }
   if(/^learn\s/.test(code.trim())){

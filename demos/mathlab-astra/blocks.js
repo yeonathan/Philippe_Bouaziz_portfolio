@@ -1,6 +1,21 @@
+// Synthetic keyframes in seconds and degrees: time, ankle, knee, hip.
+const poses=[
+ [['Chaise','Chair'],1,[24,70,82],['Fléchir les genoux, maintenir la chaise puis se redresser. Observe le retard du genou.','Bend the knees, hold chair pose and rise. Watch the knee lag.']],
+ [['Demi-flexion','Half lift'],2,[4,12,82],['Incliner le buste en gardant les genoux souples. Observe la hanche pendant le maintien.','Hinge forward with soft knees. Watch the hip during the hold.']],
+ [['Pince debout','Forward fold'],2,[6,18,124],['Augmenter la flexion de hanche puis revenir à la verticale. Compare les angles au retour.','Deepen the hip bend and return upright. Compare angles on the way back.']],
+ [['Enchaînement','Flow'],1,null,['Passer de la chaise à la pince, relever le buste à mi-hauteur puis revenir debout. Repère les changements de direction.','Move from chair into a fold, lift halfway and stand up. Look for changes in direction.']]
+]
+function yogaFrame(id,t){
+ const upright=[0,0,0],goal=poses[id][2]
+ const frames=goal?[[0,upright],[3,goal],[5,goal],[8,upright]]:
+ [[0,upright],[2,poses[0][2]],[4,poses[2][2]],[6,poses[1][2]],[8,upright]]
+ const i=frames.findIndex(([s],j)=>j>0&&s>=t)
+ const [a,x]=frames[i-1],[b,y]=frames[i],w=(1-Math.cos(Math.PI*(t-a)/(b-a)))/2
+ return x.map((v,j)=>v+w*(y[j]-v))
+}
 const visual=()=>{
  const defs={
-  source:['Mouvement','Motion','#66efd0',{source:['Cible','Target',[['OpenCap','OpenCap'],['Sinusoïde','Sine']]],joint:['Articulation','Joint',[['Cheville','Ankle'],['Genou','Knee'],['Hanche','Hip']]]}],
+  source:['Mouvement','Motion','#66efd0',{source:['Cible','Target',[['OpenCap','OpenCap'],['Sinusoïde','Sine'],...poses.map(p=>p[0])]],joint:['Articulation','Joint',[['Cheville','Ankle'],['Genou','Knee'],['Hanche','Hip']]]}],
   scale:['Amplitude','Amplitude','#f6bc75',{factor:['Facteur','Scale',0.2,1.5,.05]}],
   smooth:['Lissage','Smoothing','#f6bc75',{width:['Rayon (points)','Radius (samples)',1,15,1]}],
   offset:['Décalage','Offset','#f6bc75',{bias:['Angle (°)','Angle (°)',-25,25,1]}],
@@ -8,7 +23,7 @@ const visual=()=>{
   motor:['Moteur','Motor','#74bfff',{tau:['Retard (s)','Lag (s)',.04,.5,.01]}],
   sink:['Analyse','Analysis','#66efd0',{}]
  }
- const defaults={source:0,joint:1,factor:.85,width:3,bias:5,gain:.6,count:8,tau:.12}
+ const defaults={source:2,joint:1,factor:.85,width:3,bias:5,gain:.6,count:8,tau:.12}
  let list=[],pending=null,enabled=false
  const label=b=>T(...defs[b.type]),name=b=>b.id+' · '+label(b)
  function status(s,bad=false){$('feedback').textContent=s;$('feedback').className=bad?'bad':''}
@@ -47,7 +62,17 @@ const visual=()=>{
   b.from=pending;pending=null;changed();render()
  }
  function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+ function yogaLabels(){
+  const id=list.find(b=>b.type==='source').args.source-2
+  Array.from($('yModules').children).forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(i===id))
+   btn.style.borderColor=i===id?'#66efd0':''
+   btn.style.color=i===id?'#66efd0':''
+  })
+  $('yHint').textContent=(poses[id]?T(...poses[id][3]):T('Choisis un module ou conserve la cible actuelle.','Pick a module or keep the current target.'))+' '+T('Yoga simulé en 2D sur 8 s. Seuls les angles de cheville, genou et hanche sont modélisés. L’équilibre et les bras ne sont pas évalués.','Synthetic 8 s yoga in 2D. Only ankle, knee and hip angles are modeled. Balance and arms are not assessed.')
+ }
  function render(){
+  yogaLabels()
   const nodes=$('nodes');nodes.replaceChildren()
   for(const b of list){
    const node=document.createElement('div');node.className='node';node.style.setProperty('--tone',defs[b.type][2])
@@ -63,7 +88,7 @@ const visual=()=>{
     el.id='param'+b.id+k
     if(sel)spec[2].forEach((item,i)=>el.add(new Option(T(...item),i)))
     else{el.type='number';el.min=spec[2];el.max=spec[3];el.step=spec[4]}
-    el.value=b.args[k];el.oninput=()=>{b.args[k]=el.value===''?null:Number(el.value);changed()};l.append(el);node.append(l)
+    el.value=b.args[k];el.oninput=()=>{b.args[k]=el.value===''?null:Number(el.value);changed();if(k==="source")yogaLabels()};l.append(el);node.append(l)
    }
    for(const out of [false,true]){
     if(b.type===(out?'sink':'source'))continue
@@ -108,7 +133,7 @@ const visual=()=>{
   pending=null;render()
   try{
    const chain=validate(list),source=chain[0].args,learning=chain.at(-3).args,motor=chain.at(-2).args
-   const plan={joint:source.joint,source:source.source,filters:structuredClone(chain.slice(1,-3)),gain:learning.gain,count:learning.count,tau:motor.tau}
+   const plan={title:T(...defs.source[3].source[2][source.source]),joint:source.joint,source:source.source,filters:structuredClone(chain.slice(1,-3)),gain:learning.gain,count:learning.count,tau:motor.tau}
    status(T('Calcul…','Running…'))
    const ok=await run(plan)
    if(ok===undefined)return
@@ -117,6 +142,23 @@ const visual=()=>{
   }catch(e){status(e.message,true)}
  }
  function controls(){
+  $('yTitle').textContent=T('YOGA / APPRENTISSAGE PAR IMITATION','YOGA / IMITATION LEARNING')
+  $('yGoal').textContent=T('Quelle tâche apprendre au robot ?','Which task should the robot learn?')
+  $('yModules').replaceChildren(...poses.map(([name,joint],i)=>button(T(...name),()=>{
+   const b=list.find(b=>b.type==='source')
+   b.args.source=i+2;b.args.joint=joint
+   $('seek').value=100
+   simulate()
+  })))
+  $('editMotion').textContent=T('Modifier les blocs ↓','Edit blocks ↓')
+  $('yPlay').textContent=T('▶ Apprendre et regarder','▶ Train and watch')
+  $('yPlay').onclick=async()=>{
+   $('seek').value=0
+   await simulate()
+   if($('feedback').classList.contains('bad')||$('motion').hidden){$('feedback').scrollIntoView({block:'center'});return}
+   $('motion').scrollIntoView({block:'start'})
+   $('motionPlay').click()
+  }
   const labels={visualTab:['Programmation visuelle','Visual programming'],codeTab:['Console','Console'],blockTitle:['ÉDITEUR DE BLOCS','BLOCK EDITOR'],restore:['Réinitialiser','Reset'],simulate:['▶ Simuler','▶ Simulate'],guideBlocks:['Clique sur la flèche de sortie puis sur le cercle d’entrée. Clique sur une entrée pleine pour la débrancher. Insère les filtres avant l’apprentissage. Une sortie dessert un seul bloc.','Select an output arrow then an input circle. Select a filled input to disconnect it. Place filters before learning. Each output connects to one block.']}
   for(const [id,p] of Object.entries(labels))$(id).textContent=T(...p)
   $('palette').replaceChildren(...['scale','smooth','offset','learn','motor'].map(type=>button('+ '+T(...defs[type]),()=>{
@@ -129,7 +171,7 @@ const visual=()=>{
  }
  function open(flag){
   enabled=flag
-  $('subtitle').textContent=flag?T('Relie les blocs pour apprendre au robot à reproduire un mouvement.','Connect blocks to train the robot to reproduce a motion.'):T('Écris une formule, lance le calcul et explore les résultats.','Write a formula, run the calculation and explore the results.')
+  $('subtitle').textContent=flag?T('Un robot peut apprendre une tâche en répétant une démonstration. Ici, il reproduit un mouvement de yoga. À chaque essai, il compare ses angles à la cible et corrige ses commandes pour réduire l’écart.','A robot can learn a task by repeating a demonstration. Here it imitates a yoga movement. After each attempt it compares its joint angles with the target and adjusts its commands to reduce the error.'):T('Écris une formule, lance le calcul et explore les résultats.','Write a formula, run the calculation and explore the results.')
   $('tag').textContent=T('LABORATOIRE NUMÉRIQUE / 03','NUMERICAL LAB / 03')
   document.body.classList.toggle('visual',flag);$('blockLab').hidden=!flag
   $('visualTab').setAttribute('aria-pressed',String(flag));$('codeTab').setAttribute('aria-pressed',String(!flag))
@@ -155,7 +197,7 @@ const visual=()=>{
  reset();controls();open(location.hash==='#blocks'||location.hash==='')
 }
 function transformTargets(rows,plan){
- let q=rows.map((r,n)=>plan.source===0?[r[4],-r[5],r[6]]:[15,55,70].map(k=>k*(1-Math.cos(n*Math.PI/20))/2))
+ let q=rows.map((r,n)=>plan.source>=2?yogaFrame(plan.source-2,n/25):plan.source===0?[r[4],-r[5],r[6]]:[15,55,70].map(k=>k*(1-Math.cos(n*Math.PI/20))/2))
  for(const {type,args} of plan.filters){
   if(type==='smooth'){
    const w=args.width
