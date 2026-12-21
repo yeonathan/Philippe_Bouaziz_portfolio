@@ -37,12 +37,14 @@
 <footer><a href="nhi.html" data-t="Entrer dans NHI Lab →|Open NHI Lab →"></a></footer>
 <script>
 const en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],lang=en?'en':'fr'
+const whale=new URLSearchParams(location.search).get('source')==='whale'
+if(whale){document.querySelector('h1').dataset.t='Du chant des baleines à l’étude du battement cardiaque|From whale song to the study of the heartbeat';const back=document.querySelector('header a');back.href='../astra-v4/index.html';back.textContent='← Whale-it'}
 document.documentElement.lang=lang
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t))
 document.title='NovoraliXα · '+document.querySelector('h1').textContent
 document.querySelectorAll('a').forEach(a=>{let u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('lang',lang);a.href=u}})
 const button=document.querySelector('#lang')
-button.textContent=en?'FR':'EN';button.onclick=()=>location.search='?lang='+(en?'fr':'en')
+button.textContent=en?'FR':'EN';button.onclick=()=>location.search='?lang='+(en?'fr':'en')+(whale?'&source=whale':'')
 const choices=document.querySelector('nav'),g=document.querySelector('canvas').getContext('2d')
 T('Rossignol,Écho,Cœur|Nightingale,Echo,Heart').split(',').forEach((name,i)=>{
  const b=document.createElement('button');choices.append(b);b.textContent=name
