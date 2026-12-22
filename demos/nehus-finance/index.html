@@ -158,11 +158,35 @@ function nature(){
  }
 }
 
+modules.push(['data','Finance · Données et analyses','Finance · Data and analysis'])
+const reports=[
+ ['Apple', [383285,391035,416161],[114301,123216,133050],[96995,93736,112010],[110543,118254,111482]],
+ ['Microsoft',[211915,245122,281724],[88523,109433,128528],[72361,88136,101832],[87582,118548,136162]]
+]
+function compareReports(){
+ $('#intro').textContent=T('Comptes publiés · Exercices 2023 à 2025 · Millions de dollars US|Reported results · Fiscal years 2023–2025 · USD millions')
+ $('#nature').hidden=true
+ $('#inputs').innerHTML='<h2>Apple & Microsoft</h2><label>'+T('Indicateur |Metric ')+'<select id="metric" style="max-width:100%;padding:10px;border-radius:8px;font:inherit">'+['Chiffre d’affaires|Revenue','Résultat d’exploitation|Operating income','Résultat net|Net income','Flux de trésorerie d’exploitation|Operating cash flow','Marge nette (%)|Net margin (%)'].map(v=>'<option>'+T(v)+'</option>').join('')+'</select></label>'
+ const update=()=>{
+ const k=$('#metric').selectedIndex+1
+ const series=reports.map(r=>k===5?r[3].map((x,i)=>100*x/r[1][i]):r[k])
+ const max=Math.max(...series.flat())
+ $('#results').innerHTML=reports.map(([name],j)=>{
+ const v=series[j],change=k===5?v[2]-v[1]:100*(v[2]/v[1]-1)
+ return '<h3>'+name+' · 2025 / 2024 <span style="color:#89efda">'+(change>0?'+':'')+fmt(change)+(k===5?' pts':' %')+'</span></h3>'+v.map((x,i)=>'<div style="display:grid;grid-template-columns:44px 1fr 79px;align-items:center;gap:10px;margin:10px 0">'+(2023+i)+'<div style="background:#071324;border-radius:5px"><div style="height:14px;border-radius:5px;background:'+['#91ccff','#89efda'][j]+';width:'+100*x/max+'%"></div></div>'+fmt(x)+(k===5?' %':'')+'</div>').join('')
+ }).join('')+'<p>'+T('Chaque variation compare 2025 à 2024. La marge nette correspond au résultat net divisé par le chiffre d’affaires. Les exercices se terminent en septembre pour Apple et en juin pour Microsoft.|Changes compare 2025 with 2024. Net margin equals net income divided by revenue. Fiscal years end in September for Apple and June for Microsoft.')+'</p><h3>'+T('Sources et méthode|Sources and method')+'</h3><p><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm">Apple · Form 10-K 2025 ↗</a><br>Item 8 · Consolidated Statements of Operations / Cash Flows</p><p><a href="https://www.microsoft.com/investor/reports/ar25/index.html">Microsoft · Annual Report 2025 ↗</a><br>Income Statements / Cash Flows Statements</p>'
+ }
+ $('#metric').onchange=update
+ update()
+ $('footer').textContent=T('Données historiques extraites des rapports annuels. Les sept autres outils utilisent des hypothèses fictives indépendantes de ces comptes.|Historical figures from annual reports. The seven other tools use fictional assumptions independent of these accounts.')
+ scrollTo(0,0)
+}
 function render(){
  index=Math.max(0,modules.findIndex(m=>m[0]===location.hash.slice(1)))
  $('h1').textContent=modules[index][en?2:1];document.title='NEHUS SILVER · '+$('h1').textContent
- $('#intro').textContent=T('PME fictive · CHF · Simulation pédagogique sans conseil financier.|Fictional SME · CHF · Educational simulation, no financial advice.')
+ $('#intro').textContent=T('Simulation sur données fictives · Aucun conseil financier.|Simulation with fictional data · No financial advice.')
  $('nav').innerHTML=modules.map(([id,f,e],i)=>'<a href="#'+id+'" '+(i===index?'aria-current="page"':'')+'>'+(en?e:f)+'</a>').join('')
+ if(index===7)return compareReports()
  $('#inputs').innerHTML='<h2>'+T(names[index])+'</h2>'
  for(const i of fields[index]){
  const [key,label,min,max,d,unit]=controls[i],l=document.createElement('label')
