@@ -1,6 +1,6 @@
 ## Philippe_Bouaziz_portfolio
 
-**[↗ Ouvrir le portfolio en ligne](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/)**
+**[↗ Ouvrir le portfolio en ligne](https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-v2.html)**
 
 Ce dépôt contient le code source du portfolio personnel de Philippe Bouaziz, un expert en transformation digitale, Data Scientist et Ingénieur IA. Ce site web présente son profil professionnel, ses expériences, ses projets clients, et son portfolio de projets personnels et créatifs.
 
