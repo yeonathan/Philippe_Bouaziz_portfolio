@@ -4,7 +4,7 @@
 #nature small:first-child{margin-top:0}#nature svg{border-radius:14px}#nature a{text-underline-offset:4px}</style>
 <header><a id="back">← Portfolio</a><a id="v3"></a><button id="lang"></button></header><small>NEHUS SILVER / FINANCE</small><h1></h1><p id="intro"></p><nav></nav><article><div id="inputs"></div><div id="results" aria-live="polite"></div></article><article id="nature" hidden></article><footer></footer>
 <script>
-const modules=[["dashboard", "Tableau de bord financier", "Financial Dashboard"], ["analyst", "Analyste financier IA", "AI Financial Analyst"], ["cash", "Prévisions de trésorerie", "Cash Flow Intelligence"], ["risk", "Analyse des risques", "Risk Intelligence"], ["portfolio", "Optimisation de portefeuille", "Portfolio Optimization"], ["twin", "Jumeau numérique financier", "Financial Digital Twin"], ["strategy", "Laboratoire de stratégies", "Strategy Lab"]]
+const modules=[["dashboard", "Tableau de bord financier", "Financial Dashboard"], ["analyst", "Analyse du bénéfice", "Earnings analysis"], ["cash", "Prévisions de trésorerie", "Cash Flow Intelligence"], ["risk", "Analyse des risques", "Risk Intelligence"], ["portfolio", "Optimisation de portefeuille", "Portfolio Optimization"], ["twin", "Jumeau numérique financier", "Financial Digital Twin"], ["strategy", "Laboratoire de stratégies", "Strategy Lab"]]
 const $=s=>document.querySelector(s),en=new URLSearchParams(location.search).get('lang')==='en',T=s=>s.split('|')[+en],lang=en?'en':'fr'
 document.documentElement.lang=lang
 $('#back').href='../../portfolio-v2'+(en?'-en':'')+'.html#nehus-silver'
@@ -178,15 +178,63 @@ function compareReports(){
  }
  $('#metric').onchange=update
  update()
- $('footer').textContent=T('Données historiques extraites des rapports annuels. Les sept autres outils utilisent des hypothèses fictives indépendantes de ces comptes.|Historical figures from annual reports. The seven other tools use fictional assumptions independent of these accounts.')
+ $('footer').textContent=T('Données historiques extraites des rapports annuels. Les sept outils utilisent ces comptes et des hypothèses modifiables.|Historical figures from annual reports. The seven tools use these accounts and adjustable assumptions.')
  scrollTo(0,0)
 }
+const sources=["https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm", "https://www.microsoft.com/investor/reports/ar25/index.html"]
+let firm=1, stress=15, target=80, defer=10, weight=50
+function advisory(){
+ $('#nature').hidden=true
+ $('#intro').textContent=T('Conseil financier spécialisé · Trésorerie et allocation du capital|Specialist financial guidance · Cash flow and capital allocation')
+ const headings=['Rentabilité et liquidités|Profitability and cash generation','Le bénéfice se transforme-t-il en trésorerie ?|Does profit translate into cash?','Flux disponible sur un an|One-year free cash flow','Quelle baisse peut-on absorber ?|How much of a decline can be absorbed?','Exposition à deux entreprises|Two-company exposure','Avant et après le choc|Before and after the shock','Quel investissement peut-on maintenir ?|How much investment can be sustained?']
+ const range=(id,label,value,max)=>'<label>'+T(label)+' · <output>'+value+' %</output><input id="'+id+'" type="range" max="'+max+'" value="'+value+'"></label>'
+ const portfolio=index===4
+ $('#inputs').innerHTML='<h2>'+T(headings[index])+'</h2>'+(portfolio?range('weight','Poids Apple|Apple weight',weight,100):'<label>'+T('Entreprise |Company ')+'<select id="firm" style="font:inherit;padding:8px;border-radius:8px"><option>Apple</option><option>Microsoft</option></select></label>')+
+ (index>=2&&!portfolio?range('stress','Baisse hypothétique du flux d’exploitation|Assumed operating cash flow decline',stress,100)+range('target','Flux disponible à préserver (% de 2025)|Free cash flow target (% of 2025)',target,100):'')+
+ (index===6?range('defer','Investissements reportés|Deferred capital spending',defer,100):'')
+ function refresh(){
+ const r=reports[firm],flow=r[4][2],cap=[12715,64551][firm],base=flow-cap,goal=base*target/100,after=flow*(1-stress/100),free=after-cap,need=Math.max(0,goal-free),limit=100*(base-goal)/flow
+ const usd=n=>fmt(n)+' M USD',pct=n=>fmt(n)+' %'
+ const card=(label,n)=>'<div>'+T(label)+'<b>'+n+'</b></div>'
+ let rows='',action='',detail=''
+ if(index<2){
+ const growth=a=>100*(a[2]/a[1]-1),delta=growth(r[4])-growth(r[3])
+ rows=index===0?card('Ventes 2025|2025 sales',usd(r[1][2]))+card('Marge nette|Net margin',pct(100*r[3][2]/r[1][2]))+card('Flux disponible|Free cash flow',usd(base)):card('Bénéfice · variation annuelle|Profit · annual change',pct(growth(r[3])))+card('Flux d’exploitation · variation annuelle|Operating cash flow · annual change',pct(growth(r[4])))+card('Flux d’exploitation / bénéfice|Operating cash flow / profit',pct(100*flow/r[3][2]))
+ action=delta<0?T('Le flux d’exploitation progresse moins vite que le bénéfice. Vérifiez les délais de paiement et les variations de stocks avant de relever le budget.|Operating cash flow growth trails earnings growth. Review collection times and inventory changes before raising spending.'):T('La croissance du flux d’exploitation suit ou dépasse celle du bénéfice. Vérifiez la part récurrente avant tout engagement durable.|Operating cash growth matches or exceeds profit growth. Check how much is recurring before making lasting commitments.')
+ detail=T('Écart de croissance entre flux et bénéfice, 2024–2025 · |Cash flow minus profit growth, 2024–2025 · ')+fmt(delta)+' pts'
+ }else if(portfolio){
+ rows=reports.map((a,i)=>card(a[0]+' · '+pct(i?100-weight:weight)+'|'+a[0]+' · '+pct(i?100-weight:weight),pct(100*(a[4][2]-[12715,64551][i])/a[1][2]))).join('')
+ detail=T('Les cartes indiquent la marge de flux disponible de chaque entreprise. Nombre effectif de positions (1 / somme des poids au carré) · |Cards show free cash flow margins. Effective holdings (1 / sum of squared weights) · ')+fmt(10000/(weight**2+(100-weight)**2))
+ action=T('Pour minimiser la concentration sur ces deux titres, comparez votre répartition à 50 / 50. Les deux entreprises restent liées au secteur technologique. Évaluez aussi les autres secteurs, les prix et les corrélations.|To minimize concentration across these two names, compare your weights with 50 / 50. Both remain exposed to technology. Also evaluate other sectors, prices and correlations.')
+ }else{
+ rows=[card('Flux disponible 2025|2025 free cash flow',usd(base)),card('Flux sous choc|Stressed free cash flow',usd(free)),card('Objectif annuel|Annual target',usd(goal)),card('Baisse maximale compatible|Maximum tolerable decline',pct(limit)),card('Investissement maximal compatible|Maximum feasible spending',after>=goal?usd(after-goal):'—'),card('Après report|After deferral',usd(free+cap*defer/100))]
+ rows=([,,[1,2,4],[3,2,1],,[0,1,2],[1,5,2,4]][index]).map(i=>rows[i]).join('')
+ action=need>cap?T('Même un report intégral laisse un écart de |Even full deferral leaves a gap of ')+usd(need-cap)+T('. Réexaminez la cible et les encaissements.|. Review the target and cash collections.'):need>0?T('Pour atteindre la cible, étudiez le report de dépenses non essentielles à hauteur de |To meet the target, consider deferring nonessential spending of ')+usd(need)+' ('+pct(Math.ceil(1000*need/cap)/10)+T(' du budget, arrondi au dixième supérieur).| of budget, rounded up to one decimal).'):T('Le budget respecte la cible. Conservez une marge pour les imprévus avant d’engager davantage.|Spending meets the target. Keep a contingency buffer before further commitments.')
+ detail=index===6?T('Écart à la cible après report · |Gap versus target after deferral · ')+usd(free+cap*defer/100-goal)+T('. Un report décale le paiement et peut retarder les bénéfices du projet.|. Deferral shifts payment and may delay project benefits.'):T('Scénario annuel à investissement constant. Le choc porte uniquement sur le flux d’exploitation.|One-year scenario with unchanged capital spending. Only operating cash flow is stressed.')
+ }
+ $('#results').innerHTML='<section>'+rows+'</section><b>'+T('Priorité de gestion|Management priority')+'</b><p>'+action+'</p><p>'+detail+'</p><hr><p>'+T('Flux disponible 2025 = flux d’exploitation − investissements corporels. Hors dividendes et financement.|2025 free cash flow = operating cash flow − capital expenditures. Before dividends and financing.')+'</p>'+reports.map((a,i)=>portfolio||i===firm?'<p><a href="'+sources[i]+'">'+a[0]+' · '+T('Comptes 2025|FY2025 statements')+' ↗</a><br>'+usd(a[4][2])+' − '+usd([12715,64551][i])+'</p>':'').join('')
+ }
+ if(!portfolio){$('#firm').selectedIndex=firm;$('#firm').onchange=e=>{firm=e.target.selectedIndex;refresh()}}
+ for(const el of document.querySelectorAll('#inputs input'))el.oninput=()=>{const n=el.valueAsNumber;el.previousElementSibling.textContent=n+' %';if(el.id==='weight')weight=n;if(el.id==='target')target=n;if(el.id==='stress')stress=n;if(el.id==='defer')defer=n;refresh()}
+ refresh()
+ $('footer').textContent=T('Analyse automatisée par règles sur comptes historiques. Hypothèses modifiables, sans prévision officielle ni recommandation personnalisée d’achat ou de vente.|Rule-based analysis of historical accounts. Adjustable assumptions, no official forecast or personal trading recommendation.')
+ scrollTo(0,0)
+}
+
+let legacy=false
 function render(){
  index=Math.max(0,modules.findIndex(m=>m[0]===location.hash.slice(1)))
  $('h1').textContent=modules[index][en?2:1];document.title='NEHUS SILVER · '+$('h1').textContent
  $('#intro').textContent=T('Simulation sur données fictives · Aucun conseil financier.|Simulation with fictional data · No financial advice.')
  $('nav').innerHTML=modules.map(([id,f,e],i)=>'<a href="#'+id+'" '+(i===index?'aria-current="page"':'')+'>'+(en?e:f)+'</a>').join('')
+ $('#switch')?.remove()
  if(index===7)return compareReports()
+ const toggle=document.createElement('button')
+ toggle.id='switch';toggle.style.marginTop='16px'
+ toggle.textContent=legacy?T('Retour aux comptes publiés|Back to reported figures'):T('Autre mode · Simulation fictive|Other mode · Fictional simulation')
+ toggle.onclick=()=>{legacy=!legacy;render()}
+ $('footer').after(toggle)
+ if(!legacy)return advisory()
  $('#inputs').innerHTML='<h2>'+T(names[index])+'</h2>'
  for(const i of fields[index]){
  const [key,label,min,max,d,unit]=controls[i],l=document.createElement('label')
