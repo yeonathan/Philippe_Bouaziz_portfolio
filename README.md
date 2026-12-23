@@ -124,7 +124,7 @@ GitHub Pages publie le site automatiquement via son workflow « pages build and 
 
 ## Utilisation
 
-URL : [https://yeonathan.github.io/Philippe_Bouaziz_portfolio/]
+URL : <https://yeonathan.github.io/Philippe_Bouaziz_portfolio/portfolio-v2.html>
 
 ## Contact
 
