@@ -27,7 +27,7 @@ const names=['Tension|Blood pressure','Pouls|Pulse','Poids|Weight'],units=['mmHg
 function translate(){
  document.documentElement.lang=en?'en':'fr'
  $('log').title=T('Carnet de consultations|Visit log')
- $('log').src='visits.html?embed=1&lang='+(en?'en':'fr')
+ $('log').src='visits.html?v=graph1&embed=1&lang='+(en?'en':'fr')
  document.title='Cardiastre · '+T('Suivi patients|Patient follow-up')
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T(x.dataset.t))
  $('lang').textContent=en?'FR':'EN';$('back').textContent=T('← Tableau de bord|← Dashboard')
@@ -59,12 +59,13 @@ function render(){
 function choose(i){
  const child=$('log').contentWindow
  if(child.switchCase&&!child.switchCase(i))return
- id=i;visit=counts[i]-1;render()}
+ id=i;visit=counts[i]-1;render();child.syncDemo?.()}
 $('next').onclick=()=>{if(counts[id]<6)counts[id]++;choose(id)}
 $('reset').onclick=()=>{counts[id]=4;choose(id)}
 $('measure').onchange=render;$('lang').onclick=()=>{if($('log').contentWindow.allowChange?.()===false)return
  en=!en;translate()}
 const requestedProfile=new URLSearchParams(location.search).get('profile')
 if(/^[123]$/.test(requestedProfile)) id=Number(requestedProfile)-1
+window.demoVisits=()=>cases.map(([name,vs],i)=>vs.slice(0,counts[i]).map(([sys,dia,pulse,kg],j)=>({demo:true,num:j+1,age:[64,57,71][i],sys,dia,pulse,kg,reason:T(name),day:'2026-0'+(j+1)+'-'+String(8+i*3).padStart(2,'0'),rx:[]})).reverse())
 window.onresize=render;translate()
 </script></html>
