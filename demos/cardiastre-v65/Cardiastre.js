@@ -1,14 +1,33 @@
-// Cardiastre V65 — Scriptable, iPhone
-// Paramètre facultatif : 42.6, 56.8 ou 71 (mL/min), ajouter en pour anglais.
-const opt = String(args.widgetParameter || "").toLowerCase().replace(",", ".").split(/\s+/)
-const en = opt.includes("en")
-const tr = (fr,eng) => en ? eng : fr
-const idx = opt.includes("42.6") ? 0 : opt.includes("71") || opt.includes("71.0") ? 2 : 1
-const fmt = (n,k=2) => n.toFixed(k).replace(".",tr(",","."))
-const flow = fmt([42.6,56.8,71][idx],1)
-const root = "https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/cardiastre-v65/"
-const link = file => root + file + ".html?lang=" + tr("fr","en")
-const lab = link("research"), cases = link("validation"), df = cases+"#define-flow"
+// Cardiastre · Suivi fictif · Paramètre : 1, 2 ou 3 (+ en)
+const options=String(args.widgetParameter||"").toLowerCase().split(/\s+/)
+const en=options.includes("en")
+const tr=(a,b)=>en?b:a
+const cases=[["Suivi après stent · 64 ans|Post-stent follow-up · Age 64",[[141,87,82,81],[135,82,77,80],[137,84,76,80],[131,81,73,79]]],["Suivi de la tension · 57 ans|Blood pressure monitoring · Age 57",[[145,92,76,73],[139,89,80,72],[143,91,78,73],[146,90,81,74]]],["Réadaptation cardiaque · 71 ans|Cardiac rehabilitation · Age 71",[[126,74,87,68],[130,78,83,68],[125,72,81,69],[124,76,79,69]]]]
+const base="https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/cardiastre-v2/clinical.html?lang="+tr("fr","en")
+let id=options.includes("3")?2:options.includes("2")?1:0
+const profile=i=>cases[i][0].split("|")[+en]
+const url=i=>base+"&profile="+(i+1)
+if(config.runsInApp){
+  const menu=new Alert()
+  menu.title=tr("Suivi patient · Démo","Patient follow-up · Demo")
+  menu.message=tr("Patients fictifs uniquement","Fictional patients only")
+  cases.forEach((_,i)=>menu.addAction(profile(i)))
+  menu.addAction(tr("Aperçu du widget","Widget preview"))
+  menu.addCancelAction(tr("Fermer","Close"))
+  const pick=await menu.presentSheet()
+  if(pick>=0 && pick<3){
+    id=pick
+    await Safari.openInApp(url(id),false)
+  }
+  if(pick===3) await build().presentMedium()
+}else{
+  Script.setWidget(build())
+}
+Script.complete()
+function build(){
+const visits=cases[id][1]
+const [sys,dia,pulse,kg]=visits[3]
+const follow=url(id),log=follow+"#carnet"
 const family = config.widgetFamily || "medium"
 const small = family === "small", large = family === "large"
 const w = new ListWidget()
@@ -17,7 +36,7 @@ const g = new LinearGradient()
 g.colors = [new Color("#0A1830"), new Color("#123E49")]
 g.locations = [0,1]
 w.backgroundGradient = g
-w.url = small ? link("index") : lab
+w.url = follow
 const mint="#82F2D2", soft="#C2D8E9"
 function row(url){
   const s=w.addStack()
@@ -32,62 +51,47 @@ function txt(s,value,size,color="#FFFFFF",bold=true){
   label.lineLimit=1
   label.minimumScaleFactor=0.68
 }
-const top=row(link("index"))
-const icon=top.addImage(SFSymbol.named("heart.fill").image)
-icon.imageSize=new Size(15,15)
-icon.tintColor=new Color("#FF8599")
-top.addSpacer(6)
-txt(top,"Cardiastre",16)
-top.addSpacer()
-txt(top,"V65",11,mint)
+
+const head=row(follow)
+txt(head,"♥ Cardiastre",small?14:16,"#FF9CAD")
+head.addSpacer()
+txt(head,tr("DÉMO","DEMO"),10,mint)
 w.addSpacer()
-if(small){
-  txt(w,"PINN 1D",21)
-  txt(w,tr("34 cas publiés","34 published cases"),12,soft,false)
-  w.addSpacer()
-  txt(w,tr("Simulateur ↗","Simulator ↗"),13,mint)
-} else {
-  txt(row(cases),tr("PINN 1D  ·  Erreur absolue moyenne de CFR","1D PINN  ·  Mean absolute CFR error"),12,soft)
-  w.addSpacer(5)
-  const metrics=row(cases)
-  txt(metrics,"Morris  "+fmt(0.5278,3),16)
-  metrics.addSpacer()
-  txt(metrics,"Tar  "+fmt(0.6530,3),16)
-  w.addSpacer()
-  const head=row(df)
-  txt(head,"DEFINE-FLOW",12,mint)
-  head.addSpacer()
-  txt(head,tr("312 vaisseaux · 4 groupes","312 vessels · 4 groups"),11,soft)
-  if(large){
-    // Published group means and precomputed estimates from Cardiastre.
-    const groups=[
-      [tr("Fonctionnel","Functional"),1.9,1.722301,1.781977,1.844650],
-      [tr("Structurel","Structural"),1.8,1.857012,1.953589,1.982072],
-      [tr("Référence","Reference"),2.8,1.754414,1.816269,1.815761],
-      [tr("hMR élevée","High hMR"),2.9,1.786211,1.780017,1.851065]]
+txt(row(follow),small?"SIM-0"+(id+1)+" · "+tr("Fictif","Fictional"):profile(id),small?12:14,soft)
+w.addSpacer(4)
+const measures=row(follow)
+txt(measures,sys+"/"+dia,small?21:24)
+measures.addSpacer(4)
+txt(measures,"mmHg",10,soft)
+if(!small){
+  measures.addSpacer()
+  txt(measures,pulse+" bpm",15,mint)
+  measures.addSpacer()
+  txt(measures,kg+" kg",15)
+}else txt(w,pulse+" bpm · "+kg+" kg",12,mint)
+w.addSpacer()
+if(large){
+  txt(w,tr("Consultations simulées · 2026","Simulated visits · 2026"),13,mint)
+  for(let i=0;i<4;i++){
     w.addSpacer(7)
-    txt(row(df),tr("Débit supposé","Assumed flow")+" · "+flow+" mL/min",12,soft,false)
-    w.addSpacer(6)
-    const labels=row(df)
-    txt(labels,tr("Groupe","Group"),11,soft)
-    labels.addSpacer()
-    txt(labels,tr("CFR publiée   /   PINN","Published CFR   /   PINN"),11,soft)
-    for(const a of groups){
-      w.addSpacer(5)
-      const line=row(df)
-      txt(line,a[0],13)
-      line.addSpacer()
-      txt(line,fmt(a[1])+"    /    "+fmt(a[2+idx]),13,mint)
-    }
-    w.addSpacer()
-    txt(row(link("index")),tr("Ouvrir le simulateur ↗","Open simulator ↗"),13,mint)
+    const r=row(follow),v=visits[i]
+    txt(r,(8+id*3).toString().padStart(2,"0")+"/0"+(i+1),12,soft)
+    r.addSpacer()
+    txt(r,v[0]+"/"+v[1],13)
+    r.addSpacer()
+    txt(r,v[2]+" bpm",12)
+    r.addSpacer()
+    txt(r,v[3]+" kg",12)
   }
   w.addSpacer()
-  const end=row(lab)
-  txt(end,tr("Laboratoire ↗","Research lab ↗"),13,mint)
-  end.addSpacer()
-  txt(end,tr("Recherche uniquement","Research only"),10,soft,false)
 }
-Script.setWidget(w)
-if(config.runsInApp) await w.presentMedium()
-Script.complete()
+const foot=row()
+txt(foot,small?tr("Voir le suivi ↗","Follow-up ↗"):tr("Patient fictif · Visite 4 ↗","Fictional patient · Visit 4 ↗"),12,mint)
+if(!small){
+  foot.addSpacer()
+  const action=foot.addStack()
+  action.url=log
+  txt(action,tr("Carnet ↗","Visit log ↗"),13,mint)
+}
+return w
+}
