@@ -64,5 +64,7 @@ $('next').onclick=()=>{if(counts[id]<6)counts[id]++;choose(id)}
 $('reset').onclick=()=>{counts[id]=4;choose(id)}
 $('measure').onchange=render;$('lang').onclick=()=>{if($('log').contentWindow.allowChange?.()===false)return
  en=!en;translate()}
+const requestedProfile=new URLSearchParams(location.search).get('profile')
+if(/^[123]$/.test(requestedProfile)) id=Number(requestedProfile)-1
 window.onresize=render;translate()
 </script></html>
