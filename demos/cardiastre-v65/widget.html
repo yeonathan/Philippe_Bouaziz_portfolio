@@ -1,0 +1,104 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cardiastre · Widget iPhone</title><style>
+body{margin:auto;max-width:640px;padding:24px;background:#f4f7fc;color:#10243e;font:16px/1.55 system-ui}a{color:#154cdc;font-weight:650}h1{line-height:1.1;letter-spacing:-.04em}header{margin:28px 0;padding:24px;border-radius:24px;background:linear-gradient(130deg,#0a1830,#123e49);color:white}header b{color:#82f2d2}button{background:#154cdc;color:white;border:0;padding:15px 20px;font:bold 16px system-ui;border-radius:30px;cursor:pointer}li{margin:12px 0}textarea{width:98%;height:230px;font:16px monospace}summary{cursor:pointer;color:#154cdc}#status{font-weight:bold}code{color:#115450}</style>
+<a href="research.html?lang=fr">← Laboratoire Cardiastre</a>
+<header><b>♥ &nbsp; CARDIASTRE V65</b><h1>Le widget pour iPhone</h1>Petit pour ouvrir le simulateur, moyen pour comparer Morris et Tar, grand pour explorer les quatre groupes de DEFINE-FLOW.</header>
+<button id="copy">Copier le script Cardiastre</button><p id="status" role="status"></p>
+<ol><li>Installez <a href="https://apps.apple.com/app/id1405459188">Scriptable</a> et copiez le script avec le bouton ci-dessus.</li><li>Dans Scriptable, touchez <b>+</b>, collez le code et nommez le script <b>Cardiastre</b>. Touchez ▶ pour prévisualiser le format moyen, puis enregistrez.</li><li>Maintenez le doigt sur l’écran d’accueil et ajoutez un widget <b>Scriptable</b>. Choisissez la taille souhaitée.</li><li>Maintenez le doigt sur le widget, choisissez <b>Modifier le widget</b> et sélectionnez <b>Cardiastre</b> dans le champ Script.</li></ol>
+<h2>Choisir le débit</h2><p>En grand format, le paramètre facultatif <b>Parameter</b> accepte <code>42,6</code>, <code>56,8</code> (par défaut) ou <code>71</code> en mL/min. Ajoutez <code>en</code> pour l’anglais, par exemple <code>71 en</code>. Sur la page web, le sélecteur de débit est indépendant.</p>
+<p>Les valeurs affichées sont des résultats de recherche précalculés. La CFR désigne la réserve de débit coronaire. Le widget ne lit aucune donnée de santé personnelle.</p>
+<a href="Cardiastre.js" download>Télécharger Cardiastre.js</a><p><a href="validation.html?lang=fr">Consulter les résultats et les sources</a></p>
+<details id="box"><summary>Afficher le code pour une copie manuelle</summary><textarea readonly id="src">// Cardiastre V65 — Scriptable, iPhone
+// Paramètre facultatif : 42.6, 56.8 ou 71 (mL/min), ajouter en pour anglais.
+const opt = String(args.widgetParameter || "").toLowerCase().replace(",", ".").split(/\s+/)
+const en = opt.includes("en")
+const tr = (fr,eng) => en ? eng : fr
+const idx = opt.includes("42.6") ? 0 : opt.includes("71") || opt.includes("71.0") ? 2 : 1
+const fmt = (n,k=2) => n.toFixed(k).replace(".",tr(",","."))
+const flow = fmt([42.6,56.8,71][idx],1)
+const root = "https://yeonathan.github.io/Philippe_Bouaziz_portfolio/demos/cardiastre-v65/"
+const link = file => root + file + ".html?lang=" + tr("fr","en")
+const lab = link("research"), cases = link("validation"), df = cases+"#define-flow"
+const family = config.widgetFamily || "medium"
+const small = family === "small", large = family === "large"
+const w = new ListWidget()
+w.setPadding(13,14,13,14)
+const g = new LinearGradient()
+g.colors = [new Color("#0A1830"), new Color("#123E49")]
+g.locations = [0,1]
+w.backgroundGradient = g
+w.url = small ? link("index") : lab
+const mint="#82F2D2", soft="#C2D8E9"
+function row(url){
+  const s=w.addStack()
+  s.centerAlignContent()
+  if(url &amp;&amp; !small) s.url=url
+  return s
+}
+function txt(s,value,size,color="#FFFFFF",bold=true){
+  const label=s.addText(value)
+  label.font=bold ? Font.boldSystemFont(size) : Font.systemFont(size)
+  label.textColor=new Color(color)
+  label.lineLimit=1
+  label.minimumScaleFactor=0.68
+}
+const top=row(link("index"))
+const icon=top.addImage(SFSymbol.named("heart.fill").image)
+icon.imageSize=new Size(15,15)
+icon.tintColor=new Color("#FF8599")
+top.addSpacer(6)
+txt(top,"Cardiastre",16)
+top.addSpacer()
+txt(top,"V65",11,mint)
+w.addSpacer()
+if(small){
+  txt(w,"PINN 1D",21)
+  txt(w,tr("34 cas publiés","34 published cases"),12,soft,false)
+  w.addSpacer()
+  txt(w,tr("Simulateur ↗","Simulator ↗"),13,mint)
+} else {
+  txt(row(cases),tr("PINN 1D  ·  Erreur absolue moyenne de CFR","1D PINN  ·  Mean absolute CFR error"),12,soft)
+  w.addSpacer(5)
+  const metrics=row(cases)
+  txt(metrics,"Morris  "+fmt(0.5278,3),16)
+  metrics.addSpacer()
+  txt(metrics,"Tar  "+fmt(0.6530,3),16)
+  w.addSpacer()
+  const head=row(df)
+  txt(head,"DEFINE-FLOW",12,mint)
+  head.addSpacer()
+  txt(head,tr("312 vaisseaux · 4 groupes","312 vessels · 4 groups"),11,soft)
+  if(large){
+    // Published group means and precomputed estimates from Cardiastre.
+    const groups=[
+      [tr("Fonctionnel","Functional"),1.9,1.722301,1.781977,1.844650],
+      [tr("Structurel","Structural"),1.8,1.857012,1.953589,1.982072],
+      [tr("Référence","Reference"),2.8,1.754414,1.816269,1.815761],
+      [tr("hMR élevée","High hMR"),2.9,1.786211,1.780017,1.851065]]
+    w.addSpacer(7)
+    txt(row(df),tr("Débit supposé","Assumed flow")+" · "+flow+" mL/min",12,soft,false)
+    w.addSpacer(6)
+    const labels=row(df)
+    txt(labels,tr("Groupe","Group"),11,soft)
+    labels.addSpacer()
+    txt(labels,tr("CFR publiée   /   PINN","Published CFR   /   PINN"),11,soft)
+    for(const a of groups){
+      w.addSpacer(5)
+      const line=row(df)
+      txt(line,a[0],13)
+      line.addSpacer()
+      txt(line,fmt(a[1])+"    /    "+fmt(a[2+idx]),13,mint)
+    }
+    w.addSpacer()
+    txt(row(link("index")),tr("Ouvrir le simulateur ↗","Open simulator ↗"),13,mint)
+  }
+  w.addSpacer()
+  const end=row(lab)
+  txt(end,tr("Laboratoire ↗","Research lab ↗"),13,mint)
+  end.addSpacer()
+  txt(end,tr("Recherche uniquement","Research only"),10,soft,false)
+}
+Script.setWidget(w)
+if(config.runsInApp) await w.presentMedium()
+Script.complete()
+</textarea></details>
+<script>document.getElementById('copy').onclick=async()=>{const src=document.getElementById('src'),status=document.getElementById('status');try{await navigator.clipboard.writeText(src.value);status.textContent='Script copié. Ouvrez Scriptable et touchez +.'}catch{document.getElementById('box').open=true;src.focus();src.select();status.textContent='Touchez Copier dans la sélection du code ci-dessous.'}}</script></html>
