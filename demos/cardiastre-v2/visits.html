@@ -9,6 +9,11 @@ input,textarea,select{display:block;width:100%;min-width:0;max-width:100%;backgr
 <div id="flag" data-t="Démo publique · Cas fictifs uniquement. Ne saisis aucune donnée réelle. Tout disparaît à la fermeture ou au rechargement, sauf les PDF téléchargés. Document non signé, sans valeur de certificat ni de prescription.|Public demo · Fictional cases only. Never enter real data. Closing or reloading clears all entries except downloaded PDFs. Unsigned report, not a certificate or prescription."></div>
 <main><aside><h2 data-t="Dossiers fictifs|Sample records"></h2><div id="patients"></div><button id="new" data-t="+ Nouveau dossier|+ New record"></button></aside>
 <div style="min-width:0"><article><section><h2 id="who"></h2><a href="#list" id="count"></a></section>
+<div id="trend" hidden style="margin:15px 0 22px">
+<strong id="context"></strong><p id="latest"></p>
+<section style="margin:12px 0"><label for="metric" data-t="Évolution|Trend"></label><select id="metric" style="background:#111729;color:white;padding:8px;border-radius:10px;font:inherit;width:auto"><option data-t="Tension|Blood pressure"></option><option data-t="Pouls|Pulse"></option><option data-t="Poids|Weight"></option></select></section>
+<div id="keys"></div><svg id="trendline" viewBox="0 0 320 158" style="display:block;width:100%" role="img"></svg>
+<a href="#list" data-t="Consulter les visites ↓|View visits ↓"></a></div>
 <form autocomplete="off" id="f" onsubmit="return false">
 <div class="grid" id="fields"></div>
 <div id="notes"></div>
@@ -68,7 +73,31 @@ function lines(row,i){
  if(prev)out.push('',T('Visite précédente|Previous visit')+'  ·  '+prev.day+'   '+prev.sys+'/'+prev.dia+' mmHg   '+prev.pulse+' bpm   '+prev.kg+' kg')
  return out
 }
+function drawTrend(){
+ const rows=current().slice().reverse(),n=rows.length
+ $('trend').hidden=!n
+ if(!n)return
+ const last=rows[n-1],m=$('metric').selectedIndex
+ $('context').textContent=last.reason
+ $('latest').textContent=last.day+' · '+last.sys+'/'+last.dia+' mmHg · '+last.pulse+' bpm · '+last.kg+' kg'
+ const keys=[['sys','dia'],['pulse'],['kg']][m],values=rows.flatMap(r=>keys.map(k=>+r[k]))
+ const hi=Math.ceil(Math.max(...values))+3,lo=Math.floor(Math.min(...values))-3
+ const x=i=>n===1?170:41+i*253/(n-1),y=v=>128-111*(v-lo)/(hi-lo)
+ $('keys').innerHTML=m?['','bpm','kg'][m]:'<span style="color:#ff9997">● '+T('Systolique|Systolic')+'</span> · <span style="color:#7eead8">● '+T('Diastolique|Diastolic')+'</span> mmHg'
+ let s=''
+ for(let i=0;i<4;i++){const a=Math.round(lo+(hi-lo)*i/3);s+='<path d="M34 '+y(a)+'H304" stroke="#384765"/><text x="1" y="'+(y(a)+4)+'">'+a+'</text>'}
+ keys.forEach((k,j)=>{
+ const color=j?'#7eead8':'#ff9997'
+ s+='<polyline stroke="'+color+'" stroke-width="2.7" fill="none" points="'+rows.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>'
+ rows.forEach((r,i)=>{s+='<circle fill="'+color+'" cx="'+x(i)+'" cy="'+y(r[k])+'" r="4"/>'})
+ })
+ rows.forEach((r,i)=>{if(n<=6||i===0||i===n-1)s+='<text x="'+x(i)+'" y="150" text-anchor="middle">'+r.day.slice(5).split('-').reverse().join('/')+'</text>'})
+ $('trendline').innerHTML='<g font-size="12" fill="#d0dbf1">'+s+'</g>'
+ $('trendline').setAttribute('aria-label',rows.map(r=>r.day+' '+keys.map(k=>r[k]).join('/')).join(', '))
+}
+$('metric').onchange=drawTrend
 function render(){
+ drawTrend()
  $('who').textContent=code(index);$('count').textContent=T('Historique|History')+' ('+current().length+')'
  $('patients').replaceChildren();$('list').replaceChildren()
  records.forEach((_,i)=>{let b=document.createElement('button');b.textContent=code(i);b.setAttribute('aria-pressed',i===index);b.onclick=()=>pick(i);$('patients').append(b)})
@@ -84,7 +113,7 @@ $('f').onsubmit=e=>{
  if($('due').value&&$('due').value<$('day').value)return alert(T('Vérifier la date de suivi.|Check follow-up date.'))
  const r=Object.fromEntries(fields.map(([k])=>[k,$(k).value.trim()]))
  r.rx=Array.from(document.querySelectorAll('fieldset'),box=>Array.from(box.querySelectorAll('input'),e=>e.value.trim()))
- r.num=current().length+1;current().push(r);current().sort((a,b)=>b.day.localeCompare(a.day)||b.num-a.num)
+ r.num=Math.max(window.parent===window?0:6,...current().map(v=>v.num))+1;current().push(r);current().sort((a,b)=>b.day.localeCompare(a.day)||b.num-a.num)
  reset();render();$('list').children[current().indexOf(r)].scrollIntoView()
 }
 function pdf(r,i){
@@ -123,8 +152,16 @@ function pdf(r,i){
 }
 if(window.parent!==window&&new URLSearchParams(location.search).has('embed')){
  document.head.insertAdjacentHTML('beforeend','<style>nav,header,aside{display:none}body{padding:0;background:none}main{display:block}#flag{margin:10px 0}</style>')
- records=[[],[],[]]
- window.allowChange=()=>!(dirty||records.some(r=>r.length))||confirm(T('Changer la langue efface le carnet. Continuer ?|Changing language clears the log. Continue?'))
+ records=parent.demoVisits?.()||[[],[],[]]
+ const seeded=records.map(a=>a.length)
+ window.syncDemo=()=>{
+ const rows=parent.demoVisits?.()[index]
+ if(!rows||seeded[index]===rows.length)return
+ seeded[index]=rows.length
+ records[index]=rows.concat(current().filter(r=>!r.demo)).sort((a,b)=>b.day.localeCompare(a.day)||b.num-a.num)
+ render()
+ }
+ window.allowChange=()=>!(dirty||records.some(r=>r.some(v=>!v.demo)))||confirm(T('Changer la langue efface le carnet. Continuer ?|Changing language clears the log. Continue?'))
  window.switchCase=i=>{if(index!==i)pick(i);return index===i}
  index=Number(parent.document.getElementById('who').textContent.split('-')[1])-1||0
  new ResizeObserver(()=>frameElement.style.height=(document.body.offsetHeight+12)+'px').observe(document.body)
