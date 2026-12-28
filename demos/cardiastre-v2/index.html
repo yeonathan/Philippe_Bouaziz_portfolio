@@ -12,6 +12,14 @@
 #phGrid b{color:var(--mint);display:block;margin-bottom:8px}
 #phGrid div:last-child b{color:var(--peach)}
 #drugs{scroll-margin-top:16px}
+
+/* Cardiastre responsive layout audit */
+main,article,aside,details,.workspace>*,.visual>*,.numbers>*,.three>*,.row>*,.tools>*{min-width:0;max-width:100%}
+button,select,canvas,input{max-width:100%}
+a,p,summary,h1,h2,h3,.numbers span,.note{overflow-wrap:anywhere}
+.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.numbers b{overflow-wrap:anywhere}
+@media(max-width:480px){.visual{grid-template-columns:minmax(0,30%) minmax(0,70%)}.anatomy{margin-left:0}.numbers:not(#readings){grid-template-columns:repeat(2,minmax(0,1fr))}.numbers:not(#readings)>div:last-child{grid-column:1/-1}.labgrid{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>div{min-width:0;overflow-wrap:anywhere}#readings div{flex-wrap:wrap}#readings b{white-space:normal;overflow-wrap:anywhere}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.labpanel{padding:12px}#v65 iframe{min-width:0;max-width:100%}}
 </style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a id="clinic" href="clinical.html">Suivi patients · Démo</a><a id="dash" href="dashboard.html">Le projet en résumé</a><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>

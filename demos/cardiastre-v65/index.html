@@ -20,6 +20,15 @@ html.embedded body{max-width:none;padding:0;background:transparent;display:flow-
 .embedded nav,.embedded header,.embedded #v2link{display:none}
 .embedded article,.embedded details{background:#161824;border-radius:22px}
 .embedded footer{padding-bottom:12px}
+
+/* Cardiastre responsive layout audit */
+header>div,header img,.grid>*,.row>*,.actions>*,.metrics>*,.steps>*{min-width:0;max-width:100%}
+a,p,h1,h2,h3,label,.metrics b,.eq{overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eq{white-space:normal}
+canvas,svg,select,input{max-width:100%}
+@media(max-width:770px){header{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,18%);gap:10px;align-items:start}header img{position:static;width:100%;max-width:100%;align-self:center}h1{max-width:none}.steps b{float:none;display:inline;margin-left:6px}.steps strong{overflow-wrap:anywhere}}
+@media(max-width:380px){.metrics{grid-template-columns:minmax(0,1fr)}.metrics b{font-size:23px}}
 </style><script>if(window!==parent && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
 <nav><strong>Cardiastre <span class="coral">V65</span></strong><a id="back">Portfolio</a><a id="prev" data-i="prev"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65">GitHub</a><button id="lang"></button></nav>
 <style>html:lang(fr) .cfren,html:not(:lang(fr)) .cfrfr{display:none}</style><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/research.html?lang=fr">Laboratoire de recherche et validation scientifique →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/research.html?lang=en">Research and scientific validation →</a></p><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/validation.html?lang=fr">Données cliniques · Voir les 34 cas →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/validation.html?lang=en">Clinical data · View all 34 cases →</a></p><header><div><span class="tag">NOVORALIXα / INVERSE PINN</span><h1 data-i="title"></h1><p data-i="intro"></p></div><img id="heart" alt="" src="heart.svg"></header>

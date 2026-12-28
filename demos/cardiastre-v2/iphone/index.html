@@ -9,6 +9,19 @@ main{display:block}aside{background:none;border:none;padding:0}button,a,summary{
 #bar button{flex:1;max-width:190px;background:transparent;padding:10px 3px;color:#c9d6f1;font-size:14px}#bar button[aria-pressed=true]{color:#8bf8da;background:#19353f}
 #state{font-size:12px;color:#9be5d9}#help{margin-bottom:10px;padding:12px;border:1px solid #51637e;border-radius:12px}#install{color:#7eead8}#who{margin:0}#context{font-size:18px}#latest{font-variant-numeric:tabular-nums}#list:empty:after{content:attr(data-empty)}#trendline{max-height:240px}input[type=date]{-webkit-appearance:none;min-height:45px}#f button{width:100%}#f{scroll-margin:20px}#formTitle{margin-top:16px}
 @media(display-mode:standalone){#install,#help{display:none}}
+
+/* Cardiastre responsive layout audit */
+form,fieldset,#fields,#notes,#follow,#meds{min-width:0;max-width:100%}
+form label{display:block;min-width:0;max-width:100%;overflow-wrap:break-word}
+form input,form textarea,form select{min-width:0;max-width:100%;box-sizing:border-box}
+form input[type="date"]{-webkit-appearance:none;appearance:none;box-sizing:content-box;width:calc(100% - 24px);max-width:calc(100% - 24px);min-width:0;-webkit-min-logical-width:0;min-height:20px;padding:11px;border:1px solid #49566b;line-height:1.35;color-scheme:dark;display:block}
+form input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+form input[type="date"]::-webkit-datetime-edit{padding:0}
+fieldset{width:100%;padding:10px;overflow-wrap:anywhere}
+pre{overflow-wrap:anywhere;word-break:normal}
+#patients>*{min-width:0}
+@media(max-width:480px){#patients{grid-template-columns:repeat(3,minmax(0,1fr))}#fields>label:nth-child(-n+2){grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section>*{min-width:0;max-width:100%}#list article section>*{overflow-wrap:anywhere}}
+@media(max-width:340px){#fields{grid-template-columns:minmax(0,1fr)}}
 </style><nav><b><span style="color:#ff8697">♥</span> Cardiastre</b><button id="install" data-t="Installer|Install"></button><button id="lang"></button></nav>
 <div id="help" hidden data-t="Dans Safari, touchez Partager, puis Sur l’écran d’accueil. Activez Ouvrir comme app web si proposé et touchez Ajouter. Lancez une première fois l’app en ligne.|In Safari, tap Share, then Add to Home Screen. Enable Open as Web App if available and tap Add. Launch once online."></div>
 <div id="flag" data-t="Démo · Cas fictifs uniquement. Ne saisissez aucune donnée réelle. Seuls les PDF téléchargés sont conservés.|Demo · Fictional patients only. Never enter real data. Entries reset on reload except downloaded PDFs."></div>

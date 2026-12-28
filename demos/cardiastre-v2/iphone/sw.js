@@ -1,4 +1,4 @@
-const cacheName='cardiastre-iphone-v1'
+const cacheName='cardiastre-iphone-v2'
 const root=self.registration.scope
 const page=root+'index.html'
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll([page,root+'app.webmanifest'])).then(()=>self.skipWaiting())))

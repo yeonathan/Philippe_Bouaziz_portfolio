@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardiastre responsive layout checks</title><style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#0d1120;color:#f5f6ff;font:15px/1.5 system-ui;overflow-wrap:anywhere}h1{font-size:23px}a{color:#7eead8}input,select,button{font:inherit;padding:8px;max-width:100%}#results{border-collapse:collapse;width:100%;margin-bottom:20px}td,th{padding:9px;text-align:left;border-bottom:1px solid #49566b}.ok{color:#7eead8}.warn{color:#ffb1a6}#preview{width:100%;overflow-x:auto;border:1px solid #49566b}iframe{display:block;border:0;height:780px;background:#fff}small{color:#bfc7db}</style>
+<h1>Cardiastre · Responsive layout checks</h1><p>Developer QA, fictional demo data only. Checks horizontal overflow and control geometry at a selected CSS viewport width. This is not a clinical validation or a real-device Safari test.</p>
+<form><label>Width <select name="width" id="width"><option>320</option><option>375</option><option>390</option><option>430</option><option>768</option><option>1024</option></select></label> <label>Language <select id="lang" name="lang"><option>fr</option><option>en</option></select></label> <button>Run checks</button></form>
+<p id="status" role="status">Starting…</p><table id="results"><thead><tr><th>Page</th><th>Checks</th></tr></thead><tbody></tbody></table><h2>Preview</h2><div id="preview"></div>
+<script>
+const params=new URLSearchParams(location.search),width=Number(params.get('width')||390),lang=params.get('lang')==='en'?'en':'fr';
+document.getElementById('width').value=String(width);document.getElementById('lang').value=lang;
+const targets=[['V1','../cardiastre/index.html'],['V2','index.html'],['Dashboard','dashboard.html'],['Clinical & embedded visit log','clinical.html'],['Standalone visit log','visits.html'],['iPhone app','iphone/index.html'],['V65','../cardiastre-v65/index.html'],['V65 clinical data','../cardiastre-v65/validation.html'],['V65 research','../cardiastre-v65/research.html'],['V65 widget','../cardiastre-v65/widget.html']];
+const tbody=document.querySelector('tbody'),preview=document.getElementById('preview'),status=document.getElementById('status');
+function checks(doc,name,depth=0){
+ const out=[], win=doc.defaultView, vw=doc.documentElement.clientWidth;
+ if(!vw)return out;
+ if(doc.documentElement.scrollWidth>vw+3)out.push(name+': page '+doc.documentElement.scrollWidth+' > '+vw);
+ for(const el of doc.querySelectorAll('input,textarea,select,button')){
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height||win.getComputedStyle(el).visibility==='hidden')continue;
+  const label=el.closest('label'),parent=label||el.closest('fieldset,article,aside');
+  if(parent){const b=parent.getBoundingClientRect();if(b.width&&(r.right>b.right+3||r.left<b.left-3))out.push(name+': '+(el.id||el.tagName)+' outside its container');}
+  if(r.right>vw+3||r.left<-3)out.push(name+': '+(el.id||el.tagName)+' outside viewport');
+ }
+ const day=doc.querySelector('#day'),age=doc.querySelector('#age');
+ if(day&&age){const a=day.getBoundingClientRect(),b=age.getBoundingClientRect();if(a.width&&b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)out.push(name+': date overlaps age');}
+ if(depth<2)for(const iframe of doc.querySelectorAll('iframe')){try{if(iframe.contentDocument&&iframe.contentDocument.readyState==='complete')out.push(...checks(iframe.contentDocument,name+' / embedded',depth+1))}catch{}}
+ return [...new Set(out)];
+}
+async function run(){
+ let failures=0;
+ for(const [name,path] of targets){
+  const row=tbody.insertRow(),cell=row.insertCell(),result=row.insertCell(),link=document.createElement('a');link.textContent=name;link.href=path+'?lang='+lang;link.target='_blank';cell.append(link);
+  result.textContent='Checking…';status.textContent='Checking '+name+' · '+width+'px · '+lang;
+  const iframe=document.createElement('iframe');iframe.title=name;iframe.style.width=width+'px';
+  const loaded=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};iframe.onload=finish;setTimeout(finish,8000)});
+  iframe.src=link.href;preview.replaceChildren(iframe);await loaded;await new Promise(r=>setTimeout(r,450));
+  try{const doc=iframe.contentDocument;if(!doc||!doc.body||doc.readyState!=='complete')throw new Error('page not loaded');const issues=checks(doc,name);if(issues.length){failures++;result.className='warn';result.textContent=issues.join(' | ')}else{result.className='ok';result.textContent='PASS · no detected overlap or overflow'}}catch(e){failures++;result.className='warn';result.textContent='Not verified: '+e.message}
+ }
+ status.textContent='Complete · '+(targets.length-failures)+' / '+targets.length+' pages passed · '+width+'px · '+lang;
+}
+run();
+</script></html>

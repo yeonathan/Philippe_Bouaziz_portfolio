@@ -1,6 +1,11 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cardiastre V65 · PINN 1D / Doppler</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:900px;background:#f3f7ff;color:#112748;font:16px/1.55 system-ui}a{color:#154cdc;font-weight:650}nav,section{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(29px,5vw,46px);line-height:1.1;letter-spacing:-.04em}small{display:block;color:#125956;letter-spacing:.1em;margin-top:36px;font-weight:bold}article{padding:5%;background:white;border:1px solid #d5e0f6;border-radius:20px;margin:22px 0}button{background:white;border:1px solid #2455da;border-radius:28px;padding:12px 18px;font:inherit;color:#154cdc;cursor:pointer}button[aria-pressed=true]{background:#154cdc;color:white}strong{font-size:1.8rem;display:block}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:clamp(13px,3vw,16px)}td,th{padding:10px 2px;border-bottom:1px solid #dae4f6}td:first-child,th:first-child{text-align:left}td:nth-child(3){color:#154cdc;font-weight:bold}td:last-child{background:linear-gradient(to right,#cdf4eb var(--w),transparent var(--w))}footer{font-size:14px}
+
+/* Cardiastre responsive layout audit */
+article,nav>*,button,select{min-width:0;max-width:100%}h1,h2,p,a,button,label{overflow-wrap:anywhere}
+table{table-layout:fixed;width:100%;max-width:100%}td,th{overflow-wrap:anywhere}
+@media(max-width:480px){td,th{padding:9px 3px}#define-flow table th:first-child{width:40%}#define-flow select{display:block;width:100%;margin:6px 0 12px}}
 </style>
 <nav><a id="back"></a><a id="lang"></a></nav>
 <small>CARDIASTRE V65 &nbsp; / &nbsp; PINN 1D</small>
