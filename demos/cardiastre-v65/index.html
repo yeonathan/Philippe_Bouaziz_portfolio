@@ -29,9 +29,24 @@ a,p,h1,h2,h3,label,.metrics b,.eq{overflow-wrap:anywhere}
 canvas,svg,select,input{max-width:100%}
 @media(max-width:770px){header{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,18%);gap:10px;align-items:start}header img{position:static;width:100%;max-width:100%;align-self:center}h1{max-width:none}.steps b{float:none;display:inline;margin-left:6px}.steps strong{overflow-wrap:anywhere}}
 @media(max-width:380px){.metrics{grid-template-columns:minmax(0,1fr)}.metrics b{font-size:23px}}
+
+/* Research navigation, in the Cardiastre visual system. */
+.research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 20px;align-items:stretch}
+.research-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px 16px;border:1px solid #394b55;border-radius:14px;background:linear-gradient(140deg,#1c2a35,#171e2b);color:#89e9d8;text-decoration:none;font-size:15px;font-weight:650;line-height:1.35;transition:border-color .15s,background .15s}
+.research-link:hover,.research-link:focus-visible{border-color:#82e6d3;background:#21343e;outline-offset:3px}
+.research-link>span:first-child{min-width:0;overflow-wrap:anywhere}
+.research-link .research-arrow{flex:none;color:#89e9d8;font-size:20px;line-height:1}
+html[lang=fr] .research-link.cfren,html:not([lang=fr]) .research-link.cfrfr{display:none!important}
+html.embedded .research-links{display:none!important}
+@media(max-width:640px){.research-links{grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0}.research-link{padding:13px 15px;min-height:48px}}
 </style><script>if(window!==parent && new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded')</script>
 <nav><strong>Cardiastre <span class="coral">V65</span></strong><a id="back">Portfolio</a><a id="prev" data-i="prev"></a><a href="https://github.com/yeonathan/Philippe_Bouaziz_portfolio/tree/main/demos/cardiastre-v65">GitHub</a><button id="lang"></button></nav>
-<style>html:lang(fr) .cfren,html:not(:lang(fr)) .cfrfr{display:none}</style><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/research.html?lang=fr">Laboratoire de recherche et validation scientifique →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/research.html?lang=en">Research and scientific validation →</a></p><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/validation.html?lang=fr">Données cliniques · Voir les 34 cas →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/validation.html?lang=en">Clinical data · View all 34 cases →</a></p><header><div><span class="tag">NOVORALIXα / INVERSE PINN</span><h1 data-i="title"></h1><p data-i="intro"></p></div><img id="heart" alt="" src="heart.svg"></header>
+<div class="research-links">
+<a class="research-link cfrfr" href="../cardiastre-v65/research.html?lang=fr"><span>Laboratoire de recherche et validation scientifique</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfren" href="../cardiastre-v65/research.html?lang=en"><span>Research and scientific validation</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfrfr" href="../cardiastre-v65/validation.html?lang=fr"><span>Données cliniques · Voir les 34 cas</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfren" href="../cardiastre-v65/validation.html?lang=en"><span>Clinical data · View all 34 cases</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+</div><header><div><span class="tag">NOVORALIXα / INVERSE PINN</span><h1 data-i="title"></h1><p data-i="intro"></p></div><img id="heart" alt="" src="heart.svg"></header>
 <article class="guide">
 <small data-i="start"></small><h2 data-i="experiment"></h2>
 <p data-i="walk"></p>

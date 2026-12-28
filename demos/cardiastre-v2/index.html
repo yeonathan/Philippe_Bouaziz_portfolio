@@ -20,6 +20,16 @@ a,p,summary,h1,h2,h3,.numbers span,.note{overflow-wrap:anywhere}
 .numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
 .numbers b{overflow-wrap:anywhere}
 @media(max-width:480px){.visual{grid-template-columns:minmax(0,30%) minmax(0,70%)}.anatomy{margin-left:0}.numbers:not(#readings){grid-template-columns:repeat(2,minmax(0,1fr))}.numbers:not(#readings)>div:last-child{grid-column:1/-1}.labgrid{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>div{min-width:0;overflow-wrap:anywhere}#readings div{flex-wrap:wrap}#readings b{white-space:normal;overflow-wrap:anywhere}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.labpanel{padding:12px}#v65 iframe{min-width:0;max-width:100%}}
+
+/* Research navigation, in the Cardiastre visual system. */
+.research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 20px;align-items:stretch}
+.research-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px 16px;border:1px solid #394b55;border-radius:14px;background:linear-gradient(140deg,#1c2a35,#171e2b);color:#89e9d8;text-decoration:none;font-size:15px;font-weight:650;line-height:1.35;transition:border-color .15s,background .15s}
+.research-link:hover,.research-link:focus-visible{border-color:#82e6d3;background:#21343e;outline-offset:3px}
+.research-link>span:first-child{min-width:0;overflow-wrap:anywhere}
+.research-link .research-arrow{flex:none;color:#89e9d8;font-size:20px;line-height:1}
+html[lang=fr] .research-link.cfren,html:not([lang=fr]) .research-link.cfrfr{display:none!important}
+html.embedded .research-links{display:none!important}
+@media(max-width:640px){.research-links{grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0}.research-link{padding:13px 15px;min-height:48px}}
 </style>
 <main><header><div class="brand"><svg width="40" height="32" viewBox="0 0 48 32"><path d="M0 17H10L15 9L21 30L29 2L34 17H48" stroke="#ff938a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Cardiastre <small>V2</small></div><div class="tools"><a id="clinic" href="clinical.html">Suivi patients · Démo</a><a id="dash" href="dashboard.html">Le projet en résumé</a><a href="../cardiastre/index.html" id="old">V1</a><a id="catalog" href="../catalogue/">Data</a><a id="back" href="../../portfolio-v2.html#cardiastre">Portfolio</a><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div></div></header>
 <div class="intro"><small data-t="lab"></small><h1 data-t="title"></h1><p data-t="intro"></p><p class="note" style="font-size:13px;line-height:1.5" data-t="engineCredit"></p><p id="notice" data-t="notice"></p><a href="#v65" data-t="jump65"></a></div>
@@ -124,7 +134,12 @@ a,p,summary,h1,h2,h3,.numbers span,.note{overflow-wrap:anywhere}
 <small data-t="part65"></small><h2 data-t="question65"></h2>
 <p class="lead" data-t="explain65"></p>
 <div class="three"><div><h3 data-t="a65"></h3><p data-t="a65b"></p></div><div><h3 data-t="b65"></h3><p data-t="b65b"></p></div><div><h3 data-t="c65"></h3><p data-t="c65b"></p></div></div>
-<style>html:lang(fr) .cfren,html:not(:lang(fr)) .cfrfr{display:none}</style><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/research.html?lang=fr">Laboratoire de recherche et validation scientifique →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/research.html?lang=en">Research and scientific validation →</a></p><p><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfrfr" href="../cardiastre-v65/validation.html?lang=fr">Données cliniques · Voir les 34 cas →</a><a style="color:#154cdc;background:white;padding:10px 14px;display:inline-block;border-radius:12px;font-weight:bold" class="cfren" href="../cardiastre-v65/validation.html?lang=en">Clinical data · View all 34 cases →</a></p><p class="box" data-t="scope65"></p>
+<div class="research-links">
+<a class="research-link cfrfr" href="../cardiastre-v65/research.html?lang=fr"><span>Laboratoire de recherche et validation scientifique</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfren" href="../cardiastre-v65/research.html?lang=en"><span>Research and scientific validation</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfrfr" href="../cardiastre-v65/validation.html?lang=fr"><span>Données cliniques · Voir les 34 cas</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+<a class="research-link cfren" href="../cardiastre-v65/validation.html?lang=en"><span>Clinical data · View all 34 cases</span><span class="research-arrow" aria-hidden="true">↗</span></a>
+</div><p class="box" data-t="scope65"></p>
 <div class="row"><button id="transfer65" data-t="use65"></button><a id="open65" data-t="solo65"></a></div>
 <p class="note" role="status" id="transferStatus"></p></article>
 <iframe loading="lazy" id="lab65" title="Cardiastre V65"></iframe>
@@ -375,7 +390,7 @@ $('transfer65').onclick=()=>{
 }
 function language(l){
  lang=l;document.documentElement.lang=l;
- $('open65').href='../cardiastre-v65/index.html?lang='+l
+ $('open65').href='../cardiastre-v65/index.html?lang='+l+'&v=research-links2'
  $('transferStatus').textContent=''
  frame65.title=T('V65 · Reconstruction de la sténose','V65 · Reconstruct the narrowing')
  if(!frame65.hasAttribute('src'))frame65.src=$('open65').href+'&embed=1'
